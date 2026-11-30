@@ -125,6 +125,7 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
     <div class="noscroll" style="flex: 1 0 0; min-height: 0; overflow-y: auto; padding: 16px 0; display: flex; flex-direction: column; gap: 16px">
 
       <!-- Contextual search: collapsed (How it works) / expanded (Hide) -->
+      <sc-if value="{{showCs}}" hint-placeholder-val="{{ true }}">
       <section aria-labelledby="cs-t" style="flex: none; padding-bottom: 16px; display: flex; flex-direction: column">
         <div class="lhead">
           <div style="flex: 1 0 0; min-width: 0; display: flex; align-items: center; gap: 4px">
@@ -146,6 +147,7 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
           <sc-for list="{{examples}}" as="x" hint-placeholder-count="4"><span role="listitem" style="flex: none; display: flex"><button type="button" class="chip" onClick="{{x.go}}">{{x.label}}</button></span></sc-for>
         </div>
       </section>
+      </sc-if>
 
       <!-- Suggestions while typing -->
       <sc-if value="{{showTyping}}" hint-placeholder-val="{{ false }}">
@@ -477,7 +479,7 @@ class Component extends DCLogic {
       .filter((r) => r.hits > 0).sort((a, b) => b.hits - a.hits).slice(0, 4).map((r) => ({ cat: r.cat, segs: r.segs, go: go(r.q) }));
     var des = this.designersFor(toks).slice(0, 5).map((d) => ({ label: d, go: go(d) }));
     var isHome = S.screen === 'home', isSearch = S.screen === 'search';
-    var csShown = !!S.csOpen && (vt === '' || !!s.csPeek);
+    var csShown = !!S.csOpen;
     var examples = ['A black bag for evening', 'A dress for a summer wedding', 'Dolce & Gabbana', 'White sneakers under AED 2,000'];
     var trending = ['valentines', "women's denim", "women's coats", 'new parent starter kit', 'adidas'];
     return {
@@ -497,7 +499,8 @@ class Component extends DCLogic {
       cancel: () => { clearTimeout(this.loadTimer); this.setState({ screen: 'home', val: '', loading: false }); },
       goHome: (e) => { noop(e); this.setState({ screen: 'home', val: '' }); },
       csOpen: csShown, csExpanded: csShown ? 'true' : 'false', csCta: csShown ? 'Hide' : 'How it works',
-      toggleCs: () => this.setState(csShown ? { csOpen: false, csPeek: false } : { csOpen: true, csPeek: vt !== '' }),
+      toggleCs: () => this.setState({ csOpen: !csShown }),
+      showCs: !(isSearch && vt !== ''),
       examples: examples.map((x) => ({ label: x, go: () => this.fill(x) })),
       showTyping: isSearch && vt !== '',
       loading: !!S.loading, notLoading: !S.loading,

@@ -16,7 +16,8 @@ This folder is separate from the web version one level up: nothing in `../boards
     tap the field to go active.
   - `AppActive` – active (default): contextual search expanded (explainer, Try chips) with Hide, then Recent searches.
   - `AppActiveExpanded` – active after Hide: contextual search collapsed to the heading and chips, How it works.
-  - `AppSuggestions` – typing "A black bag for evening": Searching..., Results, Designers, Recent searches.
+  - `AppSuggestions` – typing "A black bag for evening": the contextual search block is hidden while typing;
+    Searching..., then Results, Designers, Recent searches.
 - `source/*.dc.html` – the boards exactly as they are in the Claude design canvas (image paths there point at the
   canvas's own uploads; the boards here use `assets/`).
 - `assets/` – icons exported from the BLM App Headless Figma file, and the Bloomingdale's logo.
