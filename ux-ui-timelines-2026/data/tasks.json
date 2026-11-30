@@ -744,29 +744,29 @@
      "at": 1796024562860,
      "by": null,
      "from": {
-      "start": "2026-11-09",
-      "end": "2026-11-25"
+      "end": "2026-11-25",
+      "start": "2026-11-09"
      },
-     "to": {
-      "start": "2026-11-09",
-      "end": "2026-12-02"
-     },
+     "late": true,
      "reason": "",
-     "late": true
+     "to": {
+      "end": "2026-12-02",
+      "start": "2026-11-09"
+     }
     },
     {
      "at": 1796024840537,
      "by": null,
      "from": {
-      "start": "2026-11-09",
-      "end": "2026-12-02"
+      "end": "2026-12-02",
+      "start": "2026-11-09"
      },
-     "to": {
-      "start": "2026-11-09",
-      "end": "2026-11-25"
-     },
+     "late": true,
      "reason": "",
-     "late": true
+     "to": {
+      "end": "2026-11-25",
+      "start": "2026-11-09"
+     }
     }
    ],
    "end": "2026-11-25",
@@ -1101,6 +1101,7 @@
   "data": {
    "area": "Bloomingdale's",
    "assignee": "Ryan",
+   "completedOn": "2026-11-30",
    "createdAt": 1795598689334,
    "date": "2026-11-27",
    "dateHistory": [
@@ -1136,8 +1137,7 @@
    "start": "2026-11-23",
    "status": "done",
    "title": "APP - Help Customers discover Contextual Search",
-   "updatedAt": 1796021730814,
-   "completedOn": "2026-11-30"
+   "updatedAt": 1796021730814
   }
  },
  {
