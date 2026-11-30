@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BLM app · Suggestions while typing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#111111;text-decoration:none}a:hover{color:#111111}
+.noscroll{scrollbar-width:none}.noscroll::-webkit-scrollbar{display:none}
+input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+.caret{display:inline-block;width:1px;height:16px;background:#111111;vertical-align:-3px;animation:caretblink 1s steps(1) infinite}
+@keyframes caretblink{50%{opacity:0}}
+@keyframes upin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes rightin{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.scr-search{animation:upin 200ms cubic-bezier(.2,.7,.2,1)}
+.scr-results{animation:rightin 240ms cubic-bezier(.2,.7,.2,1)}
+.lrow{display:flex;align-items:center;gap:16px;width:100%;box-sizing:border-box;padding:11px 16px;border:0;background:#FFFFFF;text-align:left;font-family:Inter,sans-serif;font-size:16px;line-height:22px;color:#111111;cursor:pointer}
+.lhead{display:flex;align-items:center;gap:8px;height:40px;box-sizing:border-box;padding:12px 16px}
+.lhead p{margin:0;flex:1 0 0;font-size:12px;line-height:16px;font-weight:500;letter-spacing:0.5px;text-transform:uppercase;color:#767676}
+.chip{flex:none;min-height:38px;min-width:92px;box-sizing:border-box;padding:8px 16px;border:1px solid #CBCBCB;border-radius:10000px;background:#FFFFFF;font-family:Inter,sans-serif;font-size:14px;line-height:20px;color:#767676;cursor:pointer;white-space:nowrap}
+.chip:hover,.chip:active{border-color:#111111;color:#111111}
+.spk path{transform-box:view-box}
+.spk-big{transform-origin:6.17px 6.35px;animation:twinkle 4s ease-in-out infinite}
+.spk-small{transform-origin:12.39px 12.21px;animation:twinkle 4s ease-in-out .25s infinite}
+@keyframes twinkle{0%,22%,100%{transform:scale(1);opacity:1}11%{transform:scale(.85);opacity:.75}}
+.spk-sm .spk-big,.spk-sm .spk-small{animation-name:twinkle-sm}
+@keyframes twinkle-sm{0%,22%,100%{transform:scale(1);opacity:1}11%{transform:scale(.7);opacity:.55}}
+.cs-open{animation:upin 200ms cubic-bezier(.2,.7,.2,1)}
+.toast{animation:upin 160ms ease-out}
+.tip{transition:opacity 360ms ease, transform 360ms cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion: reduce){.caret,.scr-search,.scr-results,.spk-big,.spk-small,.cs-open,.toast{animation:none}.tip{transition:opacity 200ms linear;transform:none !important}}
+</style>
+<style>html{background:#E9E9E9}body{margin:0}#stage{width:375px;margin:0 auto}#root{width:375px;height:812px;background:#FFFFFF;box-shadow:0 0 0 1px rgba(0,0,0,.06)}</style>
+</head>
+<body>
+<div id="stage"><div id="root"></div></div>
+<template id="tpl">
+<div id="aroot" onKeyDown="{{onKey}}" style="width: 375px; height: 812px; position: relative; overflow: hidden; background: #FFFFFF; color: #111111; font-family: Inter, sans-serif; display: flex; flex-direction: column">
+
+  <!-- ================= HOME ================= -->
+  <sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
+  <div style="flex: 1 0 0; min-height: 0; display: flex; flex-direction: column">
+    <header style="flex: none; position: relative; z-index: 3; background: #FFFFFF; box-shadow: 0 5px 10px rgba(0,0,0,0.1); display: flex; flex-direction: column">
+      <div aria-hidden="true" style="height: 44px"></div>
+      <div style="min-height: 44px; padding: 0 6px 4px 16px; display: flex; align-items: center; gap: 8px">
+        <h1 style="margin: 0; flex: 1 0 0; font-size: 22px; line-height: 28px; font-weight: 600">Good morning</h1>
+        <a href="#" onClick="{{noop}}" aria-label="Wishlist" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center"><img src="../assets/heart-24.svg" alt="" style="width: 24px; height: 24px; display: block"></a>
+      </div>
+      <div style="padding: 0 16px; position: relative">
+        <button type="button" onClick="{{openSearch}}" aria-label="Search. Describe what you’re looking for" style="width: 100%; box-sizing: border-box; padding: 9px 12px; border: 1px solid #CBCBCB; border-radius: 1px; background: #FFFFFF; display: flex; align-items: center; gap: 8px; cursor: pointer; font-family: Inter, sans-serif; text-align: left">
+          <span style="display: flex; align-items: center; flex: none"><img src="../assets/search-20.svg" alt="" style="width: 20px; height: 20px; display: block"><svg class="spk spk-sm" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="width: 16px; height: 16px; display: block"><path class="spk-big" d="M6.17136 1.59999C6.61022 4.45257 8.07308 5.91544 10.9257 6.35429C8.07308 6.79315 6.61022 8.25602 6.17136 11.1086C5.7325 8.25602 4.26964 6.79315 1.41705 6.35429C4.26964 5.91544 5.7325 4.45257 6.17136 1.59999Z" stroke="#111111" stroke-width="0.72" stroke-linejoin="round"></path><path class="spk-small" d="M12.3887 10.0114C12.6081 11.328 13.2664 11.9863 14.583 12.2057C13.2664 12.4251 12.6081 13.0834 12.3887 14.4C12.1693 13.0834 11.511 12.4251 10.1944 12.2057C11.511 11.9863 12.1693 11.328 12.3887 10.0114Z" stroke="#111111" stroke-width="0.72" stroke-linejoin="round"></path></svg></span>
+          <span aria-hidden="true" dir="rtl" style="flex: 1 0 0; min-width: 0; white-space: nowrap; overflow: hidden; text-align: left; font-size: 14px; line-height: 20px; color: #767676"><span dir="ltr" style="unicode-bidi: isolate">Search&#160;'<span>{{typed}}</span><span class="caret" style="margin-left: 2px"></span>'</span></span>
+        </button>
+        <sc-if value="{{tipMounted}}" hint-placeholder-val="{{ false }}">
+          <div role="dialog" aria-label="Contextual search tip" class="tip" style="position: absolute; left: 16px; top: 48px; width: 264px; z-index: 6; display: flex; flex-direction: column; filter: drop-shadow(0 2px 10px rgba(0,0,0,0.1)); opacity: {{tipOpacity}}; transform: {{tipTransform}}; pointer-events: {{tipPointer}}">
+            <span aria-hidden="true" style="margin-left: 24px; width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-bottom: 6px solid #111111"></span>
+            <div style="background: #111111; color: #FFFFFF; border-radius: 2px; padding: 12px; display: flex; flex-direction: column; gap: 10px">
+              <p style="margin: 0; font-size: 10px; line-height: 16px; font-weight: 600">NEW • CONTEXTUAL SEARCH</p>
+              <p style="margin: 0; font-size: 12px; line-height: 16px">Search the way you’d describe it: a designer, occasion, colour or budget.</p>
+              <button type="button" onClick="{{dismissTip}}" style="align-self: flex-start; margin: -14px 0; padding: 14px 0; border: 0; background: none; color: #FFFFFF; font-family: Inter, sans-serif; font-size: 12px; line-height: 16px; font-weight: 600; text-decoration: underline; cursor: pointer">Got It</button>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+      <nav aria-label="Departments" class="noscroll" style="overflow-x: auto; display: flex; gap: 18px; padding: 0 12px">
+        <a href="#" onClick="{{noop}}" aria-current="page" style="flex: none; padding: 14px 4px; font-size: 14px; line-height: 20px; font-weight: 600; text-decoration: underline">All</a>
+        <a href="#" onClick="{{noop}}" style="flex: none; padding: 14px 4px; font-size: 14px; line-height: 20px; color: #767676">Women</a>
+        <a href="#" onClick="{{noop}}" style="flex: none; padding: 14px 4px; font-size: 14px; line-height: 20px; color: #767676">Men</a>
+        <a href="#" onClick="{{noop}}" style="flex: none; padding: 14px 4px; font-size: 14px; line-height: 20px; color: #767676">Kids</a>
+        <a href="#" onClick="{{noop}}" style="flex: none; padding: 14px 4px; font-size: 14px; line-height: 20px; color: #767676">Home</a>
+        <a href="#" onClick="{{noop}}" style="flex: none; padding: 14px 4px; font-size: 14px; line-height: 20px; color: #767676">Beauty</a>
+        <a href="#" onClick="{{noop}}" style="flex: none; padding: 14px 4px; font-size: 14px; line-height: 20px; color: #F45D5D">Gift Guide</a>
+      </nav>
+    </header>
+    <div class="noscroll" style="flex: 1 0 0; min-height: 0; overflow-y: auto">
+      <div style="height: 48px; box-sizing: border-box; padding: 6px 16px; background: #111111; display: flex; align-items: center; justify-content: center">
+        <p style="margin: 0; font-size: 12px; line-height: 16px; color: #F9F9F9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">15% OFF your 1st order, use code: <strong style="font-weight: 600">BLM15.</strong> <a href="#" onClick="{{noop}}" style="color: #F9F9F9; text-decoration: underline">Shop now</a></p>
+      </div>
+      <div style="padding: 16px 16px 0; display: flex; flex-direction: column; gap: 12px">
+        <div style="aspect-ratio: 343 / 193; background: #CBCBCB"></div>
+        <div style="padding-bottom: 16px; display: flex; flex-direction: column; gap: 8px">
+          <p style="margin: 0; font-size: 20px; line-height: 24px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Timeless Treasures</p>
+          <a href="#" onClick="{{noop}}" style="font-size: 14px; line-height: 20px; font-weight: 600; text-decoration: underline">Card CTA</a>
+        </div>
+      </div>
+      <div style="padding: 16px 16px 0; display: flex; flex-direction: column; gap: 12px">
+        <div style="aspect-ratio: 343 / 193; background: #CBCBCB"></div>
+        <div style="padding-bottom: 16px; display: flex; flex-direction: column; gap: 8px">
+          <p style="margin: 0; font-size: 20px; line-height: 24px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Ramadan Styles: Armani Exchange</p>
+          <a href="#" onClick="{{noop}}" style="font-size: 14px; line-height: 20px; font-weight: 600; text-decoration: underline">Card CTA</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ================= SEARCH (active) ================= -->
+  <sc-if value="{{isSearch}}" hint-placeholder-val="{{ false }}">
+  <div class="scr-search" style="flex: 1 0 0; min-height: 0; display: flex; flex-direction: column">
+    <header style="flex: none; position: relative; z-index: 3; background: #FFFFFF; box-shadow: 0 5px 10px rgba(0,0,0,0.1)">
+      <div aria-hidden="true" style="height: 44px"></div>
+      <form role="search" onSubmit="{{submitForm}}" style="margin: 0; height: 48px; box-sizing: border-box; padding-right: 16px; display: flex; align-items: center; gap: 16px">
+        <div style="flex: 1 0 0; min-width: 0; height: 100%; box-sizing: border-box; padding: 10px 0 10px 16px; display: flex; align-items: center; gap: 8px">
+          <span aria-hidden="true" style="display: flex; align-items: center; flex: none"><img src="../assets/search-20.svg" alt="" style="width: 20px; height: 20px; display: block"><svg class="spk spk-sm" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="width: 16px; height: 16px; display: block"><path class="spk-big" d="M6.17136 1.59999C6.61022 4.45257 8.07308 5.91544 10.9257 6.35429C8.07308 6.79315 6.61022 8.25602 6.17136 11.1086C5.7325 8.25602 4.26964 6.79315 1.41705 6.35429C4.26964 5.91544 5.7325 4.45257 6.17136 1.59999Z" stroke="#111111" stroke-width="0.72" stroke-linejoin="round"></path><path class="spk-small" d="M12.3887 10.0114C12.6081 11.328 13.2664 11.9863 14.583 12.2057C13.2664 12.4251 12.6081 13.0834 12.3887 14.4C12.1693 13.0834 11.511 12.4251 10.1944 12.2057C11.511 11.9863 12.1693 11.328 12.3887 10.0114Z" stroke="#111111" stroke-width="0.72" stroke-linejoin="round"></path></svg></span>
+          <label for="aq" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Search Bloomingdale’s</label>
+          <div style="flex: 1 0 0; min-width: 0; height: 20px; position: relative">
+            <input id="aq" type="search" autocomplete="off" enterkeyhint="search" aria-placeholder="Search the way you'd describe it" value="{{val}}" onChange="{{onType}}" style="width: 100%; height: 20px; border: 0; outline: none; padding: 0; margin: 0; background: transparent; font-family: Inter, sans-serif; font-size: 14px; line-height: 20px; color: #111111; caret-color: {{caretColor}}; -webkit-appearance: none; appearance: none">
+            <sc-if value="{{isEmpty}}" hint-placeholder-val="{{ true }}">
+              <span aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 14px; line-height: 20px; color: #767676"><span class="caret" style="margin-right: 1px"></span>Search the way you'd describe it</span>
+            </sc-if>
+          </div>
+          <sc-if value="{{hasVal}}" hint-placeholder-val="{{ false }}">
+            <button type="button" onClick="{{clearVal}}" aria-label="Clear search" style="width: 44px; height: 44px; margin: -14px -14px -14px -6px; padding: 14px; border: 0; background: none; cursor: pointer; flex: none"><img src="../assets/close-16.svg" alt="" style="width: 16px; height: 16px; display: block"></button>
+          </sc-if>
+        </div>
+        <span aria-hidden="true" style="width: 1px; height: 20px; background: #CBCBCB; flex: none"></span>
+        <button type="button" onClick="{{cancel}}" style="flex: none; padding: 14px 0; margin: -14px 0; border: 0; background: none; font-family: Inter, sans-serif; font-size: 12px; line-height: 16px; font-weight: 600; color: #767676; text-decoration: underline; cursor: pointer">Cancel</button>
+      </form>
+    </header>
+
+    <div class="noscroll" style="flex: 1 0 0; min-height: 0; overflow-y: auto; padding: 16px 0; display: flex; flex-direction: column; gap: 16px">
+
+      <!-- Contextual search: collapsed (How it works) / expanded (Hide) -->
+      <section aria-labelledby="cs-t" style="flex: none; padding-bottom: 16px; display: flex; flex-direction: column">
+        <div class="lhead">
+          <div style="flex: 1 0 0; min-width: 0; display: flex; align-items: center; gap: 4px">
+            <p id="cs-t" style="flex: none">Contextual search</p>
+            <span style="min-height: 18px; box-sizing: border-box; padding: 1px 6px; border-radius: 1000px; background: #ECECEC; display: flex; align-items: center; font-size: 9px; line-height: 12.6px; font-weight: 500; letter-spacing: 0.27px; text-transform: uppercase; color: #767676">New</span>
+          </div>
+          <button type="button" onClick="{{toggleCs}}" aria-expanded="{{csExpanded}}" aria-controls="cs-body" style="flex: none; padding: 14px 0; margin: -14px 0; border: 0; background: none; font-family: Inter, sans-serif; font-size: 12px; line-height: 16px; font-weight: 600; color: #767676; text-decoration: underline; cursor: pointer">{{csCta}}</button>
+        </div>
+        <sc-if value="{{csOpen}}" hint-placeholder-val="{{ false }}">
+          <div id="cs-body" class="cs-open">
+            <div style="padding: 11px 16px; display: flex; align-items: flex-start; gap: 8px">
+              <svg class="spk" width="32" height="32" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="width: 32px; height: 32px; display: block; flex: none"><path class="spk-big" d="M6.17136 1.59999C6.61022 4.45257 8.07308 5.91544 10.9257 6.35429C8.07308 6.79315 6.61022 8.25602 6.17136 11.1086C5.7325 8.25602 4.26964 6.79315 1.41705 6.35429C4.26964 5.91544 5.7325 4.45257 6.17136 1.59999Z" stroke="#111111" stroke-width="0.72" stroke-linejoin="round"></path><path class="spk-small" d="M12.3887 10.0114C12.6081 11.328 13.2664 11.9863 14.583 12.2057C13.2664 12.4251 12.6081 13.0834 12.3887 14.4C12.1693 13.0834 11.511 12.4251 10.1944 12.2057C11.511 11.9863 12.1693 11.328 12.3887 10.0114Z" stroke="#111111" stroke-width="0.72" stroke-linejoin="round"></path></svg>
+              <p style="margin: 0; flex: 1 0 0; min-width: 0; font-size: 16px; line-height: 22px"><strong style="font-weight: 600">Search the way you’d describe it.</strong> The designer, occasion, colour or budget, and we’ll find the match.</p>
+            </div>
+            <p style="margin: 0; padding: 11px 16px 0; font-size: 14px; line-height: 20px; color: #767676">Try</p>
+          </div>
+        </sc-if>
+        <div class="noscroll" role="list" aria-label="Example searches" style="display: flex; gap: 8px; overflow-x: auto; padding: 8px 16px 0">
+          <sc-for list="{{examples}}" as="x" hint-placeholder-count="4"><span role="listitem" style="flex: none; display: flex"><button type="button" class="chip" onClick="{{x.go}}">{{x.label}}</button></span></sc-for>
+        </div>
+      </section>
+
+      <!-- Suggestions while typing -->
+      <sc-if value="{{showTyping}}" hint-placeholder-val="{{ false }}">
+        <div style="flex: none; padding-bottom: 16px; display: flex; flex-direction: column">
+          <div class="lhead"><p>Results</p></div>
+          <sc-if value="{{loading}}" hint-placeholder-val="{{ false }}">
+            <p role="status" style="margin: 0; padding: 11px 16px; font-size: 16px; line-height: 22px">Searching...</p>
+          </sc-if>
+          <sc-if value="{{notLoading}}" hint-placeholder-val="{{ true }}">
+            <sc-for list="{{sugg}}" as="r" hint-placeholder-count="4">
+              <button type="button" class="lrow" onClick="{{r.go}}"><span><sc-for list="{{r.segs}}" as="g"><span style="color: {{g.color}}">{{g.text}}</span></sc-for><span style="color: #767676"> in </span><strong style="font-weight: 600">{{r.cat}}</strong></span></button>
+            </sc-for>
+          </sc-if>
+        </div>
+        <sc-if value="{{hasDes}}" hint-placeholder-val="{{ true }}">
+          <div style="flex: none; padding-bottom: 16px; display: flex; flex-direction: column">
+            <div class="lhead"><p>Designers</p></div>
+            <sc-for list="{{des}}" as="d" hint-placeholder-count="5"><button type="button" class="lrow" onClick="{{d.go}}">{{d.label}}</button></sc-for>
+          </div>
+        </sc-if>
+      </sc-if>
+
+      <!-- Recent (or Trending when there is no history) -->
+      <sc-if value="{{hasRecent}}" hint-placeholder-val="{{ true }}">
+        <div style="flex: none; padding-bottom: 16px; display: flex; flex-direction: column">
+          <div class="lhead"><p>Recent searches</p><button type="button" onClick="{{clearRecent}}" style="padding: 14px 0; margin: -14px 0; border: 0; background: none; font-family: Inter, sans-serif; font-size: 12px; line-height: 16px; font-weight: 600; color: #767676; text-decoration: underline; cursor: pointer">Clear all</button></div>
+          <sc-for list="{{recent}}" as="r" hint-placeholder-count="5">
+            <div style="display: flex; align-items: center">
+              <button type="button" class="lrow" onClick="{{r.go}}" style="padding-right: 0"><span style="flex: 1 0 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.label}}</span></button>
+              <button type="button" onClick="{{r.remove}}" aria-label="{{r.removeLabel}}" style="width: 44px; height: 44px; margin-right: 2px; padding: 14px; border: 0; background: none; cursor: pointer; flex: none"><img src="../assets/close-16.svg" alt="" style="width: 16px; height: 16px; display: block"></button>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{noRecent}}" hint-placeholder-val="{{ false }}">
+        <div style="flex: none; padding-bottom: 16px; display: flex; flex-direction: column">
+          <div class="lhead"><p>Trending searches</p></div>
+          <sc-for list="{{trending}}" as="t" hint-placeholder-count="5"><button type="button" class="lrow" onClick="{{t.go}}">{{t.label}}</button></sc-for>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{toast}}" hint-placeholder-val="{{ false }}">
+    <div role="status" class="toast" style="position: absolute; left: 50%; bottom: 100px; transform: translateX(-50%); z-index: 9; background: #111111; color: #FFFFFF; border-radius: 2px; padding: 8px 12px; font-size: 12px; line-height: 16px; white-space: nowrap; box-shadow: 0 2px 10px rgba(0,0,0,0.1)">{{toastText}}</div>
+  </sc-if>
+
+  <!-- ================= TAB BAR ================= -->
+  <nav aria-label="Main" style="flex: none; background: #FFFFFF; border-top: 0.5px solid #CBCBCB; position: relative; z-index: 4">
+    <div style="padding: 0 8px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr))">
+      <a href="#" onClick="{{goHome}}" aria-current="{{homeCurrent}}" style="height: 50px; display: flex; flex-direction: column; align-items: center"><img src="../assets/tab-home.svg" alt="" style="width: 36px; height: 36px; display: block"><span style="font-size: 10px; line-height: 14px; font-weight: 500; color: #111111">Home</span></a>
+      <a href="#" onClick="{{noop}}" style="height: 50px; display: flex; flex-direction: column; align-items: center"><img src="../assets/tab-categories.svg" alt="" style="width: 36px; height: 36px; display: block"><span style="font-size: 10px; line-height: 14px; color: rgba(118,118,118,0.75)">Categories</span></a>
+      <a href="#" onClick="{{noop}}" style="height: 50px; display: flex; flex-direction: column; align-items: center"><img src="../assets/tab-bag.svg" alt="" style="width: 36px; height: 36px; display: block"><span style="font-size: 10px; line-height: 14px; color: rgba(118,118,118,0.75)">Bag</span></a>
+      <a href="#" onClick="{{noop}}" style="height: 50px; display: flex; flex-direction: column; align-items: center"><img src="../assets/tab-designers.svg" alt="" style="width: 36px; height: 36px; display: block"><span style="font-size: 10px; line-height: 14px; color: rgba(118,118,118,0.75)">Designers</span></a>
+      <a href="#" onClick="{{noop}}" style="height: 50px; display: flex; flex-direction: column; align-items: center"><img src="../assets/tab-account.svg" alt="" style="width: 36px; height: 36px; display: block"><span style="font-size: 10px; line-height: 14px; color: rgba(118,118,118,0.75)">Account</span></a>
+    </div>
+    <div aria-hidden="true" style="height: 34px"></div>
+  </nav>
+</div>
+</template>
+<script>(function(global,factory){typeof exports==="object"&&typeof module!=="undefined"?module.exports=factory():typeof define==="function"&&define.amd?define(factory):(global=global||self,global.morphdom=factory())})(this,function(){"use strict";var DOCUMENT_FRAGMENT_NODE=11;function morphAttrs(fromNode,toNode){var toNodeAttrs=toNode.attributes;var attr;var attrName;var attrNamespaceURI;var attrValue;var fromValue;if(toNode.nodeType===DOCUMENT_FRAGMENT_NODE||fromNode.nodeType===DOCUMENT_FRAGMENT_NODE){return}for(var i=toNodeAttrs.length-1;i>=0;i--){attr=toNodeAttrs[i];attrName=attr.name;attrNamespaceURI=attr.namespaceURI;attrValue=attr.value;if(attrNamespaceURI){attrName=attr.localName||attrName;fromValue=fromNode.getAttributeNS(attrNamespaceURI,attrName);if(fromValue!==attrValue){if(attr.prefix==="xmlns"){attrName=attr.name}fromNode.setAttributeNS(attrNamespaceURI,attrName,attrValue)}}else{fromValue=fromNode.getAttribute(attrName);if(fromValue!==attrValue){fromNode.setAttribute(attrName,attrValue)}}}var fromNodeAttrs=fromNode.attributes;for(var d=fromNodeAttrs.length-1;d>=0;d--){attr=fromNodeAttrs[d];attrName=attr.name;attrNamespaceURI=attr.namespaceURI;if(attrNamespaceURI){attrName=attr.localName||attrName;if(!toNode.hasAttributeNS(attrNamespaceURI,attrName)){fromNode.removeAttributeNS(attrNamespaceURI,attrName)}}else{if(!toNode.hasAttribute(attrName)){fromNode.removeAttribute(attrName)}}}}var range;var NS_XHTML="http://www.w3.org/1999/xhtml";var doc=typeof document==="undefined"?undefined:document;var HAS_TEMPLATE_SUPPORT=!!doc&&"content"in doc.createElement("template");var HAS_RANGE_SUPPORT=!!doc&&doc.createRange&&"createContextualFragment"in doc.createRange();function createFragmentFromTemplate(str){var template=doc.createElement("template");template.innerHTML=str;return template.content.childNodes[0]}function createFragmentFromRange(str){if(!range){range=doc.createRange();range.selectNode(doc.body)}var fragment=range.createContextualFragment(str);return fragment.childNodes[0]}function createFragmentFromWrap(str){var fragment=doc.createElement("body");fragment.innerHTML=str;return fragment.childNodes[0]}function toElement(str){str=str.trim();if(HAS_TEMPLATE_SUPPORT){return createFragmentFromTemplate(str)}else if(HAS_RANGE_SUPPORT){return createFragmentFromRange(str)}return createFragmentFromWrap(str)}function compareNodeNames(fromEl,toEl){var fromNodeName=fromEl.nodeName;var toNodeName=toEl.nodeName;var fromCodeStart,toCodeStart;if(fromNodeName===toNodeName){return true}fromCodeStart=fromNodeName.charCodeAt(0);toCodeStart=toNodeName.charCodeAt(0);if(fromCodeStart<=90&&toCodeStart>=97){return fromNodeName===toNodeName.toUpperCase()}else if(toCodeStart<=90&&fromCodeStart>=97){return toNodeName===fromNodeName.toUpperCase()}else{return false}}function createElementNS(name,namespaceURI){return!namespaceURI||namespaceURI===NS_XHTML?doc.createElement(name):doc.createElementNS(namespaceURI,name)}function moveChildren(fromEl,toEl){var curChild=fromEl.firstChild;while(curChild){var nextChild=curChild.nextSibling;toEl.appendChild(curChild);curChild=nextChild}return toEl}function syncBooleanAttrProp(fromEl,toEl,name){if(fromEl[name]!==toEl[name]){fromEl[name]=toEl[name];if(fromEl[name]){fromEl.setAttribute(name,"")}else{fromEl.removeAttribute(name)}}}var specialElHandlers={OPTION:function(fromEl,toEl){var parentNode=fromEl.parentNode;if(parentNode){var parentName=parentNode.nodeName.toUpperCase();if(parentName==="OPTGROUP"){parentNode=parentNode.parentNode;parentName=parentNode&&parentNode.nodeName.toUpperCase()}if(parentName==="SELECT"&&!parentNode.hasAttribute("multiple")){if(fromEl.hasAttribute("selected")&&!toEl.selected){fromEl.setAttribute("selected","selected");fromEl.removeAttribute("selected")}parentNode.selectedIndex=-1}}syncBooleanAttrProp(fromEl,toEl,"selected")},INPUT:function(fromEl,toEl){syncBooleanAttrProp(fromEl,toEl,"checked");syncBooleanAttrProp(fromEl,toEl,"disabled");if(fromEl.value!==toEl.value){fromEl.value=toEl.value}if(!toEl.hasAttribute("value")){fromEl.removeAttribute("value")}},TEXTAREA:function(fromEl,toEl){var newValue=toEl.value;if(fromEl.value!==newValue){fromEl.value=newValue}var firstChild=fromEl.firstChild;if(firstChild){var oldValue=firstChild.nodeValue;if(oldValue==newValue||!newValue&&oldValue==fromEl.placeholder){return}firstChild.nodeValue=newValue}},SELECT:function(fromEl,toEl){if(!toEl.hasAttribute("multiple")){var selectedIndex=-1;var i=0;var curChild=fromEl.firstChild;var optgroup;var nodeName;while(curChild){nodeName=curChild.nodeName&&curChild.nodeName.toUpperCase();if(nodeName==="OPTGROUP"){optgroup=curChild;curChild=optgroup.firstChild}else{if(nodeName==="OPTION"){if(curChild.hasAttribute("selected")){selectedIndex=i;break}i++}curChild=curChild.nextSibling;if(!curChild&&optgroup){curChild=optgroup.nextSibling;optgroup=null}}}fromEl.selectedIndex=selectedIndex}}};var ELEMENT_NODE=1;var DOCUMENT_FRAGMENT_NODE$1=11;var TEXT_NODE=3;var COMMENT_NODE=8;function noop(){}function defaultGetNodeKey(node){if(node){return node.getAttribute&&node.getAttribute("id")||node.id}}function morphdomFactory(morphAttrs){return function morphdom(fromNode,toNode,options){if(!options){options={}}if(typeof toNode==="string"){if(fromNode.nodeName==="#document"||fromNode.nodeName==="HTML"||fromNode.nodeName==="BODY"){var toNodeHtml=toNode;toNode=doc.createElement("html");toNode.innerHTML=toNodeHtml}else{toNode=toElement(toNode)}}else if(toNode.nodeType===DOCUMENT_FRAGMENT_NODE$1){toNode=toNode.firstElementChild}var getNodeKey=options.getNodeKey||defaultGetNodeKey;var onBeforeNodeAdded=options.onBeforeNodeAdded||noop;var onNodeAdded=options.onNodeAdded||noop;var onBeforeElUpdated=options.onBeforeElUpdated||noop;var onElUpdated=options.onElUpdated||noop;var onBeforeNodeDiscarded=options.onBeforeNodeDiscarded||noop;var onNodeDiscarded=options.onNodeDiscarded||noop;var onBeforeElChildrenUpdated=options.onBeforeElChildrenUpdated||noop;var skipFromChildren=options.skipFromChildren||noop;var addChild=options.addChild||function(parent,child){return parent.appendChild(child)};var childrenOnly=options.childrenOnly===true;var fromNodesLookup=Object.create(null);var keyedRemovalList=[];function addKeyedRemoval(key){keyedRemovalList.push(key)}function walkDiscardedChildNodes(node,skipKeyedNodes){if(node.nodeType===ELEMENT_NODE){var curChild=node.firstChild;while(curChild){var key=undefined;if(skipKeyedNodes&&(key=getNodeKey(curChild))){addKeyedRemoval(key)}else{onNodeDiscarded(curChild);if(curChild.firstChild){walkDiscardedChildNodes(curChild,skipKeyedNodes)}}curChild=curChild.nextSibling}}}function removeNode(node,parentNode,skipKeyedNodes){if(onBeforeNodeDiscarded(node)===false){return}if(parentNode){parentNode.removeChild(node)}onNodeDiscarded(node);walkDiscardedChildNodes(node,skipKeyedNodes)}function indexTree(node){if(node.nodeType===ELEMENT_NODE||node.nodeType===DOCUMENT_FRAGMENT_NODE$1){var curChild=node.firstChild;while(curChild){var key=getNodeKey(curChild);if(key){fromNodesLookup[key]=curChild}indexTree(curChild);curChild=curChild.nextSibling}}}indexTree(fromNode);function handleNodeAdded(el){onNodeAdded(el);var curChild=el.firstChild;while(curChild){var nextSibling=curChild.nextSibling;var key=getNodeKey(curChild);if(key){var unmatchedFromEl=fromNodesLookup[key];if(unmatchedFromEl&&compareNodeNames(curChild,unmatchedFromEl)){curChild.parentNode.replaceChild(unmatchedFromEl,curChild);morphEl(unmatchedFromEl,curChild)}else{handleNodeAdded(curChild)}}else{handleNodeAdded(curChild)}curChild=nextSibling}}function cleanupFromEl(fromEl,curFromNodeChild,curFromNodeKey){while(curFromNodeChild){var fromNextSibling=curFromNodeChild.nextSibling;if(curFromNodeKey=getNodeKey(curFromNodeChild)){addKeyedRemoval(curFromNodeKey)}else{removeNode(curFromNodeChild,fromEl,true)}curFromNodeChild=fromNextSibling}}function morphEl(fromEl,toEl,childrenOnly){var toElKey=getNodeKey(toEl);if(toElKey){delete fromNodesLookup[toElKey]}if(!childrenOnly){var beforeUpdateResult=onBeforeElUpdated(fromEl,toEl);if(beforeUpdateResult===false){return}else if(beforeUpdateResult instanceof HTMLElement){fromEl=beforeUpdateResult;indexTree(fromEl)}morphAttrs(fromEl,toEl);onElUpdated(fromEl);if(onBeforeElChildrenUpdated(fromEl,toEl)===false){return}}if(fromEl.nodeName!=="TEXTAREA"){morphChildren(fromEl,toEl)}else{specialElHandlers.TEXTAREA(fromEl,toEl)}}function morphChildren(fromEl,toEl){var skipFrom=skipFromChildren(fromEl,toEl);var curToNodeChild=toEl.firstChild;var curFromNodeChild=fromEl.firstChild;var curToNodeKey;var curFromNodeKey;var fromNextSibling;var toNextSibling;var matchingFromEl;outer:while(curToNodeChild){toNextSibling=curToNodeChild.nextSibling;curToNodeKey=getNodeKey(curToNodeChild);while(!skipFrom&&curFromNodeChild){fromNextSibling=curFromNodeChild.nextSibling;if(curToNodeChild.isSameNode&&curToNodeChild.isSameNode(curFromNodeChild)){curToNodeChild=toNextSibling;curFromNodeChild=fromNextSibling;continue outer}curFromNodeKey=getNodeKey(curFromNodeChild);var curFromNodeType=curFromNodeChild.nodeType;var isCompatible=undefined;if(curFromNodeType===curToNodeChild.nodeType){if(curFromNodeType===ELEMENT_NODE){if(curToNodeKey){if(curToNodeKey!==curFromNodeKey){if(matchingFromEl=fromNodesLookup[curToNodeKey]){if(fromNextSibling===matchingFromEl){isCompatible=false}else{fromEl.insertBefore(matchingFromEl,curFromNodeChild);if(curFromNodeKey){addKeyedRemoval(curFromNodeKey)}else{removeNode(curFromNodeChild,fromEl,true)}curFromNodeChild=matchingFromEl;curFromNodeKey=getNodeKey(curFromNodeChild)}}else{isCompatible=false}}}else if(curFromNodeKey){isCompatible=false}isCompatible=isCompatible!==false&&compareNodeNames(curFromNodeChild,curToNodeChild);if(isCompatible){morphEl(curFromNodeChild,curToNodeChild)}}else if(curFromNodeType===TEXT_NODE||curFromNodeType==COMMENT_NODE){isCompatible=true;if(curFromNodeChild.nodeValue!==curToNodeChild.nodeValue){curFromNodeChild.nodeValue=curToNodeChild.nodeValue}}}if(isCompatible){curToNodeChild=toNextSibling;curFromNodeChild=fromNextSibling;continue outer}if(curFromNodeKey){addKeyedRemoval(curFromNodeKey)}else{removeNode(curFromNodeChild,fromEl,true)}curFromNodeChild=fromNextSibling}if(curToNodeKey&&(matchingFromEl=fromNodesLookup[curToNodeKey])&&compareNodeNames(matchingFromEl,curToNodeChild)){if(!skipFrom){addChild(fromEl,matchingFromEl)}morphEl(matchingFromEl,curToNodeChild)}else{var onBeforeNodeAddedResult=onBeforeNodeAdded(curToNodeChild);if(onBeforeNodeAddedResult!==false){if(onBeforeNodeAddedResult){curToNodeChild=onBeforeNodeAddedResult}if(curToNodeChild.actualize){curToNodeChild=curToNodeChild.actualize(fromEl.ownerDocument||doc)}addChild(fromEl,curToNodeChild);handleNodeAdded(curToNodeChild)}}curToNodeChild=toNextSibling;curFromNodeChild=fromNextSibling}cleanupFromEl(fromEl,curFromNodeChild,curFromNodeKey);var specialElHandler=specialElHandlers[fromEl.nodeName];if(specialElHandler){specialElHandler(fromEl,toEl)}}var morphedNode=fromNode;var morphedNodeType=morphedNode.nodeType;var toNodeType=toNode.nodeType;if(!childrenOnly){if(morphedNodeType===ELEMENT_NODE){if(toNodeType===ELEMENT_NODE){if(!compareNodeNames(fromNode,toNode)){onNodeDiscarded(fromNode);morphedNode=moveChildren(fromNode,createElementNS(toNode.nodeName,toNode.namespaceURI))}}else{morphedNode=toNode}}else if(morphedNodeType===TEXT_NODE||morphedNodeType===COMMENT_NODE){if(toNodeType===morphedNodeType){if(morphedNode.nodeValue!==toNode.nodeValue){morphedNode.nodeValue=toNode.nodeValue}return morphedNode}else{morphedNode=toNode}}}if(morphedNode===toNode){onNodeDiscarded(fromNode)}else{if(toNode.isSameNode&&toNode.isSameNode(morphedNode)){return}morphEl(morphedNode,toNode,childrenOnly);if(keyedRemovalList){for(var i=0,len=keyedRemovalList.length;i<len;i++){var elToRemove=fromNodesLookup[keyedRemovalList[i]];if(elToRemove){removeNode(elToRemove,elToRemove.parentNode,false)}}}}if(!childrenOnly&&morphedNode!==fromNode&&fromNode.parentNode){if(morphedNode.actualize){morphedNode=morphedNode.actualize(fromNode.ownerDocument||doc)}fromNode.parentNode.replaceChild(morphedNode,fromNode)}return morphedNode}}var morphdom=morphdomFactory(morphAttrs);return morphdom});
+/* dc-lite: a small stand-in for the Claude Design canvas runtime, so the search
+   prototypes run on GitHub Pages. It renders a board's <template> with the component's
+   renderVals(): {{holes}}, <sc-if>, <sc-for>, onX handlers and ref, and patches the page
+   with morphdom so animations, transitions and input focus survive re-renders. */
+(function () {
+  var HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
+  var WHOLE = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
+  var EVENTS = { onclick: 'click', onchange: 'input', onfocus: 'focusin', onkeydown: 'keydown', onsubmit: 'submit' };
+
+  function lookup(path, scope) {
+    path = path.trim();
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    if (path === 'null') return null;
+    if (/^-?\d+(\.\d+)?$/.test(path)) return Number(path);
+    if (/^(['"]).*\1$/.test(path)) return path.slice(1, -1);
+    var parts = path.split('.'), v = scope;
+    for (var i = 0; i < parts.length; i++) {
+      if (v == null) return undefined;
+      v = v[parts[i]];
+    }
+    return v;
+  }
+  function str(v) { return v == null ? '' : String(v); }
+
+  function DCLogic(props) { this.props = props || {}; this.state = null; }
+  DCLogic.prototype.setState = function (patch) {
+    var prev = this.state || {};
+    var next = typeof patch === 'function' ? patch(prev, this.props) : patch;
+    this.state = Object.assign({}, prev, next);
+    if (this.__schedule) this.__schedule();
+  };
+  DCLogic.prototype.forceUpdate = function () { if (this.__schedule) this.__schedule(); };
+
+  function mount(Component, tpl, root, defaults) {
+    var comp = new Component(Object.assign({}, defaults));
+    comp.props = Object.assign({}, defaults);
+    var registry = {}, seq = 0, pending = false, mounted = false;
+
+    function reg(fn) { var id = 'h' + (seq++); registry[id] = fn; return id; }
+
+    function renderChildren(srcParent, outParent, scope) {
+      for (var n = srcParent.firstChild; n; n = n.nextSibling) renderNode(n, outParent, scope);
+    }
+    function renderNode(n, out, scope) {
+      if (n.nodeType === 3) { out.appendChild(document.createTextNode(n.nodeValue.replace(HOLE, function (_, p) { return str(lookup(p, scope)); }))); return; }
+      if (n.nodeType !== 1) return;
+      var tag = n.tagName.toLowerCase();
+      if (tag === 'sc-if') {
+        var m = (n.getAttribute('value') || '').match(WHOLE);
+        if (m && lookup(m[1], scope)) renderChildren(n, out, scope);
+        return;
+      }
+      if (tag === 'sc-for') {
+        var lm = (n.getAttribute('list') || '').match(WHOLE);
+        var list = lm ? lookup(lm[1], scope) : null, as = n.getAttribute('as') || 'item';
+        (list || []).forEach(function (item, i) {
+          var s = Object.create(scope); s[as] = item; s.$index = i;
+          renderChildren(n, out, s);
+        });
+        return;
+      }
+      var el = n.namespaceURI === 'http://www.w3.org/2000/svg'
+        ? document.createElementNS(n.namespaceURI, n.tagName)
+        : document.createElement(n.tagName);
+      for (var i = 0; i < n.attributes.length; i++) {
+        var a = n.attributes[i], name = a.name, val = a.value, lname = name.toLowerCase();
+        if (lname.indexOf('hint-') === 0) continue;
+        var whole = val.match(WHOLE);
+        if (EVENTS[lname] && whole) {
+          var fn = lookup(whole[1], scope);
+          if (typeof fn === 'function') el.setAttribute('data-dc-on-' + EVENTS[lname], reg(fn));
+          continue;
+        }
+        if (lname === 'ref' && whole) {
+          var rf = lookup(whole[1], scope);
+          if (typeof rf === 'function') el.setAttribute('data-dc-ref', reg(rf));
+          continue;
+        }
+        var v = whole ? str(lookup(whole[1], scope)) : val.replace(HOLE, function (_, p) { return str(lookup(p, scope)); });
+        if (lname === 'class') { el.setAttribute('class', v); continue; }
+        el.setAttribute(name, v);
+      }
+      if (tag === 'input' && n.hasAttribute('value')) el.value = el.getAttribute('value');
+      renderChildren(n, el, scope);
+      out.appendChild(el);
+    }
+
+    function render() {
+      pending = false;
+      registry = {}; seq = 0;
+      var vals = comp.renderVals ? comp.renderVals() || {} : {};
+      var next = document.createElement('div');
+      next.id = root.id;
+      renderChildren(tpl.content, next, vals);
+      morphdom(root, next, {
+        onBeforeElUpdated: function (from, to) {
+          if (from.tagName === 'INPUT' && from === document.activeElement) {
+            if (from.value !== to.getAttribute('value')) from.value = to.getAttribute('value') || '';
+            for (var i = 0; i < to.attributes.length; i++) {
+              var a = to.attributes[i];
+              if (a.name !== 'value' && from.getAttribute(a.name) !== a.value) from.setAttribute(a.name, a.value);
+            }
+            for (var j = from.attributes.length - 1; j >= 0; j--) {
+              var b = from.attributes[j].name;
+              if (b !== 'value' && !to.hasAttribute(b)) from.removeAttribute(b);
+            }
+            return false;
+          }
+          return true;
+        }
+      });
+      var refs = root.querySelectorAll('[data-dc-ref]');
+      for (var k = 0; k < refs.length; k++) { var f = registry[refs[k].getAttribute('data-dc-ref')]; if (f) f(refs[k]); }
+      if (!mounted) { mounted = true; if (comp.componentDidMount) comp.componentDidMount(); }
+    }
+    comp.__schedule = function () { if (!pending) { pending = true; Promise.resolve().then(render); } };
+
+    ['click', 'input', 'focusin', 'keydown', 'submit'].forEach(function (type) {
+      root.addEventListener(type, function (e) {
+        var stopped = false, orig = e.stopPropagation;
+        e.stopPropagation = function () { stopped = true; orig.call(e); };
+        for (var t = e.target; t && t !== root.parentNode; t = t.parentNode) {
+          if (t.getAttribute && t.hasAttribute('data-dc-on-' + type)) {
+            var fn = registry[t.getAttribute('data-dc-on-' + type)];
+            if (fn) fn(e);
+            if (stopped) break;
+          }
+          if (t === root) break;
+        }
+      });
+    });
+    render();
+    window.addEventListener('pagehide', function () { if (comp.componentWillUnmount) comp.componentWillUnmount(); });
+    return comp;
+  }
+
+  window.DCLogic = DCLogic;
+  window.DCLite = { mount: mount };
+})();
+</script>
+<script>
+class Component extends DCLogic {
+  start() { return 'suggestions'; }
+  componentDidMount() {
+    var st = this.start();
+    if (st === 'home' && (this.props.showTip ?? false)) this.showTip(1000);
+    if (st !== 'home') this.focusField();
+    var Q = this.queries();
+    if (this.reduce()) { this.setState({ qi: 0, n: Q[0].length, phase: 'static' }); return; }
+    this.setState({ qi: 0, n: 0, phase: 'type' });
+    this.timer = setTimeout(() => this.step(), 600);
+  }
+  componentWillUnmount() { clearTimeout(this.timer); clearTimeout(this.tipTimer); clearTimeout(this.focusTimer); clearTimeout(this.loadTimer); clearTimeout(this.toastTimer); }
+  queries() {
+    return ['a black bag for evening', 'a dress for a summer wedding', 'a gift for him under AED 1,000', 'white leather sneakers', 'a fresh fragrance for her', 'a cashmere sweater for winter'];
+  }
+  step() {
+    var Q = this.queries(), s = this.state || {};
+    var qi = s.qi || 0, n = s.n || 0, phase = s.phase || 'type', q = Q[qi], delay = 60;
+    if (phase === 'type') {
+      if (n < q.length) { this.setState({ n: n + 1 }); delay = 55 + Math.random() * 45; }
+      else { this.setState({ phase: 'hold' }); delay = 1800; }
+    } else if (phase === 'hold') {
+      this.setState({ phase: 'delete' }); delay = 30;
+    } else if (phase === 'delete') {
+      if (n > 0) { this.setState({ n: n - 1 }); delay = 28; }
+      else { this.setState({ phase: 'type', qi: (qi + 1) % Q.length }); delay = 400; }
+    }
+    this.timer = setTimeout(() => this.step(), delay);
+  }
+  reduce() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
+  S() {
+    var s = this.state || {}, st = this.start();
+    var d = {
+      home: { screen: 'home', val: '', csOpen: true },
+      active: { screen: 'search', val: '', csOpen: true },
+      collapsed: { screen: 'search', val: '', csOpen: false },
+      suggestions: { screen: 'search', val: 'A black bag for evening', csOpen: true }
+    }[st];
+    var pick = (k) => s[k] !== undefined ? s[k] : d[k];
+    return {
+      screen: pick('screen'), val: pick('val'), csOpen: pick('csOpen'), loading: !!s.loading,
+      recent: s.recent !== undefined ? s.recent : ((this.props.hasHistory ?? true) ? ['gift cards', 'flat shoes', 'womens trainers', 'mens trainers', 'Nike'] : []),
+      tip: s.tip || null
+    };
+  }
+  showTip(delay) { clearTimeout(this.tipTimer); this.setState({ tip: 'mounted' }); this.tipTimer = setTimeout(() => this.setState({ tip: 'in' }), delay); }
+  hideTip() { clearTimeout(this.tipTimer); this.setState({ tip: 'out' }); this.tipTimer = setTimeout(() => this.setState({ tip: 'gone' }), 400); }
+  focusField() { clearTimeout(this.focusTimer); this.focusTimer = setTimeout(() => { try { var el = document.getElementById('aq'); if (el) { el.focus(); var v = el.value.length; el.setSelectionRange(v, v); } } catch (e) {} }, 60); }
+  openSearch() {
+    var t = this.S().tip; if (t && t !== 'gone') { clearTimeout(this.tipTimer); this.setState({ tip: 'gone' }); }
+    this.setState({ screen: 'search', val: '', loading: false });
+    this.focusField();
+  }
+  type(v) {
+    clearTimeout(this.loadTimer);
+    var busy = v.trim() !== '' && !this.reduce();
+    this.setState({ val: v, loading: busy });
+    if (busy) this.loadTimer = setTimeout(() => this.setState({ loading: false }), 450);
+  }
+  fill(v) { this.type(v); this.focusField(); }
+  toast(text) { clearTimeout(this.toastTimer); this.setState({ toast: text }); this.toastTimer = setTimeout(() => this.setState({ toast: null }), 1600); }
+  go(q) {
+    q = (q || '').trim(); if (!q) return;
+    var r = this.S().recent.filter((x) => x.toLowerCase() !== q.toLowerCase()); r.unshift(q);
+    this.setState({ recent: r.slice(0, 5) });
+    this.toast('Goes to results page for “' + (q.length > 28 ? q.slice(0, 27) + '…' : q) + '”');
+  }
+  catalogue() {
+    return [
+      ['black evening bags', 'Handbags'], ['black evening clutches', 'Handbags'], ['black shoulder bags', 'Handbags'], ['black dresses', 'Dresses'],
+      ['black heels', 'Shoes'], ['bags for women', 'Handbags'], ['crossbody bags', 'Handbags'], ['tote bags', 'Handbags'],
+      ['evening dresses', 'Dresses'], ['evening shoes', 'Shoes'], ['dresses for a summer wedding', 'Dresses'], ['wedding guest dresses', 'Dresses'],
+      ['summer dresses', 'Dresses'], ['white sneakers', 'Shoes'], ['designer sneakers on sale', 'Sale'], ['silver clutches', 'Handbags'],
+      ['crystal mules', 'Shoes'], ['office bags', 'Handbags'], ['Dolce & Gabbana dresses', 'Dresses'], ['Dolce & Gabbana bags', 'Handbags']
+    ];
+  }
+  designers() { return ['Saint Laurent', 'Bottega Veneta', 'Jimmy Choo', 'Chloé', 'Staud', 'Self-Portrait', 'Dolce & Gabbana', 'Valentino', 'Zimmermann', 'Marc Jacobs', 'Loewe', 'Golden Goose']; }
+  products() {
+    return [
+      ['Saint Laurent', 'bags', 'black', 'evening'], ['Bottega Veneta', 'bags', 'black', 'evening wedding'], ['Staud', 'bags', 'black', 'evening'],
+      ['Jimmy Choo', 'bags', 'black', 'evening wedding'], ['Self-Portrait', 'bags', 'black', 'evening'], ['Chloé', 'bags', 'black', 'evening everyday'],
+      ['Dolce & Gabbana', 'bags', 'black', 'evening'], ['Marc Jacobs', 'bags', 'black', 'office everyday'], ['Loewe', 'bags', 'black', 'office'],
+      ['Valentino', 'dresses', 'black', 'evening'], ['Self-Portrait', 'dresses', 'pink', 'wedding summer'], ['Zimmermann', 'dresses', 'white', 'summer wedding'],
+      ['Dolce & Gabbana', 'dresses', 'black', 'evening wedding'], ['Jimmy Choo', 'heels', 'black', 'evening wedding'], ['Golden Goose', 'sneakers', 'white', 'everyday']
+    ];
+  }
+  tokens(q) {
+    var stop = { a: 1, an: 1, the: 1, for: 1, under: 1, with: 1, in: 1, of: 1, to: 1, and: 1, aed: 1, on: 1, my: 1 };
+    return q.toLowerCase().replace(/[^a-zà-ɏ&'\s]/g, ' ').split(/\s+/).filter((w) => w && w !== '&' && !stop[w]);
+  }
+  stem(t) { return (t.length > 3 && /[^s]s$/.test(t)) ? t.slice(0, -1) : t; }
+  segs(text, toks) {
+    var lower = text.toLowerCase(), mask = new Array(text.length).fill(false), hits = 0;
+    toks.forEach((tk) => {
+      var st = this.stem(tk), esc = st.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      var re = new RegExp('(^|[^a-zà-ɏ])(' + esc + ')', 'g'), m, found = false;
+      while ((m = re.exec(lower)) !== null) { var f = m.index + m[1].length; for (var i = f; i < f + st.length; i++) mask[i] = true; found = true; if (re.lastIndex === m.index) re.lastIndex++; }
+      if (found) hits++;
+    });
+    var out = [], cur = null;
+    for (var i = 0; i < text.length; i++) { if (!cur || cur.hl !== mask[i]) { cur = { hl: mask[i], text: '' }; out.push(cur); } cur.text += text[i]; }
+    return { hits: hits, segs: out.map((g) => ({ text: g.text, color: g.hl ? '#FA16C8' : '#767676' })) };
+  }
+  designersFor(toks) {
+    var byName = this.designers().filter((d) => toks.some((tk) => d.toLowerCase().indexOf(tk) >= 0));
+    if (byName.length) return byName;
+    var cat = { bag: 'bags', bags: 'bags', clutch: 'bags', clutches: 'bags', tote: 'bags', dress: 'dresses', dresses: 'dresses', heels: 'heels', sneakers: 'sneakers' };
+    var cols = ['black', 'white', 'pink', 'silver'], occs = ['evening', 'wedding', 'office', 'summer', 'everyday'];
+    var c = null, col = null, occ = [];
+    toks.forEach((t) => { if (cat[t]) c = cat[t]; if (cols.indexOf(t) >= 0) col = t; if (occs.indexOf(t) >= 0 || occs.indexOf(t.replace(/s$/, '')) >= 0) occ.push(t.replace(/s$/, '')); });
+    if (!c && !col && !occ.length) return [];
+    var seen = {}, out = [];
+    this.products().forEach((p) => {
+      if (c && p[1] !== c) return; if (col && p[2] !== col) return; if (occ.length && !occ.every((o) => p[3].indexOf(o) >= 0)) return;
+      if (!seen[p[0]]) { seen[p[0]] = 1; out.push(p[0]); }
+    });
+    return out;
+  }
+  renderVals() {
+    var s = this.state || {}, S = this.S();
+    var noop = (e) => { if (e && e.preventDefault) e.preventDefault(); };
+    var go = (q) => () => this.go(q);
+    var v = S.val, vt = v.trim(), toks = this.tokens(vt);
+    var sugg = this.catalogue().map((c) => { var r = this.segs(c[0], toks); return { cat: c[1], hits: r.hits, segs: r.segs, q: c[0] }; })
+      .filter((r) => r.hits > 0).sort((a, b) => b.hits - a.hits).slice(0, 4).map((r) => ({ cat: r.cat, segs: r.segs, go: go(r.q) }));
+    var des = this.designersFor(toks).slice(0, 5).map((d) => ({ label: d, go: go(d) }));
+    var isHome = S.screen === 'home', isSearch = S.screen === 'search';
+    var csShown = !!S.csOpen && (vt === '' || !!s.csPeek);
+    var examples = ['A black bag for evening', 'A dress for a summer wedding', 'Dolce & Gabbana', 'White sneakers under AED 2,000'];
+    var trending = ['valentines', "women's denim", "women's coats", 'new parent starter kit', 'adidas'];
+    return {
+      isHome: isHome, isSearch: isSearch, isResults: false,
+      typed: this.queries()[s.qi || 0].slice(0, s.n || 0),
+      homeCurrent: isHome ? 'page' : 'false',
+      tipMounted: !!S.tip && S.tip !== 'gone',
+      tipOpacity: S.tip === 'in' ? 1 : 0,
+      tipTransform: S.tip === 'in' ? 'none' : (S.tip === 'out' ? 'translateY(-4px)' : 'translateY(8px)'),
+      tipPointer: S.tip === 'in' ? 'auto' : 'none',
+      dismissTip: () => this.hideTip(),
+      openSearch: () => this.openSearch(),
+      val: v, hasVal: v !== '', isEmpty: v === '', caretColor: v === '' ? 'transparent' : '#111111',
+      onType: (e) => this.type(e.target.value),
+      clearVal: () => { clearTimeout(this.loadTimer); this.setState({ val: '', loading: false }); this.focusField(); },
+      submitForm: (e) => { e.preventDefault(); this.go(S.val); },
+      cancel: () => { clearTimeout(this.loadTimer); this.setState({ screen: 'home', val: '', loading: false }); },
+      goHome: (e) => { noop(e); this.setState({ screen: 'home', val: '' }); },
+      csOpen: csShown, csExpanded: csShown ? 'true' : 'false', csCta: csShown ? 'Hide' : 'How it works',
+      toggleCs: () => this.setState(csShown ? { csOpen: false, csPeek: false } : { csOpen: true, csPeek: vt !== '' }),
+      examples: examples.map((x) => ({ label: x, go: () => this.fill(x) })),
+      showTyping: isSearch && vt !== '',
+      loading: !!S.loading, notLoading: !S.loading,
+      sugg: sugg, des: des, hasDes: des.length > 0,
+      hasRecent: S.recent.length > 0, noRecent: S.recent.length === 0,
+      recent: S.recent.map((r) => ({ label: r, go: go(r), removeLabel: 'Remove ' + r + ' from recent searches', remove: () => this.setState({ recent: S.recent.filter((x) => x !== r) }) })),
+      clearRecent: () => this.setState({ recent: [] }),
+      trending: trending.map((t) => ({ label: t, go: go(t) })),
+      toast: !!s.toast, toastText: s.toast || '',
+      noop: noop,
+      onKey: (e) => { if (e.key === 'Escape' && isSearch) { this.setState({ screen: 'home', val: '' }); } }
+    };
+  }
+}
+
+DCLite.mount(Component, document.getElementById('tpl'), document.getElementById('root'), {"showTip": false, "hasHistory": true});
+</script>
+</body>
+</html>
