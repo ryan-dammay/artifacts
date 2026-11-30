@@ -1104,11 +1104,12 @@
     }
    ],
    "notes": "As a shopper, I want to see example searches written in everyday language so that I know I can describe what I need, including an occasion or style, to find relevant products.",
-   "ready": false,
+   "ready": true,
    "start": "2026-11-23",
-   "status": "in-progress",
+   "status": "done",
    "title": "APP - Help Customers discover Contextual Search",
-   "updatedAt": 1796021596299
+   "updatedAt": 1796021600764,
+   "completedOn": "2026-11-30"
   }
  },
  {
