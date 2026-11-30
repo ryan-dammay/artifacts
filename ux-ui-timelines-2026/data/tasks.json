@@ -917,7 +917,7 @@
    "assignee": "Anjali",
    "createdAt": 1795086059136,
    "createdBy": "u_XhpqJMkeIsGAbDcqsWXk3A",
-   "date": "2026-11-24",
+   "date": "2026-12-01",
    "dateHistory": [
     {
      "at": 1795426321598,
@@ -932,9 +932,23 @@
       "end": "2026-11-24",
       "start": "2026-11-19"
      }
+    },
+    {
+     "at": 1796015702544,
+     "by": "u_XhpqJMkeIsGAbDcqsWXk3A",
+     "from": {
+      "start": "2026-11-19",
+      "end": "2026-11-24"
+     },
+     "to": {
+      "start": "2026-11-19",
+      "end": "2026-12-01"
+     },
+     "reason": "",
+     "late": true
     }
    ],
-   "end": "2026-11-24",
+   "end": "2026-12-01",
    "highlight": false,
    "links": [
     {
@@ -951,7 +965,7 @@
    "start": "2026-11-19",
    "status": "in-progress",
    "title": "Amber Journey Analysis",
-   "updatedAt": 1795761250501
+   "updatedAt": 1796015702557
   }
  },
  {
