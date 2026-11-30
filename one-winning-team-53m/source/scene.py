@@ -8,7 +8,7 @@ DUR = 16.0
 CX = W / 2
 
 POPPINS = "/usr/share/fonts/truetype/google-fonts/Poppins-Medium.ttf"
-SERIF = "/usr/share/fonts/truetype/google-fonts/ofl/cardo/Cardo-Bold.ttf"
+SERIF = "/usr/share/fonts/truetype/google-fonts/Poppins-Medium.ttf"  # headline (sans)
 
 rng = np.random.default_rng(53)
 
@@ -242,13 +242,13 @@ GOLD = gold_shader(0, 0, 1400, 1100)
 
 # ---------------------------------------------------------------- headline
 serif_tf = skia.Typeface.MakeFromFile(SERIF)
-HEAD_SIZE = 54.0
+HEAD_SIZE = 52.0
 head_font = skia.Font(serif_tf, HEAD_SIZE)
 HEAD_LINES = ["ONE", "WINNING", "TEAM"]
-HEAD_TRACK = 0.40 * HEAD_SIZE
-HEAD_LEAD = HEAD_SIZE * 1.36
+HEAD_TRACK = 0.45 * HEAD_SIZE
+HEAD_LEAD = HEAD_SIZE * 1.62
 HEAD_CX = 1826.0
-HEAD_TOP = 984.0
+HEAD_TOP = 972.0
 
 def layout_headline():
     letters = []  # (char, x, baseline, line index, index)
