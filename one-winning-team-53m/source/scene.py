@@ -4,7 +4,7 @@ import skia
 
 W, H = 3840, 2160
 FPS = 30
-DUR = 14.0
+DUR = 16.0
 CX = W / 2
 
 POPPINS = "/usr/share/fonts/truetype/google-fonts/Poppins-Medium.ttf"
@@ -273,7 +273,16 @@ def layout_headline():
 HEAD_LETTERS, HEAD_W = layout_headline()
 
 # ---------------------------------------------------------------- timeline
+OUT_CONTENT = (13.3, 14.7)   # numerals + headline fade out
+OUT_LIGHT = (14.3, 15.6)     # then the spotlight goes off -> black, matches frame 0
+
+def content_alpha(t):
+    return 1.0 - smooth(*OUT_CONTENT, t)
+
 def spot_intensity(t):
+    return _spot_on(t) * (1.0 - smooth(*OUT_LIGHT, t))
+
+def _spot_on(t):
     if t < 0.5: return 0.0
     # flicker on
     if t < 0.62: return 0.55 * smooth(0.5, 0.62, t)
@@ -330,7 +339,8 @@ class Renderer:
         c = self.surf.getCanvas()
         c.clear(skia.ColorBLACK)
         I = spot_intensity(t)
-        s = 1.0 + 0.04 * ease_io(0, DUR, t)
+        s = 1.0 + 0.04 * ease_io(0, OUT_LIGHT[1], t)
+        C = content_alpha(t)
         c.save()
         c.translate(CX, H * 0.5)
         c.scale(s, s)
@@ -339,7 +349,7 @@ class Renderer:
 
         c.drawImage(self.bg, 0, 0)
         # numerals fill
-        fa = smooth(*FILL_T, t)
+        fa = smooth(*FILL_T, t) * C
         if fa > 0:
             c.drawImage(self.fills, 0, 0, samp, skia.Paint(Alphaf=fa))
         # beam
@@ -350,8 +360,8 @@ class Renderer:
 
         # outlines, lit by the beam
         self._tips = []
-        if t >= DRAW_T[0][0]:
-            c.saveLayer(None, None)
+        if t >= DRAW_T[0][0] and C > 0:
+            c.saveLayer(None, skia.Paint(Alphaf=C))
             self.strokes(c, t)
             c.drawImage(self.light, 0, 0, samp, skia.Paint(BlendMode=skia.BlendMode.kDstIn))
             c.restore()
@@ -375,7 +385,7 @@ class Renderer:
                                 skia.Paint(BlendMode=skia.BlendMode.kPlus, Alphaf=0.9))
 
         # headline
-        self.headline(c, t)
+        self.headline(c, t, C)
 
         # particles
         if I > 0:
@@ -384,13 +394,13 @@ class Renderer:
         c.drawImage(self.vig, 0, 0)
         return self.surf
 
-    def headline(self, c, t):
-        if t < HEAD_T0:
+    def headline(self, c, t, C=1.0):
+        if t < HEAD_T0 or C <= 0:
             return
         n = len(HEAD_LETTERS)
         for ch, x, base, li, idx in HEAD_LETTERS:
             st = HEAD_T0 + idx * 0.07
-            a = smooth(st, st + 0.9, t)
+            a = smooth(st, st + 0.9, t) * C
             if a <= 0:
                 continue
             dy = (1 - ease_out(st, st + 1.1, t)) * 26
