@@ -1097,6 +1097,10 @@
     {
      "label": "Jira #BLMHD-3581",
      "url": "https://bloomingdalesme.atlassian.net/browse/BLMHD-3581"
+    },
+    {
+     "label": "URL",
+     "url": "https://ryan-dammay.github.io/artifacts/blm-contextual-search/app/"
     }
    ],
    "notes": "As a shopper, I want to see example searches written in everyday language so that I know I can describe what I need, including an occasion or style, to find relevant products.",
@@ -1104,7 +1108,7 @@
    "start": "2026-11-23",
    "status": "in-progress",
    "title": "APP - Help Customers discover Contextual Search",
-   "updatedAt": 1795628497945
+   "updatedAt": 1796021596299
   }
  },
  {
