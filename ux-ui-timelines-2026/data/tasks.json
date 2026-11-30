@@ -710,7 +710,7 @@
    "assignee": "Talal",
    "createdAt": 1794901217088,
    "createdBy": "gh-talal",
-   "date": "2026-11-25",
+   "date": "2026-12-02",
    "dateHistory": [
     {
      "at": 1794903939653,
@@ -739,9 +739,23 @@
       "end": "2026-11-25",
       "start": "2026-11-09"
      }
+    },
+    {
+     "at": 1796024562860,
+     "by": null,
+     "from": {
+      "start": "2026-11-09",
+      "end": "2026-11-25"
+     },
+     "to": {
+      "start": "2026-11-09",
+      "end": "2026-12-02"
+     },
+     "reason": "",
+     "late": true
     }
    ],
-   "end": "2026-11-25",
+   "end": "2026-12-02",
    "highlight": false,
    "links": [
     {
@@ -754,7 +768,7 @@
    "start": "2026-11-09",
    "status": "in-progress",
    "title": "Amber Flow Research",
-   "updatedAt": 1795498871509
+   "updatedAt": 1796024562878
   }
  },
  {
