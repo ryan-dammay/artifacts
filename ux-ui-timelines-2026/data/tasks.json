@@ -1182,49 +1182,49 @@
  {
   "id": "gh-mx8i1rrt-cp09s",
   "data": {
-   "title": "Beauty Strategy Tech & Product Deck 2026",
-   "start": "2026-11-30",
-   "end": "2026-12-01",
-   "date": "2026-12-01",
-   "status": "in-progress",
-   "ready": true,
-   "highlight": false,
    "area": "Bloomingdale's",
    "assignee": "Anjali",
-   "notes": "To present all the features we released this year and the upcoming projects for 2027 to the beauty team",
+   "createdAt": 1796359472345,
+   "createdBy": "u_XhpqJMkeIsGAbDcqsWXk3A",
+   "date": "2026-12-01",
+   "end": "2026-12-01",
+   "highlight": false,
    "links": [
     {
      "label": "URL",
      "url": "https://altayer2013-my.sharepoint.com/:p:/g/personal/esummerfield_altayer_com/IQAXEU3nbqLNT6N5MIakR0jxAZs5Uqy_v2RHkhBptsQY0Ak?e=3L5mqZ"
     }
    ],
-   "createdAt": 1796359472345,
-   "createdBy": "u_XhpqJMkeIsGAbDcqsWXk3A",
+   "notes": "To present all the features we released this year and the upcoming projects for 2027 to the beauty team",
+   "ready": true,
+   "start": "2026-11-30",
+   "status": "in-progress",
+   "title": "Beauty Strategy Tech & Product Deck 2026",
    "updatedAt": 1796359472345
   }
  },
  {
   "id": "gh-mx8i3p1f-9o68v",
   "data": {
-   "title": "Beauty Concierge Mockup",
-   "start": "2026-11-30",
-   "end": "2026-12-04",
-   "date": "2026-12-04",
-   "status": "done",
-   "ready": true,
-   "highlight": false,
    "area": "Bloomingdale's",
    "assignee": "Anjali",
-   "notes": "Create a first draft of how the beauty concierge feature on BLM will look like to present to the beauty team",
+   "completedOn": "2026-11-30",
+   "createdAt": 1796359562115,
+   "createdBy": "u_XhpqJMkeIsGAbDcqsWXk3A",
+   "date": "2026-12-04",
+   "end": "2026-12-04",
+   "highlight": false,
    "links": [
     {
      "label": "URL",
      "url": "https://anjali-s99.github.io/amber-journey/beauty-concierge/"
     }
    ],
-   "createdAt": 1796359562115,
-   "completedOn": "2026-11-30",
-   "createdBy": "u_XhpqJMkeIsGAbDcqsWXk3A",
+   "notes": "Create a first draft of how the beauty concierge feature on BLM will look like to present to the beauty team",
+   "ready": true,
+   "start": "2026-11-30",
+   "status": "done",
+   "title": "Beauty Concierge Mockup",
    "updatedAt": 1796359562115
   }
  },
