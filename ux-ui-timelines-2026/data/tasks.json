@@ -1068,9 +1068,10 @@
    "notes": "As a customer, I want to see which products match with my desired product, so that I can buy a full set.",
    "ready": true,
    "start": "2026-11-23",
-   "status": "in-progress",
+   "status": "done",
    "title": "WEB - PDP Pair it With Recommender",
-   "updatedAt": 1795426327614
+   "updatedAt": 1796646689216,
+   "completedOn": "2026-12-07"
   }
  },
  {
