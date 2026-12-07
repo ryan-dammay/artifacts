@@ -485,11 +485,12 @@
     }
    ],
    "notes": "",
-   "ready": false,
+   "ready": true,
    "start": "2026-11-17",
-   "status": "in-progress",
+   "status": "done",
    "title": "Web - Dior Category Component",
-   "updatedAt": 1794897735758
+   "updatedAt": 1796646661083,
+   "completedOn": "2026-12-07"
   }
  },
  {
