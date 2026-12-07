@@ -591,7 +591,7 @@
    "area": "Bloomingdale's",
    "assignee": "Ryan",
    "createdAt": 1794898192437,
-   "date": "2026-12-04",
+   "date": "2026-12-25",
    "dateHistory": [
     {
      "at": 1794900738604,
@@ -606,17 +606,31 @@
       "end": "2026-12-04",
       "start": "2026-11-30"
      }
+    },
+    {
+     "at": 1796624066156,
+     "by": null,
+     "from": {
+      "start": "2026-11-30",
+      "end": "2026-12-04"
+     },
+     "to": {
+      "start": "2026-12-21",
+      "end": "2026-12-25"
+     },
+     "reason": "",
+     "late": true
     }
    ],
-   "end": "2026-12-04",
+   "end": "2026-12-25",
    "highlight": false,
    "links": [],
    "notes": "",
    "ready": false,
-   "start": "2026-11-30",
+   "start": "2026-12-21",
    "status": "in-progress",
    "title": "Web & App - Order Details QR Code",
-   "updatedAt": 1794900738612
+   "updatedAt": 1796624066168
   }
  },
  {
