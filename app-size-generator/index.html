@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>App Size Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool: precise, quiet, exact numbers
+   IDEA a device-lab bench: the icon on every platform mask, with the export manifest beside it
+   PICTURE live icon on the iOS squircle and four Android adaptive masks; a density ladder of real renders
+   COLOUR white ground, steel bands, black ink, alarm red only for export and warnings
+   TYPE Inter Tight 600 + Inter
+   LAYOUT laptop: sticky preview and controls at 40%, manifest at 60%; phone: title, preview, controls, manifest */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16191c);--ink:light-dark(#0d0f11,#eceff1);--mute:light-dark(#525b63,#9ea8b1);--steel:light-dark(#d5dbe0,#23292e);--panel:light-dark(#eef1f3,#1d2125);--line:light-dark(#c4ccd3,#363d44);--stage:light-dark(#1a1e22,#0c0e10);--red:#e8251a;--redink:light-dark(#c81d13,#ff6257)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Inter Tight',Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;margin:0}
+.band{padding-block:clamp(24px,3vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{background:var(--steel);padding-bottom:0}
+.top h1{font-size:clamp(32px,5vw,48px);line-height:1.05}
+.top p{margin:10px 0 0;max-width:62ch;color:var(--ink)}
+.tabs{display:flex;gap:4px;margin-top:22px}
+.tab{font:600 16px 'Inter Tight',Inter,sans-serif;min-height:48px;padding:0 20px;border:0;background:transparent;color:var(--mute);border-radius:12px 12px 0 0;cursor:pointer}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink)}
+</style>
+<header class="band top"><div class="in">
+  <h1>App size generator</h1>
+  <p>Turn one artwork into every iOS and Android launcher icon, or a pt/dp asset into all its densities. Exports land in the folders Xcode, Android Studio and Flutter expect.</p>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="t-icons" data-v="icons" aria-selected="true">App icons</button>
+    <button class="tab" role="tab" id="t-assets" data-v="assets" aria-selected="false">Asset densities</button>
+  </div>
+</div></header>
+
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,44px);align-items:start}
+@media(min-width:861px){.left{position:sticky;top:16px}}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.left{display:grid;gap:14px}
+.stage{background:var(--stage);border-radius:16px;padding:clamp(18px,3vw,28px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(16px,3vw,28px);align-items:center}
+.stage figure{margin:0;display:grid;justify-items:center;gap:8px}
+.stage canvas{width:100%;aspect-ratio:1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}
+.stage figcaption{color:#e9edf0;font-size:13px;line-height:1.3;text-align:center}
+.stage figcaption span{display:block;color:#9ea8b1}
+.ios canvas{max-width:190px}
+.droid{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}
+.droid canvas{max-width:86px}
+.stage .src{grid-column:1/-1;margin:0;color:#9ea8b1;font-size:13px;border-top:1px solid #2e353b;padding-top:12px}
+.drop{position:relative;display:grid;place-items:center;gap:2px;min-height:84px;border:2px dashed var(--line);border-radius:14px;text-align:center;cursor:pointer;padding:14px}
+.drop:focus-within{outline:2px solid var(--red);outline-offset:2px}
+.drop.over{border-color:var(--red);background:color-mix(in srgb,var(--red) 8%,transparent)}
+.drop span{font-size:13px;color:var(--mute)}
+.ctl{background:var(--panel);border-radius:14px;padding:18px;display:grid;gap:18px}
+.f{display:grid;gap:6px}
+.f>span{display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:15px}
+.f output{font-weight:500;color:var(--mute);font-variant-numeric:tabular-nums}
+.f small{font-size:13px;color:var(--mute)}
+input[type=text],input[type=number],select{min-height:44px;border:1px solid var(--line);border-radius:8px;padding:0 12px;background:var(--bg);font-size:16px;width:100%}
+input[type=range],input[type=checkbox]{accent-color:var(--red)}
+input[type=range]{width:100%;height:28px}
+input[type=color]{width:52px;height:44px;border:1px solid var(--line);border-radius:8px;padding:3px;background:var(--bg);flex:none}
+.row2{display:flex;gap:8px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);cursor:pointer;font-size:15px}
+.chip input{width:18px;height:18px;margin:0}
+.ghost{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);cursor:pointer;font-size:15px}
+.ghost:hover,.chip:hover{border-color:var(--ink)}
+.go{min-height:48px;padding:0 22px;border:0;border-radius:10px;background:var(--red);color:#fff;font-weight:600;cursor:pointer}
+.go:hover{background:#c81d13}.go:disabled{opacity:.6;cursor:wait}
+.sum{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:6px 0 14px;border-bottom:2px solid var(--ink)}
+.sum h2{font-size:clamp(24px,3vw,32px);line-height:1.05}
+.sum p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.msg{min-height:1.4em;margin:8px 0 0;font-size:14px;color:var(--mute)}
+.warn{color:var(--redink);font-weight:500}
+.list h3{font-size:20px;display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 4px}
+.list h3 span{font:500 14px Inter,sans-serif;color:var(--mute)}
+.fr{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.fr canvas,.doc{width:40px;height:40px;display:grid;place-items:center;border-radius:6px}
+.doc{background:var(--panel);font:600 12px ui-monospace,Menlo,monospace;color:var(--mute)}
+.chk{background:repeating-conic-gradient(#cfd5da 0 25%,#fff 0 50%) 0 0/10px 10px}
+.dir{font-size:13px;color:var(--mute);overflow-wrap:anywhere;line-height:1.35}
+.fn{font-weight:500;overflow-wrap:anywhere;line-height:1.35}
+.px{text-align:right;font-variant-numeric:tabular-nums;line-height:1.35}
+.px b{display:block;white-space:nowrap;font-weight:600}
+.px span{font-size:13px;color:var(--mute);white-space:nowrap}
+.foot{font-size:14px;color:var(--mute);margin:18px 0 0;max-width:62ch}
+.empty{color:var(--mute);padding:24px 0}
+</style>
+<main>
+<section class="band" id="v-icons" role="tabpanel" aria-labelledby="t-icons"><div class="in grid">
+  <div class="left">
+    <div class="stage">
+      <figure class="ios"><canvas id="pIos" width="380" height="380" aria-label="iOS home screen preview"></canvas><figcaption>iOS<span>60 pt home screen</span></figcaption></figure>
+      <div class="droid" id="droidPrev">
+        <figure><canvas id="pa1" width="180" height="180"></canvas><figcaption>Circle<span>Pixel</span></figcaption></figure>
+        <figure><canvas id="pa2" width="180" height="180"></canvas><figcaption>Squircle<span>One UI</span></figcaption></figure>
+        <figure><canvas id="pa3" width="180" height="180"></canvas><figcaption>Rounded</figcaption></figure>
+        <figure><canvas id="pa4" width="180" height="180"></canvas><figcaption>Teardrop</figcaption></figure>
+      </div>
+      <p class="src" id="src1">Sample artwork shown. Drop your own to replace it.</p>
+    </div>
+    <label class="drop" id="drop1"><input class="sr" type="file" id="file1" accept="image/png,image/jpeg,image/webp,image/svg+xml"><b>Drop artwork or choose a file</b><span>PNG or SVG, square, 1024 px or larger</span></label>
+    <div class="ctl">
+      <div class="f"><span>Background colour</span><div class="row2"><input type="color" id="bg" aria-label="Background colour"><input type="text" id="bgHex" maxlength="7" spellcheck="false" aria-label="Background hex"></div><small>Fills iOS icons (Apple rejects transparency) and the Android adaptive background.</small></div>
+      <div class="f"><span><label for="inset">Padding on square icons</label><output id="insetOut"></output></span><input type="range" id="inset" min="0" max="30" step="1"><small>iOS, legacy Android and Play Store. Use 0 for full-bleed artwork.</small></div>
+      <div class="f"><span><label for="ad">Adaptive artwork size</label><output id="adOut"></output></span><input type="range" id="ad" min="30" max="100" step="1">
+        <div class="chips"><button class="ghost" data-ad="46">Logo in safe zone</button><button class="ghost" data-ad="67">Full-bleed</button><label class="chip"><input type="checkbox" id="safe">Show 66 dp safe zone</label></div></div>
+      <div class="f"><span>Platforms</span><div class="chips"><label class="chip"><input type="checkbox" id="pIosOn">iOS</label><label class="chip"><input type="checkbox" id="pAndOn">Android</label><label class="chip"><input type="checkbox" id="flutter">Flutter project paths</label></div></div>
+      <div class="f"><span><label for="iosSet">iOS icon set</label></span><select id="iosSet"><option value="all">All sizes: iPhone, iPad, App Store (works in every Xcode)</option><option value="single">Single 1024 px (Xcode 14 and later)</option></select></div>
+    </div>
+  </div>
+  <div class="right">
+    <div class="sum"><div><h2><span id="count1">0</span> files</h2><p id="break1"></p></div><button class="go" id="zip1">Download ZIP</button></div>
+    <p class="msg" id="msg1" aria-live="polite"></p>
+    <div class="list" id="list1"></div>
+    <p class="foot">Not generated: iOS 18 dark and tinted variants, and the Android 13 monochrome layer. Each needs its own artwork.</p>
+  </div>
+</div></section>
+
+<style>
+.ladhead{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.ladhead h2{font-size:clamp(24px,3vw,32px);line-height:1.05}
+.ladhead p{margin:0;color:var(--mute);font-size:14px;max-width:52ch}
+.ladder{display:flex;align-items:flex-end;gap:16px;min-height:260px;padding:24px;background:var(--stage);border-radius:16px;overflow-x:auto}
+.ladder figure{margin:0;flex:none;display:flex;flex-direction:column;align-items:center;gap:10px;min-width:60px}
+.ladder canvas{image-rendering:pixelated;background:repeating-conic-gradient(#2b3137 0 25%,#22272c 0 50%) 0 0/8px 8px}
+.ladder figcaption{color:#e9edf0;font-size:13px;text-align:center;line-height:1.3}
+.ladder figcaption b{display:block;font:600 16px 'Inter Tight',Inter,sans-serif}
+.ladder figcaption span{color:#9ea8b1;white-space:nowrap}
+.g2{margin-top:clamp(20px,3vw,36px)}
+.sz{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center}
+.base{font:600 20px 'Inter Tight',Inter,sans-serif}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:8px 12px 8px 0;border-bottom:2px solid var(--ink)}
+td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.r{text-align:right}.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+td.path{font-size:13px;color:var(--mute);overflow-wrap:anywhere}
+td em{color:var(--redink);font-style:normal;font-weight:600}
+.notes{margin:14px 0 0;padding-left:18px;font-size:14px;color:var(--redink)}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left;flex:none}}
+</style>
+<section class="band" id="v-assets" role="tabpanel" aria-labelledby="t-assets" hidden><div class="in">
+  <div class="ladhead"><h2>Every density, rendered</h2><p>Each density drawn at its real pixel size, then enlarged to one scale so you can judge the low ones.</p></div>
+  <div class="ladder" id="ladder"></div>
+  <div class="grid g2">
+    <div class="left">
+      <div class="ctl">
+        <div class="f"><span><label for="aName">Asset name</label></span><input type="text" id="aName" spellcheck="false"></div>
+        <div class="f"><span>Size</span><div class="sz"><input type="number" id="aW" min="1" max="2048" aria-label="Width"><span>×</span><input type="number" id="aH" min="1" max="2048" aria-label="Height"></div>
+          <select id="aUnit" aria-label="Unit"><option value="1">pt / dp (1x)</option><option value="2">px at @2x / xhdpi</option><option value="3">px at @3x / xxhdpi</option><option value="4">px at xxxhdpi (4x)</option></select></div>
+        <div class="f"><span>Base size</span><div class="base" id="baseOut"></div></div>
+        <div class="f"><span>Platforms</span><div class="chips"><label class="chip"><input type="checkbox" id="aIos">iOS</label><label class="chip"><input type="checkbox" id="aAnd">Android</label><label class="chip"><input type="checkbox" id="aFl">Flutter</label></div></div>
+      </div>
+      <label class="drop" id="drop2"><input class="sr" type="file" id="file2" accept="image/png,image/jpeg,image/webp,image/svg+xml"><b>Drop an asset to export it</b><span>SVG or your largest PNG. Sample shown until then.</span></label>
+      <p class="msg" id="src2"></p>
+    </div>
+    <div>
+      <div class="sum"><div><h2><span id="count2">0</span> files</h2><p id="break2"></p></div><div class="acts"><button class="ghost" id="copy2">Copy table</button><button class="go" id="zip2">Download ZIP</button></div></div>
+      <p class="msg" id="msg2" aria-live="polite"></p>
+      <div class="tw"><table class="stack"><thead><tr><th>Platform</th><th>Density</th><th class="r">Pixels</th><th>File</th></tr></thead><tbody id="tb2"></tbody></table></div>
+      <ul class="notes" id="notes2"></ul>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtN=n=>Number.isInteger(n)?String(n):String(+n.toFixed(2));
+const fmtB=b=>b>1048576?(b/1048576).toFixed(1)+' MB':Math.round(b/1024)+' KB';
+let stored={};try{stored=JSON.parse(localStorage.getItem('asg1')||'{}')}catch(e){}
+const state=Object.assign({bg:'#111418',inset:16,ad:46,safe:true,pIosOn:true,pAndOn:true,flutter:true,iosSet:'all',aName:'ic_share',aW:24,aH:24,aUnit:'1',aIos:true,aAnd:true,aFl:true},stored);
+const persist=()=>{try{localStorage.setItem('asg1',JSON.stringify(state))}catch(e){}};
+const dlP=(window.claude&&window.claude.use)?window.claude.use('downloads'):Promise.resolve(null);
+
+function mk(w,h){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c}
+function hq(x){x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';return x}
+function makeSrc(img,iw,ih,N){
+  const r=iw/ih,w=r>=1?N:Math.round(N*r),h=r>=1?Math.round(N/r):N;
+  const c0=mk(w,h);hq(c0.getContext('2d')).drawImage(img,0,0,c0.width,c0.height);
+  const lv=[c0];let c=c0;
+  while(Math.max(c.width,c.height)>16){const n=mk(c.width/2,c.height/2);hq(n.getContext('2d')).drawImage(c,0,0,n.width,n.height);lv.push(n);c=n}
+  return lv;
+}
+function drawFit(x,lv,bx,by,bw,bh){
+  const r=lv[0].width/lv[0].height;let dw=bw,dh=bw/r;if(dh>bh){dh=bh;dw=bh*r}
+  let L=lv[0];for(const l of lv){if(l.width>=dw-.5)L=l;else break}
+  hq(x).drawImage(L,bx+(bw-dw)/2,by+(bh-dh)/2,dw,dh);
+}
+function shape(x,k,S){
+  x.beginPath();
+  if(k==='circle')x.arc(S/2,S/2,S/2,0,Math.PI*2);
+  else if(k==='rounded')x.roundRect(0,0,S,S,S*.18);
+  else if(k==='tear')x.roundRect(0,0,S,S,[S/2,S*.12,S/2,S/2]);
+  else{const n=k==='ios'?5:4,r=S/2;for(let i=0;i<=120;i++){const t=i/120*Math.PI*2,c=Math.cos(t),s=Math.sin(t),px=r+r*Math.sign(c)*Math.abs(c)**(2/n),py=r+r*Math.sign(s)*Math.abs(s)**(2/n);if(i)x.lineTo(px,py);else x.moveTo(px,py)}x.closePath()}
+}
+function sampleIcon(){
+  const c=mk(1024,1024),x=c.getContext('2d');
+  x.fillStyle='#fff';x.beginPath();x.roundRect(150,150,724,724,150);x.fill();
+  x.globalCompositeOperation='destination-out';x.beginPath();x.roundRect(244,244,536,536,84);x.fill();
+  x.globalCompositeOperation='source-over';x.fillStyle='#e8251a';x.beginPath();x.roundRect(330,420,274,274,52);x.fill();
+  return c;
+}
+function sampleAsset(){
+  const c=mk(256,256),x=c.getContext('2d');
+  x.fillStyle='#e8251a';x.beginPath();x.roundRect(16,16,224,224,56);x.fill();
+  x.strokeStyle='#fff';x.lineWidth=18;x.lineCap='round';x.lineJoin='round';
+  x.beginPath();x.moveTo(78,138);x.lineTo(78,186);x.lineTo(178,186);x.lineTo(178,138);x.stroke();
+  x.beginPath();x.moveTo(128,152);x.lineTo(128,64);x.moveTo(94,98);x.lineTo(128,64);x.lineTo(162,98);x.stroke();
+  return c;
+}
+let icon=makeSrc(sampleIcon(),1024,1024,1024),iconMeta={w:1024,h:1024,vec:true};
+let asset=makeSrc(sampleAsset(),256,256,256),assetMeta={w:256,h:256,vec:true};
+
+function renderIcon(kind,S){
+  const c=mk(S,S),x=c.getContext('2d');
+  if(kind==='fg'){const d=S*state.ad/100;drawFit(x,icon,(S-d)/2,(S-d)/2,d,d);return c}
+  if(kind==='round'){shape(x,'circle',S);x.clip()}
+  x.fillStyle=state.bg;x.fillRect(0,0,S,S);
+  const d=S*(1-2*state.inset/100);drawFit(x,icon,(S-d)/2,(S-d)/2,d,d);return c;
+}
+function renderAdaptive(mask,S){
+  const c=mk(S,S),x=c.getContext('2d');shape(x,mask,S);x.clip();
+  x.fillStyle=state.bg;x.fillRect(0,0,S,S);
+  const d=S*108/72*state.ad/100;drawFit(x,icon,(S-d)/2,(S-d)/2,d,d);
+  if(state.safe){x.setLineDash([S*.035,S*.03]);x.lineWidth=Math.max(1.5,S*.012);x.strokeStyle='rgba(232,37,26,.95)';x.beginPath();x.arc(S/2,S/2,S*33/72,0,Math.PI*2);x.stroke()}
+  return c;
+}
+function masked(c,k){const o=mk(c.width,c.height),x=o.getContext('2d');shape(x,k,c.width);x.clip();x.drawImage(c,0,0);return o}
+function paint(el,c){const x=hq(el.getContext('2d'));x.clearRect(0,0,el.width,el.height);x.drawImage(c,0,0,el.width,el.height)}
+function renderAsset(W,H){const c=mk(W,H);drawFit(c.getContext('2d'),asset,0,0,c.width,c.height);return c}
+
+const ISO=[['iphone',20,2],['iphone',20,3],['iphone',29,1],['iphone',29,2],['iphone',29,3],['iphone',40,2],['iphone',40,3],['iphone',60,2],['iphone',60,3],['ipad',20,1],['ipad',20,2],['ipad',29,1],['ipad',29,2],['ipad',40,1],['ipad',40,2],['ipad',76,1],['ipad',76,2],['ipad',83.5,2],['ios-marketing',1024,1]];
+const DEN=[['mdpi',1],['hdpi',1.5],['xhdpi',2],['xxhdpi',3],['xxxhdpi',4]];
+const XML='<?xml version="1.0" encoding="utf-8"?>\n<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n    <background android:drawable="@color/ic_launcher_background"/>\n    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>\n</adaptive-icon>\n';
+
+function iconSpecs(){
+  const f=state.flutter,out=[];
+  const ip=f?'ios/Runner/Assets.xcassets/AppIcon.appiconset/':'ios/AppIcon.appiconset/';
+  const ap=f?'android/app/src/main/res/':'android/res/';
+  if(state.pIosOn){
+    const list=state.iosSet==='single'?[['universal',1024,1]]:ISO,seen=new Set(),imgs=[];
+    for(const [idiom,pt,sc] of list){
+      const name=`Icon-App-${pt}x${pt}@${sc}x.png`,px=Math.round(pt*sc);
+      imgs.push(idiom==='universal'?{filename:name,idiom,platform:'ios',size:'1024x1024'}:{size:`${pt}x${pt}`,idiom,filename:name,scale:`${sc}x`});
+      if(!seen.has(name)){seen.add(name);out.push({g:'iOS',path:ip+name,px,kind:'square',tag:pt===1024?'App Store':`${pt} pt @${sc}x`})}
+    }
+    out.push({g:'iOS',path:ip+'Contents.json',text:JSON.stringify({images:imgs,info:{version:1,author:'xcode'}},null,2),tag:'Asset catalog'});
+  }
+  if(state.pAndOn){
+    for(const [d,s] of DEN){
+      out.push({g:'Android',path:`${ap}mipmap-${d}/ic_launcher.png`,px:48*s,kind:'square',tag:`48 dp · ${d}`});
+      out.push({g:'Android',path:`${ap}mipmap-${d}/ic_launcher_round.png`,px:48*s,kind:'round',tag:`48 dp · ${d}`});
+      out.push({g:'Android',path:`${ap}mipmap-${d}/ic_launcher_foreground.png`,px:108*s,kind:'fg',tag:`108 dp adaptive · ${d}`});
+    }
+    out.push({g:'Android',path:ap+'mipmap-anydpi-v26/ic_launcher.xml',text:XML,tag:'Adaptive, API 26+'});
+    out.push({g:'Android',path:ap+'mipmap-anydpi-v26/ic_launcher_round.xml',text:XML,tag:'Adaptive, API 26+'});
+    out.push({g:'Android',path:ap+'values/ic_launcher_background.xml',text:`<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">${state.bg.toUpperCase()}</color>\n</resources>\n`,tag:'Background colour'});
+    out.push({g:'Android',path:(f?'android/':'')+'playstore-icon.png',px:512,kind:'square',tag:'Play Store listing'});
+  }
+  return out;
+}
+
+function drawIcons(){
+  paint($('pIos'),masked(renderIcon('square',380),'ios'));
+  [['pa1','circle'],['pa2','squircle'],['pa3','rounded'],['pa4','tear']].forEach(([id,m])=>paint($(id),renderAdaptive(m,180)));
+  $('droidPrev').style.opacity=state.pAndOn?1:.35;
+  const specs=iconSpecs(),imgs=specs.filter(s=>!s.text);
+  $('count1').textContent=specs.length;
+  $('break1').textContent=['iOS','Android'].map(g=>{const n=specs.filter(s=>s.g===g).length;return n?`${g} ${n}`:''}).filter(Boolean).join(' · ')+(imgs.length?` · ${imgs.length} PNGs`:'');
+  $('zip1').disabled=!specs.length;
+  $('list1').innerHTML=['iOS','Android'].map(g=>{
+    const fs=specs.filter(s=>s.g===g);if(!fs.length)return'';
+    return `<h3>${g}<span>${fs.length} files</span></h3>`+fs.map(f=>{
+      const i=specs.indexOf(f),cut=f.path.lastIndexOf('/')+1,dir=f.path.slice(0,cut),file=f.path.slice(cut);
+      const th=f.text!=null?`<span class="doc">${file.endsWith('.json')?'{ }':'&lt;/&gt;'}</span>`:`<canvas data-i="${i}" width="80" height="80" class="${f.kind==='fg'?'chk':''}"></canvas>`;
+      return `<div class="fr">${th}<div><div class="dir">${esc(dir)}</div><div class="fn">${esc(file)}</div></div><div class="px"><b>${f.px?f.px+' × '+f.px:'Text'}</b><span>${esc(f.tag)}</span></div></div>`;
+    }).join('');
+  }).join('')||'<p class="empty">Pick at least one platform to see its files.</p>';
+  for(const cv of $('list1').querySelectorAll('canvas[data-i]')){const f=specs[+cv.dataset.i];paint(cv,renderIcon(f.kind,80))}
+  window.__specs=specs;
+}
+
+function assetCalc(){
+  const u=+state.aUnit||1,bw=state.aW/u,bh=state.aH/u;
+  const raw=String(state.aName).trim()||'asset';
+  const an=raw.toLowerCase().replace(/[^a-z0-9_]/g,'_').replace(/^(\d)/,'ic_$1');
+  const iosN=raw.replace(/[^A-Za-z0-9_-]/g,'_');
+  const rows=[],add=(g,d,s,path)=>{const w=bw*s,h=bh*s,W=Math.max(1,Math.round(w)),H=Math.max(1,Math.round(h));rows.push({g,d,s,path,w,h,W,H,frac:Math.abs(w-W)>.01||Math.abs(h-H)>.01})};
+  if(state.aIos)[['@1x',1],['@2x',2],['@3x',3]].forEach(([d,s])=>add('iOS',d,s,`ios/${iosN}.imageset/${iosN}${s>1?'@'+s+'x':''}.png`));
+  if(state.aAnd)DEN.forEach(([d,s])=>add('Android',d,s,`android/res/drawable-${d}/${an}.png`));
+  if(state.aFl)[['1.0x',1],['1.5x',1.5],['2.0x',2],['3.0x',3],['4.0x',4]].forEach(([d,s])=>add('Flutter',d,s,s===1?`flutter/assets/images/${an}.png`:`flutter/assets/images/${d}/${an}.png`));
+  return {bw,bh,an,iosN,rows};
+}
+let ladW=-1;
+function drawLadder(force){
+  const L=$('ladder'),cw=L.clientWidth;if(!cw||(!force&&cw===ladW))return;ladW=cw;
+  const {bw,bh,rows}=assetCalc(),scales=[...new Set(rows.map(r=>r.s))].sort((a,b)=>a-b);
+  if(!scales.length){L.innerHTML='<p class="empty" style="color:#9ea8b1">Pick a platform to see its densities.</p>';return}
+  const sumW=scales.reduce((a,s)=>a+Math.max(60,bw*s),0)+16*(scales.length-1);
+  const k=Math.max(.05,Math.min(6,170/(bh*scales[scales.length-1]),(cw-48-16*(scales.length-1))/scales.reduce((a,s)=>a+bw*s,0)));
+  L.innerHTML=scales.map(s=>`<figure><canvas data-s="${s}"></canvas><figcaption><b>${fmtN(s)}x</b><span>${Math.round(bw*s)} × ${Math.round(bh*s)} px</span></figcaption></figure>`).join('');
+  for(const cv of L.querySelectorAll('canvas')){const s=+cv.dataset.s,W=Math.max(1,Math.round(bw*s)),H=Math.max(1,Math.round(bh*s));cv.width=W;cv.height=H;cv.style.width=W*k+'px';cv.style.height=H*k+'px';cv.getContext('2d').drawImage(renderAsset(W,H),0,0)}
+}
+function drawAssets(){
+  const {bw,bh,rows}=assetCalc();
+  $('baseOut').textContent=`${fmtN(bw)} × ${fmtN(bh)} pt / dp`;
+  const files=rows.length+(state.aIos?1:0);
+  $('count2').textContent=files;$('zip2').disabled=!rows.length;
+  $('break2').textContent=['iOS','Android','Flutter'].map(g=>{const n=rows.filter(r=>r.g===g).length;return n?`${g} ${n}`:''}).filter(Boolean).join(' · ')+(state.aIos?' · plus imageset Contents.json':'');
+  $('tb2').innerHTML=rows.map(r=>`<tr><td data-l="Platform">${r.g}</td><td data-l="Density">${r.d}</td><td data-l="Pixels" class="r num">${r.frac?`<em title="Rounded from ${fmtN(r.w)} × ${fmtN(r.h)}">≈ </em>`:''}${r.W} × ${r.H}</td><td data-l="File" class="path">${esc(r.path)}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">Pick at least one platform.</td></tr>';
+  const notes=[];
+  const fr=rows.filter(r=>r.frac);
+  if(fr.length)notes.push(`${fr.map(r=>`${r.g} ${r.d} lands on ${fmtN(r.w)} × ${fmtN(r.h)} px`).slice(0,3).join('; ')}${fr.length>3?` and ${fr.length-3} more`:''}, rounded. Sizes in multiples of 4 dp stay whole at every density.`);
+  const big=rows.reduce((m,r)=>Math.max(m,r.W,r.H),0);
+  if(!assetMeta.vec&&big>Math.max(assetMeta.w,assetMeta.h))notes.push(`Your file is ${assetMeta.w} × ${assetMeta.h} px but the largest density needs ${big} px, so it will be upscaled. Use an SVG or a bigger PNG.`);
+  $('notes2').innerHTML=notes.map(n=>`<li>${esc(n)}</li>`).join('');
+  drawLadder(true);
+}
+
+const ctrls=['bg','bgHex','inset','ad','safe','pIosOn','pAndOn','flutter','iosSet','aName','aW','aH','aUnit','aIos','aAnd','aFl'];
+const nums=new Set(['inset','ad','aW','aH']);
+function syncIn(){
+  for(const id of ctrls){const el=$(id);if(el.type==='checkbox')el.checked=!!state[id];else if(id==='bgHex')el.value=state.bg.toUpperCase();else el.value=state[id]}
+  $('insetOut').textContent=state.inset+'%';$('adOut').textContent=state.ad+'% of 108 dp';
+}
+let raf=0;
+function sched(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;drawIcons();drawAssets()})}
+for(const id of ctrls){$(id).addEventListener('input',e=>{
+  const el=e.target;
+  if(id==='bgHex'){const v=el.value.trim().replace('#','');if(!/^[0-9a-f]{6}$/i.test(v))return;state.bg='#'+v.toLowerCase();$('bg').value=state.bg}
+  else if(id==='bg'){state.bg=el.value;$('bgHex').value=el.value.toUpperCase()}
+  else if(el.type==='checkbox')state[id]=el.checked;
+  else if(nums.has(id)){const n=Math.round(+el.value);if(!(n>0)&&id!=='inset')return;state[id]=Math.min(id[0]==='a'&&id!=='ad'?2048:100,Math.max(0,n))}
+  else state[id]=el.value;
+  $('insetOut').textContent=state.inset+'%';$('adOut').textContent=state.ad+'% of 108 dp';
+  persist();sched();
+})}
+document.querySelectorAll('[data-ad]').forEach(b=>b.addEventListener('click',()=>{state.ad=+b.dataset.ad;syncIn();persist();sched()}));
+
+function loadFile(file,msgEl,cb){
+  if(!file||!/^image\//.test(file.type)){msgEl.textContent='That isn’t an image. Use a PNG, JPEG, WebP or SVG.';msgEl.classList.add('warn');return}
+  const url=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{const vec=/svg/.test(file.type),w=img.naturalWidth||1024,h=img.naturalHeight||1024;try{cb(img,w,h,vec,file.name)}catch(e){msgEl.textContent='Couldn’t read that image.'}URL.revokeObjectURL(url)};
+  img.onerror=()=>{msgEl.textContent='Couldn’t read that image.';msgEl.classList.add('warn');URL.revokeObjectURL(url)};
+  img.src=url;
+}
+function opaque(c){try{const x=c.getContext('2d'),W=c.width-1,H=c.height-1;return [[0,0],[W,0],[0,H],[W,H]].every(([a,b])=>x.getImageData(a,b,1,1).data[3]>=250)}catch(e){return false}}
+function onIcon(img,w,h,vec,name){
+  icon=makeSrc(img,w,h,vec?2048:Math.min(4096,Math.max(w,h)));iconMeta={w,h,vec};
+  const full=opaque(icon[0]);if(full){state.inset=0;state.ad=67}
+  const s=$('src1');s.classList.remove('warn');
+  s.textContent=`${name} · ${vec?'vector':w+' × '+h+' px'}${full?' · opaque edges, set to full-bleed':''}`;
+  if(!vec&&Math.min(w,h)<1024){s.textContent+=` · under 1024 px, so the App Store size will be upscaled`;s.classList.add('warn')}
+  if(!vec&&Math.abs(w-h)>1)s.textContent+=' · not square, centred to fit';
+  syncIn();persist();sched();
+}
+function onAsset(img,w,h,vec,name){
+  asset=makeSrc(img,w,h,vec?2048:Math.min(4096,Math.max(w,h)));assetMeta={w,h,vec};
+  state.aH=Math.max(1,Math.round(state.aW*h/w));
+  const s=$('src2');s.classList.remove('warn');s.textContent=`${name} · ${vec?'vector':w+' × '+h+' px'} · height set from its proportions`;
+  syncIn();persist();sched();
+}
+function wireDrop(dropId,inputId,msgId,cb){
+  const d=$(dropId),inp=$(inputId);
+  inp.addEventListener('change',()=>{loadFile(inp.files[0],$(msgId),cb);inp.value=''});
+  d.addEventListener('dragover',e=>{e.preventDefault();d.classList.add('over')});
+  d.addEventListener('dragleave',()=>d.classList.remove('over'));
+  d.addEventListener('drop',e=>{e.preventDefault();d.classList.remove('over');loadFile(e.dataTransfer.files[0],$(msgId),cb)});
+}
+wireDrop('drop1','file1','src1',onIcon);
+wireDrop('drop2','file2','src2',onAsset);
+
+async function zipSave(files,name,btn,msg){
+  msg.classList.remove('warn');
+  const D=await dlP;
+  const inClaude=!!(window.claude&&window.claude.use);
+  if(!D&&inClaude){msg.textContent='Saving files isn’t available in this view. Open the page on claude.ai to download.';msg.classList.add('warn');return}
+  if(!window.JSZip){msg.textContent='The ZIP library didn’t load. Reload the page and try again.';msg.classList.add('warn');return}
+  btn.disabled=true;
+  try{
+    const z=new window.JSZip();let i=0;
+    for(const f of files){
+      if(f.text!=null)z.file(f.path,f.text);
+      else{msg.textContent=`Rendering ${++i} of ${files.filter(x=>x.text==null).length}…`;const c=f.draw();z.file(f.path,await new Promise(r=>c.toBlob(r,'image/png')))}
+    }
+    const blob=await z.generateAsync({type:'blob'},m=>{msg.textContent=`Compressing ${Math.round(m.percent)}%`});
+    if(D){msg.textContent='Waiting for you to confirm the download…';await D.save({filename:name,data:blob})}
+    else{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+    msg.textContent=`Saved ${name}: ${files.length} files, ${fmtB(blob.size)}.`;
+  }catch(e){
+    const c=e&&e.code;
+    msg.textContent=c==='declined'?'Download cancelled.':c==='rate_limited'?'Another download prompt is open. Try again in a moment.':`Couldn’t save the file${e&&e.message?': '+e.message:''}.`;
+    if(c!=='declined')msg.classList.add('warn');
+  }
+  btn.disabled=false;
+}
+$('zip1').addEventListener('click',()=>{
+  const specs=iconSpecs().map(f=>f.text!=null?f:Object.assign({},f,{draw:()=>renderIcon(f.kind,f.px)}));
+  specs.push({path:'README.txt',text:`App icons from App Size Generator\n\nBackground ${state.bg.toUpperCase()} · square padding ${state.inset}% · adaptive artwork ${state.ad}% of the 108 dp layer\n\niOS: replace the AppIcon.appiconset folder inside Assets.xcassets.\nAndroid: merge the res folders into android/app/src/main/res. Adaptive icons (API 26+) use mipmap-anydpi-v26 and values/ic_launcher_background.xml.\nPlay Store: upload playstore-icon.png (512 × 512) in Play Console.\n`});
+  zipSave(specs,'app-icons.zip',$('zip1'),$('msg1'));
+});
+$('zip2').addEventListener('click',()=>{
+  const {an,iosN,rows}=assetCalc(),seen=new Set(),files=[];
+  for(const r of rows){if(seen.has(r.path))continue;seen.add(r.path);files.push({path:r.path,draw:()=>renderAsset(r.W,r.H)})}
+  if(state.aIos)files.push({path:`ios/${iosN}.imageset/Contents.json`,text:JSON.stringify({images:rows.filter(r=>r.g==='iOS').map(r=>({idiom:'universal',filename:r.path.split('/').pop(),scale:r.d.slice(1)})),info:{version:1,author:'xcode'}},null,2)});
+  zipSave(files,`${an}-assets.zip`,$('zip2'),$('msg2'));
+});
+$('copy2').addEventListener('click',async()=>{
+  const {rows}=assetCalc();
+  const tsv=['Platform\tDensity\tWidth\tHeight\tFile',...rows.map(r=>[r.g,r.d,r.W,r.H,r.path].join('\t'))].join('\n');
+  try{await navigator.clipboard.writeText(tsv);$('copy2').textContent='Copied'}catch(e){$('copy2').textContent='Copy blocked'}
+  setTimeout(()=>{$('copy2').textContent='Copy table'},1600);
+});
+
+function show(v){
+  for(const t of document.querySelectorAll('.tab'))t.setAttribute('aria-selected',String(t.dataset.v===v));
+  $('v-icons').hidden=v!=='icons';$('v-assets').hidden=v!=='assets';
+  if(v==='assets')drawLadder(true);
+}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{location.hash=t.dataset.v;show(t.dataset.v)}));
+window.addEventListener('hashchange',()=>show(location.hash==='#assets'?'assets':'icons'));
+const ladRO=new ResizeObserver(()=>drawLadder(false));ladRO.observe($('ladder'));
+
+syncIn();drawIcons();drawAssets();show(location.hash==='#assets'?'assets':'icons');
+}
+</script>
+</body></html>
