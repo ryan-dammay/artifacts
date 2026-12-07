@@ -543,7 +543,7 @@
    "area": "Bloomingdale's",
    "assignee": "Ryan",
    "createdAt": 1794897940287,
-   "date": "2026-12-04",
+   "date": "2026-12-31",
    "dateHistory": [
     {
      "at": 1794900736779,
@@ -558,17 +558,31 @@
       "end": "2026-12-04",
       "start": "2026-11-30"
      }
+    },
+    {
+     "at": 1796624051589,
+     "by": null,
+     "from": {
+      "start": "2026-11-30",
+      "end": "2026-12-04"
+     },
+     "to": {
+      "start": "2026-12-27",
+      "end": "2026-12-31"
+     },
+     "reason": "",
+     "late": true
     }
    ],
-   "end": "2026-12-04",
+   "end": "2026-12-31",
    "highlight": false,
    "links": [],
    "notes": "",
    "ready": false,
-   "start": "2026-11-30",
+   "start": "2026-12-27",
    "status": "in-progress",
    "title": "Web & App - Click & Collect",
-   "updatedAt": 1794900736788
+   "updatedAt": 1796624051606
   }
  },
  {
