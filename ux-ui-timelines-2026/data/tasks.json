@@ -525,8 +525,8 @@
    "area": "Bloomingdale's",
    "assignee": "Talal",
    "createdAt": 1794897881589,
-   "date": "2026-11-27",
-   "end": "2026-11-27",
+   "date": "2026-12-04",
+   "end": "2026-12-04",
    "highlight": false,
    "links": [],
    "notes": "",
@@ -534,7 +534,23 @@
    "start": "2026-11-23",
    "status": "in-progress",
    "title": "Web/App - Return Process",
-   "updatedAt": 1794897947155
+   "updatedAt": 1796624078867,
+   "dateHistory": [
+    {
+     "at": 1796624078852,
+     "by": null,
+     "from": {
+      "start": "2026-11-23",
+      "end": "2026-11-27"
+     },
+     "to": {
+      "start": "2026-11-23",
+      "end": "2026-12-04"
+     },
+     "reason": "",
+     "late": true
+    }
+   ]
   }
  },
  {
