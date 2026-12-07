@@ -1276,6 +1276,29 @@
   }
  },
  {
+  "id": "gh-mxd97pgq-zvqe5",
+  "data": {
+   "title": "[EGC][Bag][Checkout][Order Details] Delivery Date format does not match Figma",
+   "start": "2026-11-30",
+   "end": "2026-12-04",
+   "date": "2026-12-04",
+   "status": "in-progress",
+   "ready": false,
+   "highlight": false,
+   "area": "Gymshark",
+   "assignee": "Ryan",
+   "notes": "Overflow",
+   "links": [
+    {
+     "label": "Jira #GSA-1572",
+     "url": "https://bloomingdalesme.atlassian.net/browse/GSA-1572"
+    }
+   ],
+   "createdAt": 1796646963626,
+   "updatedAt": 1796646963627
+  }
+ },
+ {
   "id": "gymshark-gwp-enhancement-live",
   "data": {
    "area": "Gymshark",
