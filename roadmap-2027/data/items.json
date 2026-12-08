@@ -56,7 +56,7 @@
    "flagship": false,
    "lane": "blm",
    "mine": false,
-   "notes": "",
+   "notes": "Not in the Strategic Projects 27 deck (11 Nov 2026), so hidden.",
    "order": 8,
    "owner": "Awatef",
    "pillar": "core",
@@ -66,7 +66,8 @@
    "theme": "dsof",
    "timing": "Q3 2027",
    "title": "AI Tagging",
-   "updatedAt": 1793880630996
+   "updatedAt": 1796734000000,
+   "hidden": true
   }
  },
  {
@@ -77,31 +78,31 @@
    "done": false,
    "doneOn": "",
    "due": "",
-   "end": 9,
+   "end": 6,
    "flagship": true,
    "hidden": false,
    "lane": "blm",
    "links": [],
    "mine": true,
-   "notes": "Assigned by Emma (1 Oct 2026): Beauty concierge with Talal, Q2 2027. The deck says Q1, so confirm which is right.",
+   "notes": "Q2 2027 per the Strategic Projects 27 deck (11 Nov 2026), matching Emma's 1 Oct assignment with Talal.",
    "order": 7,
    "owner": "Awatef",
    "pillar": "core",
    "scope": "",
    "source": "2027 roadmap deck",
-   "start": 7,
+   "start": 4,
    "systems": "",
    "theme": "beauty",
-   "timing": "Jul–Sep 2027",
+   "timing": "Q2 2027",
    "title": "Beauty Concierge",
-   "updatedAt": 1793961944096,
+   "updatedAt": 1796734000000,
    "workstream": ""
   }
  },
  {
   "id": "blm-beauty-relaunch",
   "data": {
-   "end": 4,
+   "end": 6,
    "flagship": true,
    "lane": "blm",
    "mine": false,
@@ -115,7 +116,7 @@
    "theme": "beauty",
    "timing": "Q1/Q2 2027",
    "title": "Bloomingdale’s Beauty Relaunch",
-   "updatedAt": 1793880630304
+   "updatedAt": 1796734000000
   }
  },
  {
@@ -211,19 +212,19 @@
    "lane": "blm",
    "links": [],
    "mine": false,
-   "notes": "",
+   "notes": "OMS-related. The Marketplace target date is still open (deck: 30 Sep 2027 / TBC).",
    "order": 2,
    "owner": "Awatef",
    "pillar": "core",
-   "scope": "",
+   "scope": "Marketplace",
    "source": "Added on the roadmap",
-   "start": 1,
-   "systems": "",
+   "start": 10,
+   "systems": "SFCC, SAP",
    "theme": "dsof",
-   "timing": "Full year 2027",
+   "timing": "Q4 2027",
    "title": "External Concessions Platform",
-   "updatedAt": 1793880628947,
-   "workstream": ""
+   "updatedAt": 1796734000000,
+   "workstream": "Omni"
   }
  },
  {
@@ -335,10 +336,10 @@
    "source": "2027 roadmap deck",
    "start": 7,
    "systems": "",
-   "theme": "customer",
+   "theme": "brand",
    "timing": "Q3 2027",
    "title": "Size Guide Improvements",
-   "updatedAt": 1793962000655,
+   "updatedAt": 1796734000000,
    "workstream": ""
   }
  },
@@ -352,11 +353,11 @@
    "due": "",
    "end": 6,
    "flagship": false,
-   "hidden": false,
+   "hidden": true,
    "lane": "blm",
    "links": [],
    "mine": false,
-   "notes": "",
+   "notes": "Not in the Strategic Projects 27 deck (11 Nov 2026), so hidden.",
    "order": 10,
    "owner": "Awatef",
    "pillar": "core",
@@ -367,7 +368,7 @@
    "theme": "customer",
    "timing": "Q1/Q2 2027",
    "title": "Wishlist / Multiple Collections",
-   "updatedAt": 1793878540000,
+   "updatedAt": 1796734000000,
    "workstream": ""
   }
  },
@@ -428,7 +429,7 @@
    "lane": "coach",
    "links": [],
    "mine": false,
-   "notes": "The Q1 slide also lists PLP CRO/brand changes in Q1.",
+   "notes": "Now includes PDP 7 and PLP Improvements (Strategic Projects 27 deck, 11 Nov 2026). The deck's brand summary says Q2–Q4; its Brand Authority timeline shows Jan–May.",
    "order": 6,
    "owner": "Awatef",
    "pillar": "core",
@@ -438,8 +439,8 @@
    "systems": "",
    "theme": "brand",
    "timing": "Q2–Q4 2027",
-   "title": "Coach CRO / Brand Requirements",
-   "updatedAt": 1793878092755,
+   "title": "Coach PDP & PLP Update / Brand Requirements",
+   "updatedAt": 1796734000000,
    "workstream": ""
   }
  },
@@ -471,7 +472,7 @@
    "flagship": false,
    "lane": "coach",
    "mine": false,
-   "notes": "",
+   "notes": "Merged into Coach PDP & PLP Update / Brand Requirements (Strategic Projects 27 deck, 11 Nov 2026).",
    "order": 5,
    "owner": "Awatef",
    "pillar": "core",
@@ -481,7 +482,8 @@
    "theme": "brand",
    "timing": "Q1 2027",
    "title": "PDP 7",
-   "updatedAt": 1793877930000
+   "updatedAt": 1796734000000,
+   "hidden": true
   }
  },
  {
@@ -494,11 +496,11 @@
    "due": "",
    "end": 4,
    "flagship": false,
-   "hidden": false,
+   "hidden": true,
    "lane": "coach",
    "links": [],
    "mine": false,
-   "notes": "",
+   "notes": "Merged into Coach PDP & PLP Update / Brand Requirements (Strategic Projects 27 deck, 11 Nov 2026).",
    "order": 4,
    "owner": "Awatef",
    "pillar": "core",
@@ -509,7 +511,7 @@
    "theme": "brand",
    "timing": "Q2 2027",
    "title": "PLP Improvements (2027)",
-   "updatedAt": 1793877998751,
+   "updatedAt": 1796734000000,
    "workstream": ""
   }
  },
@@ -520,7 +522,7 @@
    "flagship": false,
    "lane": "coach",
    "mine": false,
-   "notes": "",
+   "notes": "OMS-related; due 30 Jun 2027 (Strategic Projects 27 deck).",
    "order": 1,
    "owner": "Awatef",
    "pillar": "core",
@@ -530,7 +532,10 @@
    "theme": "omni",
    "timing": "Apr–May 2027",
    "title": "Waterfall Model in Fulfilment",
-   "updatedAt": 1793877930000
+   "updatedAt": 1796734000000,
+   "workstream": "Omni",
+   "systems": "SFCC, OMS",
+   "due": "2027-06-30"
   }
  },
  {
@@ -567,10 +572,10 @@
    "scope": "Cross-brand / strategic",
    "source": "2027 roadmap deck",
    "start": 1,
-   "theme": "customer",
+   "theme": "dsof",
    "timing": "Jan–Apr 2027",
    "title": "Clienteling Phase 1",
-   "updatedAt": 1793624236326
+   "updatedAt": 1796734000000
   }
  },
  {
@@ -587,10 +592,10 @@
    "scope": "Cross-brand / strategic",
    "source": "Added on the roadmap",
    "start": 5,
-   "theme": "customer",
+   "theme": "dsof",
    "timing": "May–Dec 2027",
    "title": "Clienteling Phase 2",
-   "updatedAt": 1793624236659
+   "updatedAt": 1796734000000
   }
  },
  {
@@ -628,24 +633,24 @@
    "done": false,
    "doneOn": "",
    "due": "",
-   "end": 8,
+   "end": 12,
    "flagship": false,
    "hidden": false,
    "lane": "cross",
    "links": [],
    "mine": false,
-   "notes": "In the portfolio; no timeline yet.",
+   "notes": "",
    "order": 10,
    "owner": "Awatef",
    "pillar": "enterprise",
    "scope": "",
    "source": "2027 roadmap deck",
-   "start": 1,
+   "start": 7,
    "systems": "",
    "theme": "customer",
-   "timing": "Q3 2027",
+   "timing": "Q3–Q4 2027",
    "title": "CX Strategy",
-   "updatedAt": 1793879110349,
+   "updatedAt": 1796734000000,
    "workstream": ""
   }
  },
@@ -734,12 +739,12 @@
    "pillar": "enterprise",
    "scope": "KSA",
    "source": "Added on the roadmap",
-   "start": 5,
+   "start": 7,
    "systems": "",
    "theme": "region",
    "timing": "ETA Sep 2027",
    "title": "KSA Expansion",
-   "updatedAt": 1793873851638,
+   "updatedAt": 1796734000000,
    "workstream": ""
   }
  },
@@ -877,10 +882,10 @@
    "source": "Added on the roadmap",
    "start": 2,
    "systems": "",
-   "theme": "customer",
+   "theme": "omni",
    "timing": "Feb–Mar 2027",
    "title": "AI-Powered Search (Cimulate)",
-   "updatedAt": 1793880637533,
+   "updatedAt": 1796734000000,
    "workstream": ""
   }
  },
@@ -964,7 +969,7 @@
  {
   "id": "gymshark-digital-experience-refresh",
   "data": {
-   "end": 8,
+   "end": 9,
    "flagship": true,
    "lane": "gymshark",
    "mine": false,
@@ -974,11 +979,11 @@
    "pillar": "core",
    "scope": "Frontend",
    "source": "2027 roadmap deck",
-   "start": 6,
+   "start": 4,
    "theme": "brand",
    "timing": "Q2/Q3 2027",
    "title": "Frontend Experience Refresh",
-   "updatedAt": 1793880638412
+   "updatedAt": 1796734000000
   }
  },
  {
@@ -998,10 +1003,10 @@
    "source": "2027 roadmap deck",
    "start": 2,
    "systems": "SFCC, OMS",
-   "theme": "omni",
+   "theme": "customer",
    "timing": "Feb–Apr 2027",
    "title": "ONYX Queueing System",
-   "updatedAt": 1793873915171,
+   "updatedAt": 1796734000000,
    "workstream": "Omni"
   }
  },
@@ -1057,11 +1062,11 @@
    "due": "2027-06-30",
    "end": 3,
    "flagship": false,
-   "hidden": false,
+   "hidden": true,
    "lane": "gymshark",
    "links": [],
    "mine": false,
-   "notes": "The Omni tracker targets 30 Jun 2027; the deck shows Q1.",
+   "notes": "Not in the Strategic Projects 27 deck (11 Nov 2026), so hidden. The Omni tracker targeted 30 Jun 2027.",
    "order": 6,
    "owner": "Abhilash",
    "pillar": "core",
@@ -1072,7 +1077,7 @@
    "theme": "omni",
    "timing": "Jan–Mar 2027",
    "title": "Return to Store (KSA)",
-   "updatedAt": 1793960497029,
+   "updatedAt": 1796734000000,
    "workstream": "Omni"
   }
  },
@@ -1090,10 +1095,10 @@
    "scope": "",
    "source": "2027 roadmap deck",
    "start": 7,
-   "theme": "customer",
+   "theme": "brand",
    "timing": "Q3 2027",
    "title": "Size Recommender",
-   "updatedAt": 1793880638071
+   "updatedAt": 1796734000000
   }
  },
  {
@@ -1116,12 +1121,12 @@
    "pillar": "enterprise",
    "scope": "Customer Care",
    "source": "Added on the roadmap",
-   "start": 5,
+   "start": 7,
    "systems": "",
    "theme": "customer",
    "timing": "Q3 2027",
    "title": "Quality Management tool for CC",
-   "updatedAt": 1793879123236,
+   "updatedAt": 1796734000000,
    "workstream": ""
   }
  },
@@ -1147,10 +1152,10 @@
    "source": "2027 roadmap deck",
    "start": 1,
    "systems": "",
-   "theme": "customer",
+   "theme": "brand",
    "timing": "Q1 2027",
    "title": "BazaarVoice",
-   "updatedAt": 1793962585683,
+   "updatedAt": 1796734000000,
    "workstream": ""
   }
  },
@@ -1185,7 +1190,7 @@
    "done": false,
    "doneOn": "",
    "due": "",
-   "end": 4,
+   "end": 6,
    "flagship": false,
    "hidden": false,
    "lane": "mnp",
@@ -1197,12 +1202,12 @@
    "pillar": "core",
    "scope": "App MVP & web quick wins",
    "source": "2027 roadmap deck",
-   "start": 2,
+   "start": 4,
    "systems": "",
    "theme": "customer",
    "timing": "Q2 2027",
    "title": "Gift Registry",
-   "updatedAt": 1793961912466,
+   "updatedAt": 1796734000000,
    "workstream": ""
   }
  },
@@ -1228,10 +1233,10 @@
    "source": "2027 roadmap deck",
    "start": 2,
    "systems": "",
-   "theme": "brand",
+   "theme": "omni",
    "timing": "Feb–Dec 2027",
    "title": "Headless Web & App Launch",
-   "updatedAt": 1793962562480,
+   "updatedAt": 1796734000000,
    "workstream": ""
   }
  },
@@ -1363,6 +1368,35 @@
    "title": "Recommendations Enhancement",
    "updatedAt": 1793961893348,
    "workstream": ""
+  }
+ },
+ {
+  "id": "cross-maxxing-patch-releases",
+  "data": {
+   "title": "Maxxing Patch releases",
+   "lane": "cross",
+   "pillar": "enterprise",
+   "theme": "customer",
+   "start": 4,
+   "end": 6,
+   "timing": "Q2 2027",
+   "owner": "",
+   "scope": "",
+   "source": "Strategic Projects 27 deck, 11 Nov 2026",
+   "notes": "",
+   "flagship": false,
+   "hidden": false,
+   "mine": false,
+   "order": 14,
+   "links": [],
+   "designDone": false,
+   "designDoneOn": "",
+   "done": false,
+   "doneOn": "",
+   "due": "",
+   "systems": "",
+   "workstream": "",
+   "updatedAt": 1796734000000
   }
  }
 ]
