@@ -1333,6 +1333,24 @@
   }
  },
  {
+  "id": "gh-mxee3vxn-brj9l",
+  "data": {
+   "title": "Gymshark 2.0 Start",
+   "start": "2026-12-08",
+   "end": "2026-12-11",
+   "date": "2026-12-11",
+   "status": "in-progress",
+   "ready": false,
+   "highlight": false,
+   "area": "Gymshark",
+   "assignee": "Ryan",
+   "notes": "",
+   "links": [],
+   "createdAt": 1796715649643,
+   "updatedAt": 1796715649643
+  }
+ },
+ {
   "id": "gymshark-gwp-enhancement-live",
   "data": {
    "area": "Gymshark",
