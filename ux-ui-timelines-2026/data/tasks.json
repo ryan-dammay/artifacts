@@ -1316,21 +1316,8 @@
  },
  {
   "id": "gh-mxee3c86-hqx1i",
-  "data": {
-   "title": "Gymshark 2.0 Start",
-   "start": "2026-12-08",
-   "end": "2026-12-11",
-   "date": "2026-12-11",
-   "status": "in-progress",
-   "ready": false,
-   "highlight": false,
-   "area": "Gymshark",
-   "assignee": "Ryan",
-   "notes": "",
-   "links": [],
-   "createdAt": 1796715624102,
-   "updatedAt": 1796715624102
-  }
+  "deleted": true,
+  "deletedAt": 1796715682083
  },
  {
   "id": "gh-mxee3vxn-brj9l",
