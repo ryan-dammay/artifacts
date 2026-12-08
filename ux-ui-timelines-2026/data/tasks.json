@@ -483,6 +483,10 @@
     {
      "label": "Jira #BLMHW-4241",
      "url": "https://bloomingdalesme.atlassian.net/browse/BLMHW-4241"
+    },
+    {
+     "label": "Figma",
+     "url": "https://www.figma.com/design/Z3Dklw5qWHKs4aTmBVXo70/BLMHW---Sprint-8?node-id=2997-18646&t=6UmsPTYlaCW4WhUh-4"
     }
    ],
    "notes": "",
@@ -490,7 +494,7 @@
    "start": "2026-11-17",
    "status": "done",
    "title": "Web - Dior Category Component",
-   "updatedAt": 1796646661083
+   "updatedAt": 1796751272246
   }
  },
  {
