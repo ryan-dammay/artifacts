@@ -397,8 +397,8 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
   </header>
 
   <div class="pillars" id="pillars">
-    <div class="pcol" style="--c: var(--core)"><label class="pillar" style="--c: var(--core)"><input type="checkbox" id="p-core" data-p="core" checked><span class="k">Optimize the core</span><b>Core Digital</b><span class="n" id="n-core">–</span></label><div class="thm" id="thm-core" role="group" aria-label="Themes supporting Core Digital"></div></div>
-    <div class="pcol" style="--c: var(--enterprise)"><label class="pillar" style="--c: var(--enterprise)"><input type="checkbox" id="p-enterprise" data-p="enterprise" checked><span class="k">Connect the ecosystem</span><b>Enterprise Transformation</b><span class="n" id="n-enterprise">–</span></label><div class="thm" id="thm-enterprise" role="group" aria-label="Themes supporting Enterprise Transformation"></div></div>
+    <div class="pcol" style="--c: var(--core)"><label class="pillar" style="--c: var(--core)"><input type="checkbox" id="p-core" data-p="core" checked><span class="k">Optimize the core</span><b>Core Digital</b><span class="n" id="n-core">–</span></label><div class="thm" id="thm-core" role="group" aria-label="Strategic pillars supporting Core Digital"></div></div>
+    <div class="pcol" style="--c: var(--enterprise)"><label class="pillar" style="--c: var(--enterprise)"><input type="checkbox" id="p-enterprise" data-p="enterprise" checked><span class="k">Connect the ecosystem</span><b>Enterprise Transformation</b><span class="n" id="n-enterprise">–</span></label><div class="thm" id="thm-enterprise" role="group" aria-label="Strategic pillars supporting Enterprise Transformation"></div></div>
   </div>
 
   <div class="tabrow">
@@ -411,7 +411,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
         <label class="toggle"><input type="checkbox" id="only-omni"> OMS <span class="fn" id="n-omni"></span></label>
         <label class="toggle" id="hid-wrap" hidden><input type="checkbox" id="show-hidden"> Hidden projects <span class="fn" id="n-hidden"></span></label>
         <label class="field fsel">Project Owner<select id="f-asg"></select></label>
-        <label class="field fsel">Theme<select id="f-theme"></select></label>
+        <label class="field fsel">Strategic pillar<select id="f-theme"></select></label>
         <input type="checkbox" id="hide-tbc" hidden>
         <p class="fhead">Key</p>
         <span class="key"><i class="tbc"></i> Dates TBC</span>
@@ -501,12 +501,12 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
     <label class="field">Project<input type="text" id="f-title" required maxlength="140"></label>
     <div class="grid2">
       <label class="field">Brand / group<select id="f-lane"></select></label>
-      <label class="field">Pillar<select id="f-pillar">
+      <label class="field">Core or Enterprise<select id="f-pillar">
         <option value="core">Core Digital</option>
         <option value="enterprise">Enterprise Transformation</option>
       </select></label>
     </div>
-    <label class="field">Theme<select id="f-themesel"></select></label>
+    <label class="field">Strategic pillar<select id="f-themesel"></select></label>
     <div class="grid2">
       <label class="field">Starts<select id="f-start"></select></label>
       <label class="field">Ends<select id="f-end"></select></label>
@@ -686,18 +686,18 @@ function render() {
 
 function renderThemes(pass) {
   ["core", "enterprise"].forEach((p) => {
-    const box = $("thm-" + p); box.replaceChildren(el("p", "th", "Themes"));
+    const box = $("thm-" + p); box.replaceChildren(el("p", "th", "Strategic Pillars"));
     const pool = items.filter((it) => it.pillar === p && pass(it));
     const rows = THEMES.map((t) => ({ id: t.id, name: t.name, n: pool.filter((it) => themeOf(it) === t.id).length })).filter((r) => r.n);
     const unset = pool.filter((it) => !themeOf(it)).length;
-    if (unset) rows.push({ id: "none", name: "No theme yet", n: unset, unset: true });
+    if (unset) rows.push({ id: "none", name: "No pillar yet", n: unset, unset: true });
     rows.sort((a, b) => (a.unset - b.unset) || b.n - a.n || THEMES.findIndex((t) => t.id === a.id) - THEMES.findIndex((t) => t.id === b.id));
     if (!rows.length) { box.append(el("p", "none", "No projects match the current filters.")); return; }
     const max = Math.max(...rows.map((r) => r.n));
     rows.forEach((r) => {
       const b = el("button", r.unset ? "unset" : null); b.type = "button"; b.dataset.id = r.id;
       const on = view.theme === r.id; b.setAttribute("aria-pressed", String(on));
-      b.setAttribute("aria-label", r.name + ": " + r.n + (r.n === 1 ? " project" : " projects") + (on ? ". Showing only this theme; press to show all" : ". Press to show only this theme"));
+      b.setAttribute("aria-label", r.name + ": " + r.n + (r.n === 1 ? " project" : " projects") + (on ? ". Showing only this pillar; press to show all" : ". Press to show only this pillar"));
       const br = el("span", "br"); const fill = el("i"); fill.style.width = (r.n / max * 100) + "%"; br.append(fill);
       b.append(el("span", "nm", r.name), br, el("span", "ct", String(r.n)));
       b.addEventListener("click", () => { view.theme = on ? "" : r.id; save(); animateNext(); render(); $("thm-" + p).querySelector('[data-id="' + r.id + '"]')?.focus(); });
@@ -1034,7 +1034,7 @@ function openEditor(it) {
   $("f-title").value = it?.title || "";
   $("f-lane").value = it?.lane || "mnp";
   $("f-pillar").value = it?.pillar || "core";
-  $("f-themesel").replaceChildren(Object.assign(el("option", null, "No theme yet"), { value: "" }), ...THEMES.map((t) => Object.assign(el("option", null, t.name), { value: t.id })));
+  $("f-themesel").replaceChildren(Object.assign(el("option", null, "No pillar yet"), { value: "" }), ...THEMES.map((t) => Object.assign(el("option", null, t.name), { value: t.id })));
   $("f-themesel").value = it ? themeOf(it) : (THEME_NAME[view.theme] ? view.theme : "");
   $("f-start").value = it?.start ? String(it.start) : "";
   $("f-end").value = it?.end ? String(it.end) : "";
@@ -1085,7 +1085,7 @@ $("form").addEventListener("submit", async (e) => {
     const changes = [];
     if (data.title !== editing.title) changes.push("name");
     if (data.lane !== editing.lane) changes.push("brand to " + laneN(data.lane));
-    if (data.theme !== themeOf(editing)) changes.push("theme to " + (THEME_NAME[data.theme] || "no theme"));
+    if (data.theme !== themeOf(editing)) changes.push("strategic pillar to " + (THEME_NAME[data.theme] || "no strategic pillar"));
     if (data.pillar !== editing.pillar) changes.push("pillar to " + (data.pillar === "core" ? "Core Digital" : "Enterprise Transformation"));
     if (data.start !== (editing.start ?? null) || data.end !== (editing.end ?? null)) changes.push("timeline to " + range(data.start, data.end));
     if (data.timing !== (editing.timing || "")) changes.push("timing label");
@@ -1267,7 +1267,7 @@ $("hide-tbc").addEventListener("change", (e) => { view.hideTbc = e.target.checke
 $("only-omni").addEventListener("change", (e) => { view.omni = e.target.checked; save(); animateNext(); render(); });
 $("show-hidden").addEventListener("change", (e) => { view.showHidden = e.target.checked; save(); animateNext(); render(); });
 $("f-asg").addEventListener("change", (e) => { view.owner = e.target.value; save(); animateNext(); render(); });
-$("f-theme").replaceChildren(Object.assign(el("option", null, "All themes"), { value: "" }), ...THEMES.map((t) => Object.assign(el("option", null, t.name), { value: t.id })), Object.assign(el("option", null, "No theme yet"), { value: "none" }));
+$("f-theme").replaceChildren(Object.assign(el("option", null, "All strategic pillars"), { value: "" }), ...THEMES.map((t) => Object.assign(el("option", null, t.name), { value: t.id })), Object.assign(el("option", null, "No pillar yet"), { value: "none" }));
 $("f-theme").addEventListener("change", (e) => { view.theme = e.target.value; save(); animateNext(); render(); });
 
 // ---- Detail view: links to Figma files and Jira tickets ----
