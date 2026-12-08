@@ -749,6 +749,35 @@
   }
  },
  {
+  "id": "cross-maxxing-patch-releases",
+  "data": {
+   "title": "Maxxing Patch releases",
+   "lane": "cross",
+   "pillar": "enterprise",
+   "theme": "customer",
+   "start": 4,
+   "end": 6,
+   "timing": "Q2 2027",
+   "owner": "",
+   "scope": "",
+   "source": "Strategic Projects 27 deck, 11 Nov 2026",
+   "notes": "",
+   "flagship": false,
+   "hidden": false,
+   "mine": false,
+   "order": 14,
+   "links": [],
+   "designDone": false,
+   "designDoneOn": "",
+   "done": false,
+   "doneOn": "",
+   "due": "",
+   "systems": "",
+   "workstream": "",
+   "updatedAt": 1796734000000
+  }
+ },
+ {
   "id": "cross-personalization-intelligent-cms-platform",
   "data": {
    "designDone": false,
@@ -1368,35 +1397,6 @@
    "title": "Recommendations Enhancement",
    "updatedAt": 1793961893348,
    "workstream": ""
-  }
- },
- {
-  "id": "cross-maxxing-patch-releases",
-  "data": {
-   "title": "Maxxing Patch releases",
-   "lane": "cross",
-   "pillar": "enterprise",
-   "theme": "customer",
-   "start": 4,
-   "end": 6,
-   "timing": "Q2 2027",
-   "owner": "",
-   "scope": "",
-   "source": "Strategic Projects 27 deck, 11 Nov 2026",
-   "notes": "",
-   "flagship": false,
-   "hidden": false,
-   "mine": false,
-   "order": 14,
-   "links": [],
-   "designDone": false,
-   "designDoneOn": "",
-   "done": false,
-   "doneOn": "",
-   "due": "",
-   "systems": "",
-   "workstream": "",
-   "updatedAt": 1796734000000
   }
  }
 ]
