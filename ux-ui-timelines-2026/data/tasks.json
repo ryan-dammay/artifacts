@@ -1413,24 +1413,24 @@
  {
   "id": "gh-mxfnnmss-shh6d",
   "data": {
-   "title": "Bazaar Voice In-App Messages",
-   "start": "2026-12-07",
-   "end": "2026-12-11",
-   "date": "2026-12-11",
-   "status": "in-progress",
-   "ready": true,
-   "highlight": false,
    "area": "Bloomingdale's",
    "assignee": "Anjali",
-   "notes": "Create mockups and prototypes to show how in-app messages for ratings and reviews will look like on the BLM app. This functionality gives us the ability to prompt users to review products at various touchpoints.",
+   "createdAt": 1796792153644,
+   "createdBy": "u_XhpqJMkeIsGAbDcqsWXk3A",
+   "date": "2026-12-11",
+   "end": "2026-12-11",
+   "highlight": false,
    "links": [
     {
      "label": "URL",
      "url": "https://anjali-s99.github.io/amber-journey/review-in-apps/"
     }
    ],
-   "createdAt": 1796792153644,
-   "createdBy": "u_XhpqJMkeIsGAbDcqsWXk3A",
+   "notes": "Create mockups and prototypes to show how in-app messages for ratings and reviews will look like on the BLM app. This functionality gives us the ability to prompt users to review products at various touchpoints.",
+   "ready": true,
+   "start": "2026-12-07",
+   "status": "in-progress",
+   "title": "Bazaar Voice In-App Messages",
    "updatedAt": 1796792153644
   }
  },
