@@ -1435,6 +1435,25 @@
   }
  },
  {
+  "id": "gh-mxfuerej-mi3e4",
+  "data": {
+   "title": "In-app Messages - Other Use-Cases",
+   "start": "2026-12-09",
+   "end": "2026-12-11",
+   "date": "2026-12-11",
+   "status": "in-progress",
+   "ready": false,
+   "highlight": false,
+   "area": "Bloomingdale's",
+   "assignee": "Anjali",
+   "notes": "Create mockups and prototypes to show how in-app messages for other use cases that might be required in the futureon the BLM app.",
+   "links": [],
+   "createdAt": 1796803497019,
+   "createdBy": "u_XhpqJMkeIsGAbDcqsWXk3A",
+   "updatedAt": 1796803497019
+  }
+ },
+ {
   "id": "gymshark-gwp-enhancement-live",
   "data": {
    "area": "Gymshark",
