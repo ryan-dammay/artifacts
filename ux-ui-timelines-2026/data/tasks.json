@@ -1238,6 +1238,22 @@
    "createdAt": 1796359472345,
    "createdBy": "u_XhpqJMkeIsGAbDcqsWXk3A",
    "date": "2026-12-08",
+   "dateHistory": [
+    {
+     "at": 1796791942510,
+     "by": "u_XhpqJMkeIsGAbDcqsWXk3A",
+     "from": {
+      "end": "2026-12-01",
+      "start": "2026-11-30"
+     },
+     "late": true,
+     "reason": "",
+     "to": {
+      "end": "2026-12-08",
+      "start": "2026-11-30"
+     }
+    }
+   ],
    "end": "2026-12-08",
    "highlight": false,
    "links": [
@@ -1251,23 +1267,7 @@
    "start": "2026-11-30",
    "status": "in-progress",
    "title": "Beauty Strategy Tech & Product Deck 2026",
-   "updatedAt": 1796791942530,
-   "dateHistory": [
-    {
-     "at": 1796791942510,
-     "by": "u_XhpqJMkeIsGAbDcqsWXk3A",
-     "from": {
-      "start": "2026-11-30",
-      "end": "2026-12-01"
-     },
-     "to": {
-      "start": "2026-11-30",
-      "end": "2026-12-08"
-     },
-     "reason": "",
-     "late": true
-    }
-   ]
+   "updatedAt": 1796791942530
   }
  },
  {
@@ -1355,16 +1355,14 @@
  {
   "id": "gh-mxfnipoi-lphvd",
   "data": {
-   "title": "Bazaar Voice - Originally Posted on",
-   "start": "2026-12-08",
-   "end": "2026-12-08",
-   "date": "2026-12-08",
-   "status": "done",
-   "ready": false,
-   "highlight": false,
    "area": "Bloomingdale's",
    "assignee": "Anjali",
-   "notes": "Add a text within the reviews to indicate to users that a review was posted originally on a particular color or size variant.",
+   "completedOn": "2026-11-30",
+   "createdAt": 1796791924098,
+   "createdBy": "u_XhpqJMkeIsGAbDcqsWXk3A",
+   "date": "2026-12-08",
+   "end": "2026-12-08",
+   "highlight": false,
    "links": [
     {
      "label": "Figma",
@@ -1375,25 +1373,25 @@
      "url": "https://www.figma.com/design/UxH9Ggkjh1EUJIEVgU5fFm/BLMHW---Sprint-4--PDP--Mini--Wishlist-?node-id=1285-48259"
     }
    ],
-   "createdAt": 1796791924098,
-   "completedOn": "2026-11-30",
-   "createdBy": "u_XhpqJMkeIsGAbDcqsWXk3A",
+   "notes": "Add a text within the reviews to indicate to users that a review was posted originally on a particular color or size variant.",
+   "ready": false,
+   "start": "2026-12-08",
+   "status": "done",
+   "title": "Bazaar Voice - Originally Posted on",
    "updatedAt": 1796791924098
   }
  },
  {
   "id": "gh-mxfnl1j9-l0nvp",
   "data": {
-   "title": "Bazaar Voice - Originally Posted on",
-   "start": "2026-12-08",
-   "end": "2026-12-08",
-   "date": "2026-12-08",
-   "status": "done",
-   "ready": false,
-   "highlight": false,
    "area": "Mamas & Papas",
    "assignee": "Anjali",
-   "notes": "Add a text within the reviews to indicate to users that a review was posted originally on a particular color or size variant.",
+   "completedOn": "2026-11-30",
+   "createdAt": 1796792032773,
+   "createdBy": "u_XhpqJMkeIsGAbDcqsWXk3A",
+   "date": "2026-12-08",
+   "end": "2026-12-08",
+   "highlight": false,
    "links": [
     {
      "label": "Figma",
@@ -1404,9 +1402,11 @@
      "url": "https://www.figma.com/design/vUQnf8SRJjtvzkvET3dDCC/MNP-Web--CRO--Working-File?node-id=42322-86407"
     }
    ],
-   "createdAt": 1796792032773,
-   "completedOn": "2026-11-30",
-   "createdBy": "u_XhpqJMkeIsGAbDcqsWXk3A",
+   "notes": "Add a text within the reviews to indicate to users that a review was posted originally on a particular color or size variant.",
+   "ready": false,
+   "start": "2026-12-08",
+   "status": "done",
+   "title": "Bazaar Voice - Originally Posted on",
    "updatedAt": 1796792032773
   }
  },
