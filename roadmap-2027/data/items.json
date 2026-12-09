@@ -54,6 +54,7 @@
   "data": {
    "end": 9,
    "flagship": false,
+   "hidden": true,
    "lane": "blm",
    "mine": false,
    "notes": "Not in the Strategic Projects 27 deck (11 Nov 2026), so hidden.",
@@ -66,8 +67,7 @@
    "theme": "dsof",
    "timing": "Q3 2027",
    "title": "AI Tagging",
-   "updatedAt": 1796734000000,
-   "hidden": true
+   "updatedAt": 1796734000000
   }
  },
  {
@@ -470,6 +470,7 @@
   "data": {
    "end": 3,
    "flagship": false,
+   "hidden": true,
    "lane": "coach",
    "mine": false,
    "notes": "Merged into Coach PDP & PLP Update / Brand Requirements (Strategic Projects 27 deck, 11 Nov 2026).",
@@ -482,8 +483,7 @@
    "theme": "brand",
    "timing": "Q1 2027",
    "title": "PDP 7",
-   "updatedAt": 1796734000000,
-   "hidden": true
+   "updatedAt": 1796734000000
   }
  },
  {
@@ -518,6 +518,7 @@
  {
   "id": "coach-waterfall-model-in-fulfilment",
   "data": {
+   "due": "2027-06-30",
    "end": 5,
    "flagship": false,
    "lane": "coach",
@@ -529,13 +530,12 @@
    "scope": "",
    "source": "2027 roadmap deck",
    "start": 4,
+   "systems": "SFCC, OMS",
    "theme": "omni",
    "timing": "Apr–May 2027",
    "title": "Waterfall Model in Fulfilment",
    "updatedAt": 1796734000000,
-   "workstream": "Omni",
-   "systems": "SFCC, OMS",
-   "due": "2027-06-30"
+   "workstream": "Omni"
   }
  },
  {
@@ -751,30 +751,30 @@
  {
   "id": "cross-maxxing-patch-releases",
   "data": {
-   "title": "Maxxing Patch releases",
-   "lane": "cross",
-   "pillar": "enterprise",
-   "theme": "customer",
-   "start": 4,
-   "end": 6,
-   "timing": "Q2 2027",
-   "owner": "",
-   "scope": "",
-   "source": "Strategic Projects 27 deck, 11 Nov 2026",
-   "notes": "",
-   "flagship": false,
-   "hidden": false,
-   "mine": false,
-   "order": 14,
-   "links": [],
    "designDone": false,
    "designDoneOn": "",
    "done": false,
    "doneOn": "",
    "due": "",
+   "end": 6,
+   "flagship": false,
+   "hidden": false,
+   "lane": "cross",
+   "links": [],
+   "mine": false,
+   "notes": "",
+   "order": 14,
+   "owner": "",
+   "pillar": "enterprise",
+   "scope": "",
+   "source": "Strategic Projects 27 deck, 11 Nov 2026",
+   "start": 4,
    "systems": "",
-   "workstream": "",
-   "updatedAt": 1796734000000
+   "theme": "customer",
+   "timing": "Q2 2027",
+   "title": "Maxxing Patch releases",
+   "updatedAt": 1796734000000,
+   "workstream": ""
   }
  },
  {

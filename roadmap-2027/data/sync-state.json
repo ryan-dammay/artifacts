@@ -1,7 +1,7 @@
 {
- "claudeMeta": 1796736137685,
- "itemsHash": "823cf2439533be7f9f5bc479ac1f903d69deca90f1dcc601d922fb7c3851fc92",
- "syncedAt": 1796736137685,
+ "claudeMeta": 1796797332323,
+ "itemsHash": "6ae7c29e8cb91552b5282b42a5db97dbb4c5921a97cd32ef5b219ff10792123d",
+ "syncedAt": 1796797332323,
  "items": {
   "all-payment-gateway-integration": "c93e4dd2b1967fb2788cd9ebfa6ccd4c2bcdb902ef7ca0d5ec25fd0fbf911a5d",
   "all-personalized-discovery-recommendations": "85215af591c38c506c223988eebd2e23f4dfd3bf8513f5e4435b8a0ed791e23b",
@@ -19,7 +19,7 @@
   "blm-wishlist-multiple-collections": "b0e6d3c89ff145f216f3d5624f623d65aaf183af22c46a187c5e6b2534e5f6ea",
   "coach-ai-shopping-assistant-phase-2": "8dd9513c55556a0269b6b15afc712b2d4de0a40f0f7f4aee0e0a215f8df23bab",
   "coach-coach-app": "8d9e146d840f7896a205ef64a3b013e66328f2a9860c7b4d01396fe73d6cadc3",
-  "coach-coach-cro-brand-requirements": "71079b98ca3addbbfb5c827e25657759d61cc2d8bd7d31b872de2e46e4c8ec0e",
+  "coach-coach-cro-brand-requirements": "544ff89393f0dce2c4c359ca0cdd8a71bef4a548d58e12ef76bc83c4590d2df9",
   "coach-notify-me": "69a40d137ad7e50c699fdb876cce7b1ceb7c773fac795cc28008e23712b957be",
   "coach-pdp-7": "2431f5b7e3df556407d35aa6850588980697d3e52b3d566c57876add46108e1c",
   "coach-plp-improvements-2027": "094cacedbd7e0f0d0b21ad433b16ccfb122bbfd66e15b9fd8e6007c6ab606872",
