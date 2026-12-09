@@ -1437,19 +1437,19 @@
  {
   "id": "gh-mxfuerej-mi3e4",
   "data": {
-   "title": "In-app Messages - Other Use-Cases",
-   "start": "2026-12-09",
-   "end": "2026-12-11",
-   "date": "2026-12-11",
-   "status": "in-progress",
-   "ready": false,
-   "highlight": false,
    "area": "Bloomingdale's",
    "assignee": "Anjali",
-   "notes": "Create mockups and prototypes to show how in-app messages for other use cases that might be required in the future on the BLM app.   In-App use cases Bazaarvoice R&R \"Rate your recent purchase\" New feature discovery \"Discover our new shopping assistant\" Return to previous session \"Keep Shopping Dresses\" Delivery info \"2 hr delivery\" or \"Delay due to high volume\" Abandond cart Editorial (festive edit) BB Box - segmented/targeted pop-ups",
-   "links": [],
    "createdAt": 1796803497019,
    "createdBy": "u_XhpqJMkeIsGAbDcqsWXk3A",
+   "date": "2026-12-11",
+   "end": "2026-12-11",
+   "highlight": false,
+   "links": [],
+   "notes": "Create mockups and prototypes to show how in-app messages for other use cases that might be required in the future on the BLM app.   In-App use cases Bazaarvoice R&R \"Rate your recent purchase\" New feature discovery \"Discover our new shopping assistant\" Return to previous session \"Keep Shopping Dresses\" Delivery info \"2 hr delivery\" or \"Delay due to high volume\" Abandond cart Editorial (festive edit) BB Box - segmented/targeted pop-ups",
+   "ready": false,
+   "start": "2026-12-09",
+   "status": "in-progress",
+   "title": "In-app Messages - Other Use-Cases",
    "updatedAt": 1796803529485
   }
  },
