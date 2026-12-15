@@ -1454,6 +1454,30 @@
   }
  },
  {
+  "id": "gh-mxo8isuq-joox0",
+  "data": {
+   "title": "Return Flow",
+   "start": "2026-12-14",
+   "end": "2026-12-18",
+   "date": "2026-12-18",
+   "status": "in-progress",
+   "ready": true,
+   "highlight": false,
+   "area": "Bloomingdale's",
+   "assignee": "Anjali",
+   "notes": "Create a working prototype for an optimized return flow for BLM app.",
+   "links": [
+    {
+     "label": "URL",
+     "url": "https://anjali-s99.github.io/amber-journey/return-flow/"
+    }
+   ],
+   "createdAt": 1797310929554,
+   "createdBy": "u_XhpqJMkeIsGAbDcqsWXk3A",
+   "updatedAt": 1797310929554
+  }
+ },
+ {
   "id": "gymshark-gwp-enhancement-live",
   "data": {
    "area": "Gymshark",
