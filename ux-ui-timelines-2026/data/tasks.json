@@ -1041,9 +1041,10 @@
    "notes": "Perform competitor analysis and research to identify CRO opportunities on the Amber Journey, specifically to increase redemption of points. Create presentation with data points and prototypes.",
    "ready": true,
    "start": "2026-11-19",
-   "status": "in-progress",
+   "status": "done",
    "title": "Amber Journey Analysis & PPT",
-   "updatedAt": 1796015720635
+   "updatedAt": 1797326880411,
+   "completedOn": "2026-12-15"
   }
  },
  {
