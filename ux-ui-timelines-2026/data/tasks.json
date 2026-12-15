@@ -1465,16 +1465,20 @@
    "highlight": false,
    "area": "Bloomingdale's",
    "assignee": "Anjali",
-   "notes": "Create a working prototype for an optimized return flow for BLM app.",
+   "notes": "Create a working prototype for an optimized return flow for BLM app. Make a presentation with all the solutions and data points.",
    "links": [
     {
      "label": "URL",
      "url": "https://anjali-s99.github.io/amber-journey/return-flow/"
+    },
+    {
+     "label": "Figma",
+     "url": "https://www.figma.com/slides/e1ZuXqTuUZT3uSaNwuYLTP"
     }
    ],
    "createdAt": 1797310929554,
    "createdBy": "u_XhpqJMkeIsGAbDcqsWXk3A",
-   "updatedAt": 1797310929554
+   "updatedAt": 1797310995011
   }
  },
  {
