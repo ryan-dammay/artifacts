@@ -1456,16 +1456,13 @@
  {
   "id": "gh-mxo8isuq-joox0",
   "data": {
-   "title": "Return Flow",
-   "start": "2026-12-14",
-   "end": "2026-12-18",
-   "date": "2026-12-18",
-   "status": "in-progress",
-   "ready": true,
-   "highlight": false,
    "area": "Bloomingdale's",
    "assignee": "Anjali",
-   "notes": "Create a working prototype for an optimized return flow for BLM app. Make a presentation with all the solutions and data points.",
+   "createdAt": 1797310929554,
+   "createdBy": "u_XhpqJMkeIsGAbDcqsWXk3A",
+   "date": "2026-12-18",
+   "end": "2026-12-18",
+   "highlight": false,
    "links": [
     {
      "label": "URL",
@@ -1476,8 +1473,11 @@
      "url": "https://www.figma.com/slides/e1ZuXqTuUZT3uSaNwuYLTP"
     }
    ],
-   "createdAt": 1797310929554,
-   "createdBy": "u_XhpqJMkeIsGAbDcqsWXk3A",
+   "notes": "Create a working prototype for an optimized return flow for BLM app. Make a presentation with all the solutions and data points.",
+   "ready": true,
+   "start": "2026-12-14",
+   "status": "in-progress",
+   "title": "Return Flow",
    "updatedAt": 1797310995011
   }
  },
