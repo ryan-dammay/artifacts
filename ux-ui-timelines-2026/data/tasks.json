@@ -1539,6 +1539,30 @@
   }
  },
  {
+  "id": "gh-mxq4wiyu-vcc72",
+  "data": {
+   "title": "Social Login Security Gaps - Solution",
+   "start": "2026-12-14",
+   "end": "2026-12-18",
+   "date": "2026-12-18",
+   "status": "in-progress",
+   "ready": false,
+   "highlight": false,
+   "area": "Coach",
+   "assignee": "Anjali",
+   "notes": "Salesforce B2C Commerce uses Shopper Login and API Access Service (SLAS) to support native and third-party customer authentication.  When loginMergeClaims is configured to use the email address, SLAS can associate an external social identity with an existing SFCC customer account based on a matching email address.",
+   "links": [
+    {
+     "label": "Jira #COACH-2061",
+     "url": "https://bloomingdalesme.atlassian.net/browse/COACH-2061"
+    }
+   ],
+   "createdAt": 1797425783814,
+   "createdBy": "u_XhpqJMkeIsGAbDcqsWXk3A",
+   "updatedAt": 1797425783814
+  }
+ },
+ {
   "id": "gymshark-gwp-enhancement-live",
   "data": {
    "area": "Gymshark",
