@@ -1343,6 +1343,36 @@
    "assignee": "Ryan",
    "createdAt": 1796715649643,
    "date": "2026-12-31",
+   "dateHistory": [
+    {
+     "at": 1797424231501,
+     "by": null,
+     "from": {
+      "end": "2026-12-11",
+      "start": "2026-12-08"
+     },
+     "late": true,
+     "reason": "",
+     "to": {
+      "end": "2026-12-25",
+      "start": "2026-12-08"
+     }
+    },
+    {
+     "at": 1797424242785,
+     "by": null,
+     "from": {
+      "end": "2026-12-25",
+      "start": "2026-12-08"
+     },
+     "late": true,
+     "reason": "",
+     "to": {
+      "end": "2026-12-31",
+      "start": "2026-12-08"
+     }
+    }
+   ],
    "end": "2026-12-31",
    "highlight": false,
    "links": [],
@@ -1351,37 +1381,7 @@
    "start": "2026-12-08",
    "status": "in-progress",
    "title": "Gymshark 2.0 Start",
-   "updatedAt": 1797424242800,
-   "dateHistory": [
-    {
-     "at": 1797424231501,
-     "by": null,
-     "from": {
-      "start": "2026-12-08",
-      "end": "2026-12-11"
-     },
-     "to": {
-      "start": "2026-12-08",
-      "end": "2026-12-25"
-     },
-     "reason": "",
-     "late": true
-    },
-    {
-     "at": 1797424242785,
-     "by": null,
-     "from": {
-      "start": "2026-12-08",
-      "end": "2026-12-25"
-     },
-     "to": {
-      "start": "2026-12-08",
-      "end": "2026-12-31"
-     },
-     "reason": "",
-     "late": true
-    }
-   ]
+   "updatedAt": 1797424242800
   }
  },
  {
@@ -1518,23 +1518,23 @@
  {
   "id": "gh-mxq3y9ly-z2km5",
   "data": {
-   "title": "OAuth Misconfiguration leads to Pre-Account Takeover",
-   "start": "2026-12-15",
-   "end": "2026-12-18",
-   "date": "2026-12-18",
-   "status": "in-progress",
-   "ready": false,
-   "highlight": false,
    "area": "Coach",
    "assignee": "Ryan",
-   "notes": "",
+   "createdAt": 1797424185382,
+   "date": "2026-12-18",
+   "end": "2026-12-18",
+   "highlight": false,
    "links": [
     {
      "label": "URL",
      "url": "https://bloomingdalesme.atlassian.net/wiki/spaces/BME/pages/3354263555/Secure+Social+Login+Architecture+for+SFCC+Addressing+Account+Merging+Vulnerabilities"
     }
    ],
-   "createdAt": 1797424185382,
+   "notes": "",
+   "ready": false,
+   "start": "2026-12-15",
+   "status": "in-progress",
+   "title": "OAuth Misconfiguration leads to Pre-Account Takeover",
    "updatedAt": 1797424185382
   }
  },
@@ -1717,11 +1717,11 @@
     }
    ],
    "notes": "Q4 2026. Scheduled to go live later in October per the October 2026 release notes. Mark done once it ships.",
+   "ready": false,
    "start": "2026-10-22",
    "status": "in-progress",
    "title": "Mamas & Papas Parenting Hub (launching later this month)",
-   "updatedAt": 1797424194482,
-   "ready": false
+   "updatedAt": 1797424194482
   }
  },
  {
