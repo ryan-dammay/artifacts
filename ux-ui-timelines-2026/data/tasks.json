@@ -1486,6 +1486,29 @@
   }
  },
  {
+  "id": "gh-mxq3y9ly-z2km5",
+  "data": {
+   "title": "OAuth Misconfiguration leads to Pre-Account Takeover",
+   "start": "2026-12-15",
+   "end": "2026-12-18",
+   "date": "2026-12-18",
+   "status": "in-progress",
+   "ready": false,
+   "highlight": false,
+   "area": "Coach",
+   "assignee": "Ryan",
+   "notes": "",
+   "links": [
+    {
+     "label": "URL",
+     "url": "https://bloomingdalesme.atlassian.net/wiki/spaces/BME/pages/3354263555/Secure+Social+Login+Architecture+for+SFCC+Addressing+Account+Merging+Vulnerabilities"
+    }
+   ],
+   "createdAt": 1797424185382,
+   "updatedAt": 1797424185382
+  }
+ },
+ {
   "id": "gymshark-gwp-enhancement-live",
   "data": {
    "area": "Gymshark",
