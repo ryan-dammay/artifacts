@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLP full-bleed interrupter prototype</title>
+<meta name="description" content="Working PLP prototype: a full-bleed interrupter placed at item 5 that snaps to a row break in 2, 3 and 4 column grids.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+*{box-sizing:border-box;min-width:0}
+a{color:#111}a:hover{color:#2F4BFF}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #2F4BFF;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<template id="tpl">
+<div style="font-family: Inter, system-ui, sans-serif; color: #111; background: #fff; min-height: 100vh">
+
+<div style="background: #111; color: #fff; padding: 12px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 13px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px; letter-spacing: 0.5px">NORTHLINE</span>
+<span style="color: #BDBDBD">Prototype: full-bleed PLP interrupters anchored to rows</span>
+</div>
+
+<div style="max-width: 1320px; margin: 0 auto; padding: 32px clamp(16px, 3vw, 40px) 64px">
+
+<p style="margin: 0 0 8px; font-size: 13px; color: #6B6B6B">Home / Men / Training</p>
+<h1 style="margin: 0 0 24px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 4vw, 48px); line-height: 1.05; font-weight: 700">Training</h1>
+
+<section aria-label="Interrupter logic controls" style="background: #F3F4F6; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px">
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; color: #4B4B4B; font-weight: 500">Rule</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{ruleOpts}}" as="c" hint-placeholder-count="2">
+<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="height: 44px; padding: 0 16px; border: 1px solid #111; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; {{c.st}}">{{c.label}}</button>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; color: #4B4B4B; font-weight: 500">Columns</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{colOpts}}" as="c" hint-placeholder-count="4">
+<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="height: 44px; padding: 0 16px; border: 1px solid #111; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; {{c.st}}">{{c.label}}</button>
+</sc-for>
+</div>
+</div>
+<sc-if value="{{itemMode}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; color: #4B4B4B; font-weight: 500">Interrupter is item</span>
+<div style="display: flex; align-items: center; gap: 4px">
+<button type="button" aria-label="Earlier item slot" onClick="{{slotDec}}" style="width: 44px; height: 44px; border: 1px solid #CFCFCF; background: #fff; border-radius: 8px; font-size: 18px; cursor: pointer">−</button>
+<span style="min-width: 36px; text-align: center; font-size: 18px; font-weight: 600">{{slot}}</span>
+<button type="button" aria-label="Later item slot" onClick="{{slotInc}}" style="width: 44px; height: 44px; border: 1px solid #CFCFCF; background: #fff; border-radius: 8px; font-size: 18px; cursor: pointer">+</button>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; color: #4B4B4B; font-weight: 500">If it lands mid-row</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{snapOpts}}" as="c" hint-placeholder-count="2">
+<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="height: 44px; padding: 0 16px; border: 1px solid #111; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; {{c.st}}">{{c.label}}</button>
+</sc-for>
+</div>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #4B4B4B; font-weight: 500">Repeat
+<select value="{{rep}}" onChange="{{onRep}}" style="height: 44px; padding: 0 12px; border: 1px solid #CFCFCF; border-radius: 8px; font: inherit; font-size: 16px; color: #111; background: #fff">
+<option value="0">Once only</option>
+<option value="8">Every 8 products</option>
+<option value="12">Every 12 products</option>
+<option value="16">Every 16 products</option>
+</select>
+</label>
+</sc-if>
+<sc-if value="{{rowMode}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; color: #4B4B4B; font-weight: 500">First interrupter after row</span>
+<div style="display: flex; align-items: center; gap: 4px">
+<button type="button" aria-label="Fewer rows before first interrupter" onClick="{{firstDec}}" style="width: 44px; height: 44px; border: 1px solid #CFCFCF; background: #fff; border-radius: 8px; font-size: 18px; cursor: pointer">−</button>
+<span style="min-width: 36px; text-align: center; font-size: 18px; font-weight: 600">{{first}}</span>
+<button type="button" aria-label="More rows before first interrupter" onClick="{{firstInc}}" style="width: 44px; height: 44px; border: 1px solid #CFCFCF; background: #fff; border-radius: 8px; font-size: 18px; cursor: pointer">+</button>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; color: #4B4B4B; font-weight: 500">Then repeat every (rows)</span>
+<div style="display: flex; align-items: center; gap: 4px">
+<button type="button" aria-label="Repeat more often" onClick="{{everyDec}}" style="width: 44px; height: 44px; border: 1px solid #CFCFCF; background: #fff; border-radius: 8px; font-size: 18px; cursor: pointer">−</button>
+<span style="min-width: 36px; text-align: center; font-size: 18px; font-weight: 600">{{every}}</span>
+<button type="button" aria-label="Repeat less often" onClick="{{everyInc}}" style="width: 44px; height: 44px; border: 1px solid #CFCFCF; background: #fff; border-radius: 8px; font-size: 18px; cursor: pointer">+</button>
+</div>
+</div>
+</sc-if>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; color: #4B4B4B; font-weight: 500">Logic labels</span>
+<button type="button" onClick="{{toggleLabels}}" aria-pressed="{{labels}}" style="height: 44px; padding: 0 16px; border: 1px solid #111; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; {{labelSt}}">{{labelTxt}}</button>
+</div>
+</div>
+<div style="background: #fff; border-radius: 8px; padding: 12px 16px; font-size: 14px; line-height: 1.6; display: flex; flex-direction: column; gap: 2px">
+<span><strong style="font-weight: 600">Formula:</strong> {{formula}}</span>
+<span style="color: #4B4B4B">{{summary}}</span>
+<span style="color: #8A4B00">{{skipped}}</span>
+</div>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid #E5E5E5; margin-bottom: 20px">
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{catOpts}}" as="c" hint-placeholder-count="5">
+<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="height: 40px; padding: 0 14px; border: 1px solid #CFCFCF; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; {{c.st}}">{{c.label}}</button>
+</sc-for>
+</div>
+<div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap">
+<span style="font-size: 14px; color: #4B4B4B">{{countTxt}}</span>
+<label style="display: flex; align-items: center; gap: 8px; font-size: 14px">Sort
+<select value="{{sort}}" onChange="{{onSort}}" style="height: 44px; padding: 0 12px; border: 1px solid #CFCFCF; border-radius: 8px; font: inherit; font-size: 16px; background: #fff">
+<option value="rec">Recommended</option>
+<option value="low">Price: low to high</option>
+<option value="high">Price: high to low</option>
+</select>
+</label>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat({{cols}}, minmax(0, 1fr)); column-gap: clamp(8px, 1.5vw, 20px); row-gap: 32px">
+<sc-for list="{{cells}}" as="it" hint-placeholder-count="12">
+<sc-if value="{{it.banner}}" hint-placeholder-val="{{false}}">
+<aside aria-label="Promotion" style="grid-column: 1 / -1; position: relative; border-radius: 4px; padding: clamp(24px, 4vw, 48px); min-height: 200px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; background: {{it.bg}}; color: {{it.ink}}">
+<sc-if value="{{it.showLabel}}" hint-placeholder-val="{{true}}">
+<div style="flex: 0 0 100%; margin-top: calc(-1 * clamp(8px, 2vw, 28px))"><span style="display: inline-block; background: #FFD84A; color: #111; font-size: 12px; font-weight: 600; padding: 4px 8px; border-radius: 4px">{{it.label}}</span></div>
+</sc-if>
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 620px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(24px, 3vw, 36px); line-height: 1.1; font-weight: 700">{{it.title}}</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.5">{{it.body}}</p>
+</div>
+<a href="#" style="display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 15px; background: {{it.btnBg}}; color: {{it.btnInk}}">{{it.cta}}</a>
+</aside>
+</sc-if>
+<sc-if value="{{it.product}}" hint-placeholder-val="{{true}}">
+<article style="display: flex; flex-direction: column; gap: 4px">
+<div style="position: relative; aspect-ratio: 4 / 5; background: #F2F2F2; border-radius: 4px; display: flex; align-items: center; justify-content: center">
+<svg viewBox="0 0 100 100" style="width: 58%; height: 58%" aria-hidden="true"><path d="{{it.path}}" fill="{{it.color}}"></path></svg>
+<sc-if value="{{it.isNew}}" hint-placeholder-val="{{false}}">
+<span style="position: absolute; top: 8px; left: 8px; background: #fff; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 4px">New</span>
+</sc-if>
+<sc-if value="{{it.showLabel}}" hint-placeholder-val="{{false}}">
+<span style="position: absolute; bottom: 8px; right: 8px; background: rgba(17,17,17,0.85); color: #fff; font-size: 12px; padding: 3px 7px; border-radius: 4px">{{it.pos}}</span>
+</sc-if>
+</div>
+<h3 style="margin: 8px 0 0; font-size: 15px; font-weight: 600; line-height: 1.3">{{it.name}}</h3>
+<span style="font-size: 14px; color: #6B6B6B">{{it.colorName}}</span>
+<span style="font-size: 15px; font-weight: 600">{{it.priceTxt}}</span>
+</article>
+</sc-if>
+</sc-for>
+</div>
+
+<div style="display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 48px">
+<span style="font-size: 14px; color: #4B4B4B">{{countTxt}}</span>
+<sc-if value="{{hasMore}}" hint-placeholder-val="{{true}}">
+<button type="button" onClick="{{more}}" style="height: 48px; padding: 0 32px; border: 1px solid #111; background: #111; color: #fff; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Load more</button>
+</sc-if>
+<p style="margin: 8px 0 0; font-size: 13px; color: #6B6B6B">Sample products and copy. Rows are counted across the whole list, so loading more continues the same rhythm.</p>
+</div>
+
+</div>
+</div>
+</template>
+<script>(function(global,factory){typeof exports==="object"&&typeof module!=="undefined"?module.exports=factory():typeof define==="function"&&define.amd?define(factory):(global=global||self,global.morphdom=factory())})(this,function(){"use strict";var DOCUMENT_FRAGMENT_NODE=11;function morphAttrs(fromNode,toNode){var toNodeAttrs=toNode.attributes;var attr;var attrName;var attrNamespaceURI;var attrValue;var fromValue;if(toNode.nodeType===DOCUMENT_FRAGMENT_NODE||fromNode.nodeType===DOCUMENT_FRAGMENT_NODE){return}for(var i=toNodeAttrs.length-1;i>=0;i--){attr=toNodeAttrs[i];attrName=attr.name;attrNamespaceURI=attr.namespaceURI;attrValue=attr.value;if(attrNamespaceURI){attrName=attr.localName||attrName;fromValue=fromNode.getAttributeNS(attrNamespaceURI,attrName);if(fromValue!==attrValue){if(attr.prefix==="xmlns"){attrName=attr.name}fromNode.setAttributeNS(attrNamespaceURI,attrName,attrValue)}}else{fromValue=fromNode.getAttribute(attrName);if(fromValue!==attrValue){fromNode.setAttribute(attrName,attrValue)}}}var fromNodeAttrs=fromNode.attributes;for(var d=fromNodeAttrs.length-1;d>=0;d--){attr=fromNodeAttrs[d];attrName=attr.name;attrNamespaceURI=attr.namespaceURI;if(attrNamespaceURI){attrName=attr.localName||attrName;if(!toNode.hasAttributeNS(attrNamespaceURI,attrName)){fromNode.removeAttributeNS(attrNamespaceURI,attrName)}}else{if(!toNode.hasAttribute(attrName)){fromNode.removeAttribute(attrName)}}}}var range;var NS_XHTML="http://www.w3.org/1999/xhtml";var doc=typeof document==="undefined"?undefined:document;var HAS_TEMPLATE_SUPPORT=!!doc&&"content"in doc.createElement("template");var HAS_RANGE_SUPPORT=!!doc&&doc.createRange&&"createContextualFragment"in doc.createRange();function createFragmentFromTemplate(str){var template=doc.createElement("template");template.innerHTML=str;return template.content.childNodes[0]}function createFragmentFromRange(str){if(!range){range=doc.createRange();range.selectNode(doc.body)}var fragment=range.createContextualFragment(str);return fragment.childNodes[0]}function createFragmentFromWrap(str){var fragment=doc.createElement("body");fragment.innerHTML=str;return fragment.childNodes[0]}function toElement(str){str=str.trim();if(HAS_TEMPLATE_SUPPORT){return createFragmentFromTemplate(str)}else if(HAS_RANGE_SUPPORT){return createFragmentFromRange(str)}return createFragmentFromWrap(str)}function compareNodeNames(fromEl,toEl){var fromNodeName=fromEl.nodeName;var toNodeName=toEl.nodeName;var fromCodeStart,toCodeStart;if(fromNodeName===toNodeName){return true}fromCodeStart=fromNodeName.charCodeAt(0);toCodeStart=toNodeName.charCodeAt(0);if(fromCodeStart<=90&&toCodeStart>=97){return fromNodeName===toNodeName.toUpperCase()}else if(toCodeStart<=90&&fromCodeStart>=97){return toNodeName===fromNodeName.toUpperCase()}else{return false}}function createElementNS(name,namespaceURI){return!namespaceURI||namespaceURI===NS_XHTML?doc.createElement(name):doc.createElementNS(namespaceURI,name)}function moveChildren(fromEl,toEl){var curChild=fromEl.firstChild;while(curChild){var nextChild=curChild.nextSibling;toEl.appendChild(curChild);curChild=nextChild}return toEl}function syncBooleanAttrProp(fromEl,toEl,name){if(fromEl[name]!==toEl[name]){fromEl[name]=toEl[name];if(fromEl[name]){fromEl.setAttribute(name,"")}else{fromEl.removeAttribute(name)}}}var specialElHandlers={OPTION:function(fromEl,toEl){var parentNode=fromEl.parentNode;if(parentNode){var parentName=parentNode.nodeName.toUpperCase();if(parentName==="OPTGROUP"){parentNode=parentNode.parentNode;parentName=parentNode&&parentNode.nodeName.toUpperCase()}if(parentName==="SELECT"&&!parentNode.hasAttribute("multiple")){if(fromEl.hasAttribute("selected")&&!toEl.selected){fromEl.setAttribute("selected","selected");fromEl.removeAttribute("selected")}parentNode.selectedIndex=-1}}syncBooleanAttrProp(fromEl,toEl,"selected")},INPUT:function(fromEl,toEl){syncBooleanAttrProp(fromEl,toEl,"checked");syncBooleanAttrProp(fromEl,toEl,"disabled");if(fromEl.value!==toEl.value){fromEl.value=toEl.value}if(!toEl.hasAttribute("value")){fromEl.removeAttribute("value")}},TEXTAREA:function(fromEl,toEl){var newValue=toEl.value;if(fromEl.value!==newValue){fromEl.value=newValue}var firstChild=fromEl.firstChild;if(firstChild){var oldValue=firstChild.nodeValue;if(oldValue==newValue||!newValue&&oldValue==fromEl.placeholder){return}firstChild.nodeValue=newValue}},SELECT:function(fromEl,toEl){if(!toEl.hasAttribute("multiple")){var selectedIndex=-1;var i=0;var curChild=fromEl.firstChild;var optgroup;var nodeName;while(curChild){nodeName=curChild.nodeName&&curChild.nodeName.toUpperCase();if(nodeName==="OPTGROUP"){optgroup=curChild;curChild=optgroup.firstChild}else{if(nodeName==="OPTION"){if(curChild.hasAttribute("selected")){selectedIndex=i;break}i++}curChild=curChild.nextSibling;if(!curChild&&optgroup){curChild=optgroup.nextSibling;optgroup=null}}}fromEl.selectedIndex=selectedIndex}}};var ELEMENT_NODE=1;var DOCUMENT_FRAGMENT_NODE$1=11;var TEXT_NODE=3;var COMMENT_NODE=8;function noop(){}function defaultGetNodeKey(node){if(node){return node.getAttribute&&node.getAttribute("id")||node.id}}function morphdomFactory(morphAttrs){return function morphdom(fromNode,toNode,options){if(!options){options={}}if(typeof toNode==="string"){if(fromNode.nodeName==="#document"||fromNode.nodeName==="HTML"||fromNode.nodeName==="BODY"){var toNodeHtml=toNode;toNode=doc.createElement("html");toNode.innerHTML=toNodeHtml}else{toNode=toElement(toNode)}}else if(toNode.nodeType===DOCUMENT_FRAGMENT_NODE$1){toNode=toNode.firstElementChild}var getNodeKey=options.getNodeKey||defaultGetNodeKey;var onBeforeNodeAdded=options.onBeforeNodeAdded||noop;var onNodeAdded=options.onNodeAdded||noop;var onBeforeElUpdated=options.onBeforeElUpdated||noop;var onElUpdated=options.onElUpdated||noop;var onBeforeNodeDiscarded=options.onBeforeNodeDiscarded||noop;var onNodeDiscarded=options.onNodeDiscarded||noop;var onBeforeElChildrenUpdated=options.onBeforeElChildrenUpdated||noop;var skipFromChildren=options.skipFromChildren||noop;var addChild=options.addChild||function(parent,child){return parent.appendChild(child)};var childrenOnly=options.childrenOnly===true;var fromNodesLookup=Object.create(null);var keyedRemovalList=[];function addKeyedRemoval(key){keyedRemovalList.push(key)}function walkDiscardedChildNodes(node,skipKeyedNodes){if(node.nodeType===ELEMENT_NODE){var curChild=node.firstChild;while(curChild){var key=undefined;if(skipKeyedNodes&&(key=getNodeKey(curChild))){addKeyedRemoval(key)}else{onNodeDiscarded(curChild);if(curChild.firstChild){walkDiscardedChildNodes(curChild,skipKeyedNodes)}}curChild=curChild.nextSibling}}}function removeNode(node,parentNode,skipKeyedNodes){if(onBeforeNodeDiscarded(node)===false){return}if(parentNode){parentNode.removeChild(node)}onNodeDiscarded(node);walkDiscardedChildNodes(node,skipKeyedNodes)}function indexTree(node){if(node.nodeType===ELEMENT_NODE||node.nodeType===DOCUMENT_FRAGMENT_NODE$1){var curChild=node.firstChild;while(curChild){var key=getNodeKey(curChild);if(key){fromNodesLookup[key]=curChild}indexTree(curChild);curChild=curChild.nextSibling}}}indexTree(fromNode);function handleNodeAdded(el){onNodeAdded(el);var curChild=el.firstChild;while(curChild){var nextSibling=curChild.nextSibling;var key=getNodeKey(curChild);if(key){var unmatchedFromEl=fromNodesLookup[key];if(unmatchedFromEl&&compareNodeNames(curChild,unmatchedFromEl)){curChild.parentNode.replaceChild(unmatchedFromEl,curChild);morphEl(unmatchedFromEl,curChild)}else{handleNodeAdded(curChild)}}else{handleNodeAdded(curChild)}curChild=nextSibling}}function cleanupFromEl(fromEl,curFromNodeChild,curFromNodeKey){while(curFromNodeChild){var fromNextSibling=curFromNodeChild.nextSibling;if(curFromNodeKey=getNodeKey(curFromNodeChild)){addKeyedRemoval(curFromNodeKey)}else{removeNode(curFromNodeChild,fromEl,true)}curFromNodeChild=fromNextSibling}}function morphEl(fromEl,toEl,childrenOnly){var toElKey=getNodeKey(toEl);if(toElKey){delete fromNodesLookup[toElKey]}if(!childrenOnly){var beforeUpdateResult=onBeforeElUpdated(fromEl,toEl);if(beforeUpdateResult===false){return}else if(beforeUpdateResult instanceof HTMLElement){fromEl=beforeUpdateResult;indexTree(fromEl)}morphAttrs(fromEl,toEl);onElUpdated(fromEl);if(onBeforeElChildrenUpdated(fromEl,toEl)===false){return}}if(fromEl.nodeName!=="TEXTAREA"){morphChildren(fromEl,toEl)}else{specialElHandlers.TEXTAREA(fromEl,toEl)}}function morphChildren(fromEl,toEl){var skipFrom=skipFromChildren(fromEl,toEl);var curToNodeChild=toEl.firstChild;var curFromNodeChild=fromEl.firstChild;var curToNodeKey;var curFromNodeKey;var fromNextSibling;var toNextSibling;var matchingFromEl;outer:while(curToNodeChild){toNextSibling=curToNodeChild.nextSibling;curToNodeKey=getNodeKey(curToNodeChild);while(!skipFrom&&curFromNodeChild){fromNextSibling=curFromNodeChild.nextSibling;if(curToNodeChild.isSameNode&&curToNodeChild.isSameNode(curFromNodeChild)){curToNodeChild=toNextSibling;curFromNodeChild=fromNextSibling;continue outer}curFromNodeKey=getNodeKey(curFromNodeChild);var curFromNodeType=curFromNodeChild.nodeType;var isCompatible=undefined;if(curFromNodeType===curToNodeChild.nodeType){if(curFromNodeType===ELEMENT_NODE){if(curToNodeKey){if(curToNodeKey!==curFromNodeKey){if(matchingFromEl=fromNodesLookup[curToNodeKey]){if(fromNextSibling===matchingFromEl){isCompatible=false}else{fromEl.insertBefore(matchingFromEl,curFromNodeChild);if(curFromNodeKey){addKeyedRemoval(curFromNodeKey)}else{removeNode(curFromNodeChild,fromEl,true)}curFromNodeChild=matchingFromEl;curFromNodeKey=getNodeKey(curFromNodeChild)}}else{isCompatible=false}}}else if(curFromNodeKey){isCompatible=false}isCompatible=isCompatible!==false&&compareNodeNames(curFromNodeChild,curToNodeChild);if(isCompatible){morphEl(curFromNodeChild,curToNodeChild)}}else if(curFromNodeType===TEXT_NODE||curFromNodeType==COMMENT_NODE){isCompatible=true;if(curFromNodeChild.nodeValue!==curToNodeChild.nodeValue){curFromNodeChild.nodeValue=curToNodeChild.nodeValue}}}if(isCompatible){curToNodeChild=toNextSibling;curFromNodeChild=fromNextSibling;continue outer}if(curFromNodeKey){addKeyedRemoval(curFromNodeKey)}else{removeNode(curFromNodeChild,fromEl,true)}curFromNodeChild=fromNextSibling}if(curToNodeKey&&(matchingFromEl=fromNodesLookup[curToNodeKey])&&compareNodeNames(matchingFromEl,curToNodeChild)){if(!skipFrom){addChild(fromEl,matchingFromEl)}morphEl(matchingFromEl,curToNodeChild)}else{var onBeforeNodeAddedResult=onBeforeNodeAdded(curToNodeChild);if(onBeforeNodeAddedResult!==false){if(onBeforeNodeAddedResult){curToNodeChild=onBeforeNodeAddedResult}if(curToNodeChild.actualize){curToNodeChild=curToNodeChild.actualize(fromEl.ownerDocument||doc)}addChild(fromEl,curToNodeChild);handleNodeAdded(curToNodeChild)}}curToNodeChild=toNextSibling;curFromNodeChild=fromNextSibling}cleanupFromEl(fromEl,curFromNodeChild,curFromNodeKey);var specialElHandler=specialElHandlers[fromEl.nodeName];if(specialElHandler){specialElHandler(fromEl,toEl)}}var morphedNode=fromNode;var morphedNodeType=morphedNode.nodeType;var toNodeType=toNode.nodeType;if(!childrenOnly){if(morphedNodeType===ELEMENT_NODE){if(toNodeType===ELEMENT_NODE){if(!compareNodeNames(fromNode,toNode)){onNodeDiscarded(fromNode);morphedNode=moveChildren(fromNode,createElementNS(toNode.nodeName,toNode.namespaceURI))}}else{morphedNode=toNode}}else if(morphedNodeType===TEXT_NODE||morphedNodeType===COMMENT_NODE){if(toNodeType===morphedNodeType){if(morphedNode.nodeValue!==toNode.nodeValue){morphedNode.nodeValue=toNode.nodeValue}return morphedNode}else{morphedNode=toNode}}}if(morphedNode===toNode){onNodeDiscarded(fromNode)}else{if(toNode.isSameNode&&toNode.isSameNode(morphedNode)){return}morphEl(morphedNode,toNode,childrenOnly);if(keyedRemovalList){for(var i=0,len=keyedRemovalList.length;i<len;i++){var elToRemove=fromNodesLookup[keyedRemovalList[i]];if(elToRemove){removeNode(elToRemove,elToRemove.parentNode,false)}}}}if(!childrenOnly&&morphedNode!==fromNode&&fromNode.parentNode){if(morphedNode.actualize){morphedNode=morphedNode.actualize(fromNode.ownerDocument||doc)}fromNode.parentNode.replaceChild(morphedNode,fromNode)}return morphedNode}}var morphdom=morphdomFactory(morphAttrs);return morphdom});</script>
+<script>
+/* dc-lite: a small stand-in for the Claude Design canvas runtime, so canvas
+   prototypes run on GitHub Pages. It renders a board's <template> with the component's
+   renderVals(): {{holes}}, <sc-if>, <sc-for>, onX handlers and ref, and patches the page
+   with morphdom so animations, transitions and input focus survive re-renders. */
+(function () {
+  var HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
+  var WHOLE = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
+  var EVENTS = { onclick: 'click', onchange: 'input', onfocus: 'focusin', onkeydown: 'keydown', onsubmit: 'submit' };
+
+  function lookup(path, scope) {
+    path = path.trim();
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    if (path === 'null') return null;
+    if (/^-?\d+(\.\d+)?$/.test(path)) return Number(path);
+    if (/^(['"]).*\1$/.test(path)) return path.slice(1, -1);
+    var parts = path.split('.'), v = scope;
+    for (var i = 0; i < parts.length; i++) {
+      if (v == null) return undefined;
+      v = v[parts[i]];
+    }
+    return v;
+  }
+  function str(v) { return v == null ? '' : String(v); }
+
+  function DCLogic(props) { this.props = props || {}; this.state = null; }
+  DCLogic.prototype.setState = function (patch) {
+    var prev = this.state || {};
+    var next = typeof patch === 'function' ? patch(prev, this.props) : patch;
+    this.state = Object.assign({}, prev, next);
+    if (this.__schedule) this.__schedule();
+  };
+  DCLogic.prototype.forceUpdate = function () { if (this.__schedule) this.__schedule(); };
+
+  function mount(Component, tpl, root, defaults) {
+    var comp = new Component(Object.assign({}, defaults));
+    comp.props = Object.assign({}, defaults);
+    var registry = {}, seq = 0, pending = false, mounted = false;
+
+    function reg(fn) { var id = 'h' + (seq++); registry[id] = fn; return id; }
+
+    function renderChildren(srcParent, outParent, scope) {
+      for (var n = srcParent.firstChild; n; n = n.nextSibling) renderNode(n, outParent, scope);
+    }
+    function renderNode(n, out, scope) {
+      if (n.nodeType === 3) { out.appendChild(document.createTextNode(n.nodeValue.replace(HOLE, function (_, p) { return str(lookup(p, scope)); }))); return; }
+      if (n.nodeType !== 1) return;
+      var tag = n.tagName.toLowerCase();
+      if (tag === 'sc-if') {
+        var m = (n.getAttribute('value') || '').match(WHOLE);
+        if (m && lookup(m[1], scope)) renderChildren(n, out, scope);
+        return;
+      }
+      if (tag === 'sc-for') {
+        var lm = (n.getAttribute('list') || '').match(WHOLE);
+        var list = lm ? lookup(lm[1], scope) : null, as = n.getAttribute('as') || 'item';
+        (list || []).forEach(function (item, i) {
+          var s = Object.create(scope); s[as] = item; s.$index = i;
+          renderChildren(n, out, s);
+        });
+        return;
+      }
+      var el = n.namespaceURI === 'http://www.w3.org/2000/svg'
+        ? document.createElementNS(n.namespaceURI, n.tagName)
+        : document.createElement(n.tagName);
+      for (var i = 0; i < n.attributes.length; i++) {
+        var a = n.attributes[i], name = a.name, val = a.value, lname = name.toLowerCase();
+        if (lname.indexOf('hint-') === 0) continue;
+        var whole = val.match(WHOLE);
+        if (EVENTS[lname] && whole) {
+          var fn = lookup(whole[1], scope);
+          if (typeof fn === 'function') el.setAttribute('data-dc-on-' + EVENTS[lname], reg(fn));
+          continue;
+        }
+        if (lname === 'ref' && whole) {
+          var rf = lookup(whole[1], scope);
+          if (typeof rf === 'function') el.setAttribute('data-dc-ref', reg(rf));
+          continue;
+        }
+        var v = whole ? str(lookup(whole[1], scope)) : val.replace(HOLE, function (_, p) { return str(lookup(p, scope)); });
+        if (lname === 'class') { el.setAttribute('class', v); continue; }
+        el.setAttribute(name, v);
+      }
+      if (tag === 'input' && n.hasAttribute('value')) el.value = el.getAttribute('value');
+      renderChildren(n, el, scope);
+      if (tag === 'select' && el.hasAttribute('value')) {
+        for (var o = 0; o < el.options.length; o++) {
+          if (el.options[o].value === el.getAttribute('value')) el.options[o].setAttribute('selected', '');
+          else el.options[o].removeAttribute('selected');
+        }
+      }
+      out.appendChild(el);
+    }
+
+    function render() {
+      pending = false;
+      registry = {}; seq = 0;
+      var vals = comp.renderVals ? comp.renderVals() || {} : {};
+      var next = document.createElement('div');
+      next.id = root.id;
+      renderChildren(tpl.content, next, vals);
+      morphdom(root, next, {
+        onBeforeElUpdated: function (from, to) {
+          if (from.tagName === 'INPUT' && from === document.activeElement) {
+            if (from.value !== to.getAttribute('value')) from.value = to.getAttribute('value') || '';
+            for (var i = 0; i < to.attributes.length; i++) {
+              var a = to.attributes[i];
+              if (a.name !== 'value' && from.getAttribute(a.name) !== a.value) from.setAttribute(a.name, a.value);
+            }
+            for (var j = from.attributes.length - 1; j >= 0; j--) {
+              var b = from.attributes[j].name;
+              if (b !== 'value' && !to.hasAttribute(b)) from.removeAttribute(b);
+            }
+            return false;
+          }
+          return true;
+        }
+      });
+      var refs = root.querySelectorAll('[data-dc-ref]');
+      for (var k = 0; k < refs.length; k++) { var f = registry[refs[k].getAttribute('data-dc-ref')]; if (f) f(refs[k]); }
+      if (!mounted) { mounted = true; if (comp.componentDidMount) comp.componentDidMount(); }
+    }
+    comp.__schedule = function () { if (!pending) { pending = true; Promise.resolve().then(render); } };
+
+    ['click', 'input', 'focusin', 'keydown', 'submit'].forEach(function (type) {
+      root.addEventListener(type, function (e) {
+        var stopped = false, orig = e.stopPropagation;
+        e.stopPropagation = function () { stopped = true; orig.call(e); };
+        for (var t = e.target; t && t !== root.parentNode; t = t.parentNode) {
+          if (t.getAttribute && t.hasAttribute('data-dc-on-' + type)) {
+            var fn = registry[t.getAttribute('data-dc-on-' + type)];
+            if (fn) fn(e);
+            if (stopped) break;
+          }
+          if (t === root) break;
+        }
+      });
+    });
+    render();
+    window.addEventListener('pagehide', function () { if (comp.componentWillUnmount) comp.componentWillUnmount(); });
+    return comp;
+  }
+
+  window.DCLogic = DCLogic;
+  window.DCLite = { mount: mount };
+})();
+
+</script>
+<script>
+
+const CATS = ['Tops', 'Shorts', 'Leggings', 'Hoodies'];
+const PATHS = {
+  Tops: 'M30 20 L44 12 Q50 19 56 12 L70 20 L82 34 L69 41 L66 36 L66 88 L34 88 L34 36 L31 41 L18 34 Z',
+  Shorts: 'M26 26 H74 L80 72 H57 L50 46 L43 72 H20 Z',
+  Leggings: 'M34 12 H66 L64 92 H54 L50 36 L46 92 H36 Z',
+  Hoodies: 'M30 22 L42 13 Q50 27 58 13 L70 22 L83 62 L71 66 L68 50 L68 90 L32 90 L32 50 L29 66 L17 62 Z'
+};
+const NAMES = {
+  Tops: ['Arc training tee', 'Pace oversized tee', 'Core seamless tee', 'Vent mesh tank', 'Lift stringer', 'Base layer long sleeve'],
+  Shorts: ['Stride 7in shorts', 'Lift 5in shorts', 'Pace 2-in-1 shorts', 'Core woven shorts', 'Studio sweat shorts'],
+  Leggings: ['Tempo training tights', 'Core base tights', 'Pace running tights', 'Lift compression tights', 'Studio joggers'],
+  Hoodies: ['Arc zip hoodie', 'Rest oversized hoodie', 'Core pullover hoodie', 'Lift crew sweatshirt', 'Pace quarter zip']
+};
+const TONES = [['#1C1C1C', 'Black'], ['#2F4BFF', 'Cobalt'], ['#7A8B6F', 'Sage'], ['#B8B2A7', 'Stone'], ['#8C2F39', 'Burgundy'], ['#5B6470', 'Slate']];
+const P = [];
+for (let i = 0; i < 40; i++) {
+  const cat = CATS[i % 4];
+  const names = NAMES[cat];
+  const tone = TONES[(i * 5) % TONES.length];
+  P.push({ id: i, cat, name: names[Math.floor(i / 4) % names.length], color: tone[0], colorName: tone[1], price: 95 + ((i * 37) % 190), isNew: i % 7 === 0 });
+}
+const B = [
+  { title: 'New season training', body: 'Lightweight, sweat-wicking fabrics built for heavy sessions.', cta: 'Shop new in', bg: '#111111', ink: '#FFFFFF', btnBg: '#FFFFFF', btnInk: '#111111' },
+  { title: 'Free returns for 30 days', body: 'Try it in the gym. If it is not right, send it back free.', cta: 'How returns work', bg: '#2F4BFF', ink: '#FFFFFF', btnBg: '#FFFFFF', btnInk: '#1A2B99' },
+  { title: 'Complete the set', body: 'Pair any top with matching shorts or tights.', cta: 'Shop sets', bg: '#E9E6DF', ink: '#111111', btnBg: '#111111', btnInk: '#FFFFFF' }
+];
+const PAGE = 12;
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { rule: 'item', slot: 5, snap: 'up', rep: 0, mode: 'auto', vw: 1440, first: 2, every: 3, cat: 'All', sort: 'rec', shown: PAGE, labels: true };
+    this.onR = () => this.setState({ vw: window.innerWidth });
+  }
+  componentDidMount() { window.addEventListener('resize', this.onR); this.onR(); }
+  componentWillUnmount() { window.removeEventListener('resize', this.onR); }
+  renderVals() {
+    const s = this.state;
+    const autoCols = s.vw < 640 ? 2 : s.vw < 1024 ? 3 : 4;
+    const cols = s.mode === 'auto' ? autoCols : s.mode;
+    let list = P.filter((p) => s.cat === 'All' || p.cat === s.cat);
+    if (s.sort === 'low') list = list.slice().sort((a, b) => a.price - b.price);
+    if (s.sort === 'high') list = list.slice().sort((a, b) => b.price - a.price);
+    const total = list.length;
+    const vis = list.slice(0, s.shown);
+    const n = vis.length;
+    const at = {};
+    const used = [];
+    let skipped = '';
+    const r2 = (x) => Math.round(x * 100) / 100;
+    const snapTo = (raw) => {
+      if (raw % cols === 0) return raw;
+      const v = s.snap === 'up' ? Math.ceil(raw / cols) * cols : Math.floor(raw / cols) * cols;
+      return Math.max(cols, v);
+    };
+    const cands = [];
+    for (let k = 0; k < 50; k++) {
+      if (s.rule === 'item') {
+        if (k > 0 && !s.rep) break;
+        const raw = s.slot - 1 + k * s.rep;
+        cands.push(snapTo(raw));
+      } else {
+        cands.push((s.first + k * s.every) * cols);
+      }
+    }
+    const raw0 = s.slot - 1;
+    const idx0 = snapTo(raw0);
+    const itemFormula = 'item ' + s.slot + ' = after ' + raw0 + ' products. ' + raw0 + ' ÷ ' + cols + ' columns = ' + r2(raw0 / cols) + (raw0 === cols ? ' row' : ' rows') +
+      (raw0 % cols === 0 ? ', a clean row break, so it stays item ' + s.slot + '.' : ', mid-row, so it moves to after ' + idx0 + ' products (end of row ' + (idx0 / cols) + ') and becomes item ' + (idx0 + 1) + '.');
+    for (let k = 0; k < cands.length; k++) {
+      const idx = cands[k];
+      const row = idx / cols;
+      if (used.indexOf(idx) > -1) continue;
+      if (idx >= n) {
+        if (n < total) skipped = 'Row ' + row + ' is not loaded yet. Load more to reach it.';
+        break;
+      }
+      if (idx + cols > n) { skipped = 'Row ' + row + ' skipped: there is no full row of products after it.'; break; }
+      at[idx] = row;
+      used.push(idx);
+    }
+    const cells = [];
+    let item = 0;
+    vis.forEach((p, i) => {
+      if (at[i] !== undefined) {
+        const bi = used.indexOf(i);
+        item++;
+        cells.push(Object.assign({ banner: true, product: false, showLabel: s.labels, label: 'Item ' + item + ' · interrupter ' + (bi + 1) + ' · full bleed after row ' + at[i] }, B[bi % B.length]));
+      }
+      item++;
+      cells.push({ banner: false, product: true, name: p.name, colorName: p.colorName, color: p.color, isNew: p.isNew, path: PATHS[p.cat], priceTxt: 'AED ' + p.price, showLabel: s.labels, pos: 'Item ' + item + ' · row ' + (Math.floor(i / cols) + 1) });
+    });
+    const pill = (list, key, cur) => list.map((o) => ({ label: o[1], on: cur === o[0], st: cur === o[0] ? 'background:#111;color:#fff;border-color:#111' : 'background:#fff;color:#111', pick: () => this.setState({ [key]: o[0] }) }));
+    const on = 'background:#111;color:#fff;border-color:#111';
+    const off = 'background:#fff;color:#111';
+    const colOpts = ['auto', 2, 3, 4].map((m) => ({
+      label: m === 'auto' ? 'Auto (' + autoCols + ')' : m + ' columns',
+      on: s.mode === m,
+      st: s.mode === m ? on : off,
+      pick: () => this.setState({ mode: m })
+    }));
+    const catOpts = ['All'].concat(CATS).map((c) => ({
+      label: c, on: s.cat === c, st: s.cat === c ? on : off,
+      pick: () => this.setState({ cat: c, shown: PAGE })
+    }));
+    const clamp = (v) => Math.max(1, Math.min(6, v));
+    return {
+      cols, cells, colOpts, catOpts,
+      first: s.first, every: s.every, sort: s.sort, labels: s.labels,
+      labelTxt: s.labels ? 'Shown' : 'Hidden',
+      labelSt: s.labels ? on : off,
+      itemMode: s.rule === 'item', rowMode: s.rule === 'row',
+      ruleOpts: pill([['item', 'Item position'], ['row', 'Row based']], 'rule', s.rule),
+      snapOpts: pill([['up', 'Move to next row'], ['down', 'Move to previous row']], 'snap', s.snap),
+      slot: s.slot, rep: String(s.rep),
+      onRep: (e) => this.setState({ rep: parseInt(e.target.value, 10) || 0 }),
+      slotDec: () => this.setState({ slot: Math.max(2, s.slot - 1) }),
+      slotInc: () => this.setState({ slot: Math.min(13, s.slot + 1) }),
+      formula: s.rule === 'item' ? itemFormula : 'insert before product index = row × columns = ' + (used.length ? used.map((i) => at[i] + ' × ' + cols + ' = ' + i).join(', ') : 'no slot fits yet'),
+      summary: cols + ' columns · ' + (s.rule === 'item' ? 'interrupter at item ' + s.slot + (s.rep ? ', repeating every ' + s.rep + ' products' : ', once') : 'first after row ' + s.first + ', then every ' + s.every + ' rows') + ' · ' + used.length + ' interrupter' + (used.length === 1 ? '' : 's') + ' placed in ' + n + ' products',
+      skipped,
+      countTxt: 'Showing ' + n + ' of ' + total + ' products',
+      hasMore: n < total,
+      more: () => this.setState({ shown: s.shown + PAGE }),
+      onSort: (e) => this.setState({ sort: e.target.value }),
+      firstDec: () => this.setState({ first: clamp(s.first - 1) }),
+      firstInc: () => this.setState({ first: clamp(s.first + 1) }),
+      everyDec: () => this.setState({ every: clamp(s.every - 1) }),
+      everyInc: () => this.setState({ every: clamp(s.every + 1) }),
+      toggleLabels: () => this.setState({ labels: !s.labels })
+    };
+  }
+}
+
+DCLite.mount(Component, document.getElementById('tpl'), document.getElementById('root'), {});
+</script>
+</body>
+</html>

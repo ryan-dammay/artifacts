@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PLP interrupter prototype</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+*{box-sizing:border-box;min-width:0}
+a{color:#111}a:hover{color:#2F4BFF}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #2F4BFF;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #111; background: #fff; min-height: 100vh">
+
+<div style="background: #111; color: #fff; padding: 12px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 13px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px; letter-spacing: 0.5px">NORTHLINE</span>
+<span style="color: #BDBDBD">Prototype: full-bleed PLP interrupters anchored to rows</span>
+</div>
+
+<div style="max-width: 1320px; margin: 0 auto; padding: 32px clamp(16px, 3vw, 40px) 64px">
+
+<p style="margin: 0 0 8px; font-size: 13px; color: #6B6B6B">Home / Men / Training</p>
+<h1 style="margin: 0 0 24px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 4vw, 48px); line-height: 1.05; font-weight: 700">Training</h1>
+
+<section aria-label="Interrupter logic controls" style="background: #F3F4F6; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px">
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; color: #4B4B4B; font-weight: 500">Rule</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{ruleOpts}}" as="c" hint-placeholder-count="2">
+<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="height: 44px; padding: 0 16px; border: 1px solid #111; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; {{c.st}}">{{c.label}}</button>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; color: #4B4B4B; font-weight: 500">Columns</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{colOpts}}" as="c" hint-placeholder-count="4">
+<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="height: 44px; padding: 0 16px; border: 1px solid #111; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; {{c.st}}">{{c.label}}</button>
+</sc-for>
+</div>
+</div>
+<sc-if value="{{itemMode}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; color: #4B4B4B; font-weight: 500">Interrupter is item</span>
+<div style="display: flex; align-items: center; gap: 4px">
+<button type="button" aria-label="Earlier item slot" onClick="{{slotDec}}" style="width: 44px; height: 44px; border: 1px solid #CFCFCF; background: #fff; border-radius: 8px; font-size: 18px; cursor: pointer">−</button>
+<span style="min-width: 36px; text-align: center; font-size: 18px; font-weight: 600">{{slot}}</span>
+<button type="button" aria-label="Later item slot" onClick="{{slotInc}}" style="width: 44px; height: 44px; border: 1px solid #CFCFCF; background: #fff; border-radius: 8px; font-size: 18px; cursor: pointer">+</button>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; color: #4B4B4B; font-weight: 500">If it lands mid-row</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{snapOpts}}" as="c" hint-placeholder-count="2">
+<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="height: 44px; padding: 0 16px; border: 1px solid #111; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; {{c.st}}">{{c.label}}</button>
+</sc-for>
+</div>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #4B4B4B; font-weight: 500">Repeat
+<select value="{{rep}}" onChange="{{onRep}}" style="height: 44px; padding: 0 12px; border: 1px solid #CFCFCF; border-radius: 8px; font: inherit; font-size: 16px; color: #111; background: #fff">
+<option value="0">Once only</option>
+<option value="8">Every 8 products</option>
+<option value="12">Every 12 products</option>
+<option value="16">Every 16 products</option>
+</select>
+</label>
+</sc-if>
+<sc-if value="{{rowMode}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; color: #4B4B4B; font-weight: 500">First interrupter after row</span>
+<div style="display: flex; align-items: center; gap: 4px">
+<button type="button" aria-label="Fewer rows before first interrupter" onClick="{{firstDec}}" style="width: 44px; height: 44px; border: 1px solid #CFCFCF; background: #fff; border-radius: 8px; font-size: 18px; cursor: pointer">−</button>
+<span style="min-width: 36px; text-align: center; font-size: 18px; font-weight: 600">{{first}}</span>
+<button type="button" aria-label="More rows before first interrupter" onClick="{{firstInc}}" style="width: 44px; height: 44px; border: 1px solid #CFCFCF; background: #fff; border-radius: 8px; font-size: 18px; cursor: pointer">+</button>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; color: #4B4B4B; font-weight: 500">Then repeat every (rows)</span>
+<div style="display: flex; align-items: center; gap: 4px">
+<button type="button" aria-label="Repeat more often" onClick="{{everyDec}}" style="width: 44px; height: 44px; border: 1px solid #CFCFCF; background: #fff; border-radius: 8px; font-size: 18px; cursor: pointer">−</button>
+<span style="min-width: 36px; text-align: center; font-size: 18px; font-weight: 600">{{every}}</span>
+<button type="button" aria-label="Repeat less often" onClick="{{everyInc}}" style="width: 44px; height: 44px; border: 1px solid #CFCFCF; background: #fff; border-radius: 8px; font-size: 18px; cursor: pointer">+</button>
+</div>
+</div>
+</sc-if>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; color: #4B4B4B; font-weight: 500">Logic labels</span>
+<button type="button" onClick="{{toggleLabels}}" aria-pressed="{{labels}}" style="height: 44px; padding: 0 16px; border: 1px solid #111; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; {{labelSt}}">{{labelTxt}}</button>
+</div>
+</div>
+<div style="background: #fff; border-radius: 8px; padding: 12px 16px; font-size: 14px; line-height: 1.6; display: flex; flex-direction: column; gap: 2px">
+<span><strong style="font-weight: 600">Formula:</strong> {{formula}}</span>
+<span style="color: #4B4B4B">{{summary}}</span>
+<span style="color: #8A4B00">{{skipped}}</span>
+</div>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid #E5E5E5; margin-bottom: 20px">
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{catOpts}}" as="c" hint-placeholder-count="5">
+<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="height: 40px; padding: 0 14px; border: 1px solid #CFCFCF; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; {{c.st}}">{{c.label}}</button>
+</sc-for>
+</div>
+<div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap">
+<span style="font-size: 14px; color: #4B4B4B">{{countTxt}}</span>
+<label style="display: flex; align-items: center; gap: 8px; font-size: 14px">Sort
+<select value="{{sort}}" onChange="{{onSort}}" style="height: 44px; padding: 0 12px; border: 1px solid #CFCFCF; border-radius: 8px; font: inherit; font-size: 16px; background: #fff">
+<option value="rec">Recommended</option>
+<option value="low">Price: low to high</option>
+<option value="high">Price: high to low</option>
+</select>
+</label>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat({{cols}}, minmax(0, 1fr)); column-gap: clamp(8px, 1.5vw, 20px); row-gap: 32px">
+<sc-for list="{{cells}}" as="it" hint-placeholder-count="12">
+<sc-if value="{{it.banner}}" hint-placeholder-val="{{false}}">
+<aside aria-label="Promotion" style="grid-column: 1 / -1; position: relative; border-radius: 4px; padding: clamp(24px, 4vw, 48px); min-height: 200px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; background: {{it.bg}}; color: {{it.ink}}">
+<sc-if value="{{it.showLabel}}" hint-placeholder-val="{{true}}">
+<div style="flex: 0 0 100%; margin-top: calc(-1 * clamp(8px, 2vw, 28px))"><span style="display: inline-block; background: #FFD84A; color: #111; font-size: 12px; font-weight: 600; padding: 4px 8px; border-radius: 4px">{{it.label}}</span></div>
+</sc-if>
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 620px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(24px, 3vw, 36px); line-height: 1.1; font-weight: 700">{{it.title}}</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.5">{{it.body}}</p>
+</div>
+<a href="#" style="display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 15px; background: {{it.btnBg}}; color: {{it.btnInk}}">{{it.cta}}</a>
+</aside>
+</sc-if>
+<sc-if value="{{it.product}}" hint-placeholder-val="{{true}}">
+<article style="display: flex; flex-direction: column; gap: 4px">
+<div style="position: relative; aspect-ratio: 4 / 5; background: #F2F2F2; border-radius: 4px; display: flex; align-items: center; justify-content: center">
+<svg viewBox="0 0 100 100" style="width: 58%; height: 58%" aria-hidden="true"><path d="{{it.path}}" fill="{{it.color}}"></path></svg>
+<sc-if value="{{it.isNew}}" hint-placeholder-val="{{false}}">
+<span style="position: absolute; top: 8px; left: 8px; background: #fff; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 4px">New</span>
+</sc-if>
+<sc-if value="{{it.showLabel}}" hint-placeholder-val="{{false}}">
+<span style="position: absolute; bottom: 8px; right: 8px; background: rgba(17,17,17,0.85); color: #fff; font-size: 12px; padding: 3px 7px; border-radius: 4px">{{it.pos}}</span>
+</sc-if>
+</div>
+<h3 style="margin: 8px 0 0; font-size: 15px; font-weight: 600; line-height: 1.3">{{it.name}}</h3>
+<span style="font-size: 14px; color: #6B6B6B">{{it.colorName}}</span>
+<span style="font-size: 15px; font-weight: 600">{{it.priceTxt}}</span>
+</article>
+</sc-if>
+</sc-for>
+</div>
+
+<div style="display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 48px">
+<span style="font-size: 14px; color: #4B4B4B">{{countTxt}}</span>
+<sc-if value="{{hasMore}}" hint-placeholder-val="{{true}}">
+<button type="button" onClick="{{more}}" style="height: 48px; padding: 0 32px; border: 1px solid #111; background: #111; color: #fff; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Load more</button>
+</sc-if>
+<p style="margin: 8px 0 0; font-size: 13px; color: #6B6B6B">Sample products and copy. Rows are counted across the whole list, so loading more continues the same rhythm.</p>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2450}}'>
+const CATS = ['Tops', 'Shorts', 'Leggings', 'Hoodies'];
+const PATHS = {
+  Tops: 'M30 20 L44 12 Q50 19 56 12 L70 20 L82 34 L69 41 L66 36 L66 88 L34 88 L34 36 L31 41 L18 34 Z',
+  Shorts: 'M26 26 H74 L80 72 H57 L50 46 L43 72 H20 Z',
+  Leggings: 'M34 12 H66 L64 92 H54 L50 36 L46 92 H36 Z',
+  Hoodies: 'M30 22 L42 13 Q50 27 58 13 L70 22 L83 62 L71 66 L68 50 L68 90 L32 90 L32 50 L29 66 L17 62 Z'
+};
+const NAMES = {
+  Tops: ['Arc training tee', 'Pace oversized tee', 'Core seamless tee', 'Vent mesh tank', 'Lift stringer', 'Base layer long sleeve'],
+  Shorts: ['Stride 7in shorts', 'Lift 5in shorts', 'Pace 2-in-1 shorts', 'Core woven shorts', 'Studio sweat shorts'],
+  Leggings: ['Tempo training tights', 'Core base tights', 'Pace running tights', 'Lift compression tights', 'Studio joggers'],
+  Hoodies: ['Arc zip hoodie', 'Rest oversized hoodie', 'Core pullover hoodie', 'Lift crew sweatshirt', 'Pace quarter zip']
+};
+const TONES = [['#1C1C1C', 'Black'], ['#2F4BFF', 'Cobalt'], ['#7A8B6F', 'Sage'], ['#B8B2A7', 'Stone'], ['#8C2F39', 'Burgundy'], ['#5B6470', 'Slate']];
+const P = [];
+for (let i = 0; i < 40; i++) {
+  const cat = CATS[i % 4];
+  const names = NAMES[cat];
+  const tone = TONES[(i * 5) % TONES.length];
+  P.push({ id: i, cat, name: names[Math.floor(i / 4) % names.length], color: tone[0], colorName: tone[1], price: 95 + ((i * 37) % 190), isNew: i % 7 === 0 });
+}
+const B = [
+  { title: 'New season training', body: 'Lightweight, sweat-wicking fabrics built for heavy sessions.', cta: 'Shop new in', bg: '#111111', ink: '#FFFFFF', btnBg: '#FFFFFF', btnInk: '#111111' },
+  { title: 'Free returns for 30 days', body: 'Try it in the gym. If it is not right, send it back free.', cta: 'How returns work', bg: '#2F4BFF', ink: '#FFFFFF', btnBg: '#FFFFFF', btnInk: '#1A2B99' },
+  { title: 'Complete the set', body: 'Pair any top with matching shorts or tights.', cta: 'Shop sets', bg: '#E9E6DF', ink: '#111111', btnBg: '#111111', btnInk: '#FFFFFF' }
+];
+const PAGE = 12;
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { rule: 'item', slot: 5, snap: 'up', rep: 0, mode: 'auto', vw: 1440, first: 2, every: 3, cat: 'All', sort: 'rec', shown: PAGE, labels: true };
+    this.onR = () => this.setState({ vw: window.innerWidth });
+  }
+  componentDidMount() { window.addEventListener('resize', this.onR); this.onR(); }
+  componentWillUnmount() { window.removeEventListener('resize', this.onR); }
+  renderVals() {
+    const s = this.state;
+    const autoCols = s.vw < 640 ? 2 : s.vw < 1024 ? 3 : 4;
+    const cols = s.mode === 'auto' ? autoCols : s.mode;
+    let list = P.filter((p) => s.cat === 'All' || p.cat === s.cat);
+    if (s.sort === 'low') list = list.slice().sort((a, b) => a.price - b.price);
+    if (s.sort === 'high') list = list.slice().sort((a, b) => b.price - a.price);
+    const total = list.length;
+    const vis = list.slice(0, s.shown);
+    const n = vis.length;
+    const at = {};
+    const used = [];
+    let skipped = '';
+    const r2 = (x) => Math.round(x * 100) / 100;
+    const snapTo = (raw) => {
+      if (raw % cols === 0) return raw;
+      const v = s.snap === 'up' ? Math.ceil(raw / cols) * cols : Math.floor(raw / cols) * cols;
+      return Math.max(cols, v);
+    };
+    const cands = [];
+    for (let k = 0; k < 50; k++) {
+      if (s.rule === 'item') {
+        if (k > 0 && !s.rep) break;
+        const raw = s.slot - 1 + k * s.rep;
+        cands.push(snapTo(raw));
+      } else {
+        cands.push((s.first + k * s.every) * cols);
+      }
+    }
+    const raw0 = s.slot - 1;
+    const idx0 = snapTo(raw0);
+    const itemFormula = 'item ' + s.slot + ' = after ' + raw0 + ' products. ' + raw0 + ' ÷ ' + cols + ' columns = ' + r2(raw0 / cols) + (raw0 === cols ? ' row' : ' rows') +
+      (raw0 % cols === 0 ? ', a clean row break, so it stays item ' + s.slot + '.' : ', mid-row, so it moves to after ' + idx0 + ' products (end of row ' + (idx0 / cols) + ') and becomes item ' + (idx0 + 1) + '.');
+    for (let k = 0; k < cands.length; k++) {
+      const idx = cands[k];
+      const row = idx / cols;
+      if (used.indexOf(idx) > -1) continue;
+      if (idx >= n) {
+        if (n < total) skipped = 'Row ' + row + ' is not loaded yet. Load more to reach it.';
+        break;
+      }
+      if (idx + cols > n) { skipped = 'Row ' + row + ' skipped: there is no full row of products after it.'; break; }
+      at[idx] = row;
+      used.push(idx);
+    }
+    const cells = [];
+    let item = 0;
+    vis.forEach((p, i) => {
+      if (at[i] !== undefined) {
+        const bi = used.indexOf(i);
+        item++;
+        cells.push(Object.assign({ banner: true, product: false, showLabel: s.labels, label: 'Item ' + item + ' · interrupter ' + (bi + 1) + ' · full bleed after row ' + at[i] }, B[bi % B.length]));
+      }
+      item++;
+      cells.push({ banner: false, product: true, name: p.name, colorName: p.colorName, color: p.color, isNew: p.isNew, path: PATHS[p.cat], priceTxt: 'AED ' + p.price, showLabel: s.labels, pos: 'Item ' + item + ' · row ' + (Math.floor(i / cols) + 1) });
+    });
+    const pill = (list, key, cur) => list.map((o) => ({ label: o[1], on: cur === o[0], st: cur === o[0] ? 'background:#111;color:#fff;border-color:#111' : 'background:#fff;color:#111', pick: () => this.setState({ [key]: o[0] }) }));
+    const on = 'background:#111;color:#fff;border-color:#111';
+    const off = 'background:#fff;color:#111';
+    const colOpts = ['auto', 2, 3, 4].map((m) => ({
+      label: m === 'auto' ? 'Auto (' + autoCols + ')' : m + ' columns',
+      on: s.mode === m,
+      st: s.mode === m ? on : off,
+      pick: () => this.setState({ mode: m })
+    }));
+    const catOpts = ['All'].concat(CATS).map((c) => ({
+      label: c, on: s.cat === c, st: s.cat === c ? on : off,
+      pick: () => this.setState({ cat: c, shown: PAGE })
+    }));
+    const clamp = (v) => Math.max(1, Math.min(6, v));
+    return {
+      cols, cells, colOpts, catOpts,
+      first: s.first, every: s.every, sort: s.sort, labels: s.labels,
+      labelTxt: s.labels ? 'Shown' : 'Hidden',
+      labelSt: s.labels ? on : off,
+      itemMode: s.rule === 'item', rowMode: s.rule === 'row',
+      ruleOpts: pill([['item', 'Item position'], ['row', 'Row based']], 'rule', s.rule),
+      snapOpts: pill([['up', 'Move to next row'], ['down', 'Move to previous row']], 'snap', s.snap),
+      slot: s.slot, rep: String(s.rep),
+      onRep: (e) => this.setState({ rep: parseInt(e.target.value, 10) || 0 }),
+      slotDec: () => this.setState({ slot: Math.max(2, s.slot - 1) }),
+      slotInc: () => this.setState({ slot: Math.min(13, s.slot + 1) }),
+      formula: s.rule === 'item' ? itemFormula : 'insert before product index = row × columns = ' + (used.length ? used.map((i) => at[i] + ' × ' + cols + ' = ' + i).join(', ') : 'no slot fits yet'),
+      summary: cols + ' columns · ' + (s.rule === 'item' ? 'interrupter at item ' + s.slot + (s.rep ? ', repeating every ' + s.rep + ' products' : ', once') : 'first after row ' + s.first + ', then every ' + s.every + ' rows') + ' · ' + used.length + ' interrupter' + (used.length === 1 ? '' : 's') + ' placed in ' + n + ' products',
+      skipped,
+      countTxt: 'Showing ' + n + ' of ' + total + ' products',
+      hasMore: n < total,
+      more: () => this.setState({ shown: s.shown + PAGE }),
+      onSort: (e) => this.setState({ sort: e.target.value }),
+      firstDec: () => this.setState({ first: clamp(s.first - 1) }),
+      firstInc: () => this.setState({ first: clamp(s.first + 1) }),
+      everyDec: () => this.setState({ every: clamp(s.every - 1) }),
+      everyInc: () => this.setState({ every: clamp(s.every + 1) }),
+      toggleLabels: () => this.setState({ labels: !s.labels })
+    };
+  }
+}
+</script>
+</body>
+</html>
