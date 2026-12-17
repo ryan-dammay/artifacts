@@ -5,6 +5,11 @@ column grids. Brand-neutral, with sample products.
 
 Page: https://ryan-dammay.github.io/artifacts/plp-interrupter/
 
+## Recommendation
+
+**Middle ground: flexible first, then every 12.** It gives the brand the flexibility it asked for, keeps the developers'
+every-12 cadence for repeats, and needs no rounding logic, only 3 config values (one per layout).
+
 ## The options
 
 A full-bleed interrupter spans the whole grid width, so it can only sit on a row break. 12 is the smallest number that

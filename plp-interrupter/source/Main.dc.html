@@ -32,11 +32,20 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #2F4
 
 <section aria-label="Interrupter logic controls" style="background: #F3F4F6; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px">
 <div style="display: flex; flex-direction: column; gap: 8px">
+<div style="background: #0B5132; color: #fff; border-radius: 10px; padding: 14px 16px; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: baseline">
+<span style="font-size: 12px; font-weight: 600; background: #fff; color: #0B5132; padding: 3px 8px; border-radius: 4px">Recommended</span>
+<span style="font-size: 15px; line-height: 1.5; flex: 1 1 420px"><strong style="font-weight: 600">Middle ground: flexible first, then every 12.</strong> It gives the brand the flexibility it asked for, keeps the developers' every-12 cadence for repeats, and needs no rounding logic, only 3 config values (one per layout).</span>
+</div>
 <span style="font-size: 13px; color: #4B4B4B; font-weight: 500">Placement option · values shown for {{cols}} columns</span>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px">
 <sc-for list="{{options}}" as="o" hint-placeholder-count="4">
 <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="text-align: left; font: inherit; color: #111; background: #fff; border-radius: 10px; padding: 14px 16px; cursor: pointer; display: flex; flex-direction: column; gap: 6px; {{o.st}}">
-<span style="align-self: flex-start; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 4px; background: {{o.tagBg}}; color: {{o.tagInk}}">{{o.tag}}</span>
+<span style="display: flex; flex-wrap: wrap; gap: 6px">
+<span style="font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 4px; background: {{o.tagBg}}; color: {{o.tagInk}}">{{o.tag}}</span>
+<sc-if value="{{o.rec}}" hint-placeholder-val="{{false}}">
+<span style="font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 4px; background: #0B5132; color: #fff">Recommended</span>
+</sc-if>
+</span>
 <span style="font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700; line-height: 1.2">{{o.title}}</span>
 <span style="font-size: 14px; line-height: 1.45"><strong style="font-weight: 600">First:</strong> {{o.first}}</span>
 <span style="font-size: 14px; line-height: 1.45"><strong style="font-weight: 600">Repeats:</strong> {{o.rep}}</span>
@@ -206,7 +215,7 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #2F4
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4700}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4800}}'>
 const CATS = ['Tops', 'Shorts', 'Leggings', 'Hoodies'];
 const PATHS = {
   Tops: 'M30 20 L44 12 Q50 19 56 12 L70 20 L82 34 L69 41 L66 36 L66 88 L34 88 L34 36 L31 41 L18 34 Z',
@@ -310,7 +319,7 @@ class Component extends DCLogic {
         first: 'after 12 products (' + rowOf(12) + ')', rep: '12, 24, 36…',
         pros: ['Same position in every layout: no per-layout logic or config.', 'The same 12 products sit above the banner on every device, so merchandising and analytics compare cleanly.', 'Fastest to build and QA: one position to test.'],
         cons: ['First banner comes late: row 6 on mobile, where fewer shoppers scroll.', 'Listings with fewer than 12 products plus a full row get no banner.', 'Density differs: every 3 rows on desktop, every 6 on mobile.', 'No flexibility for the brand to move it.'] },
-      { id: 'hybrid', tag: 'Middle ground', tagBg: '#D8F0E3', tagInk: '#0B5132', title: 'Flexible first, then every ' + s.cad,
+      { id: 'hybrid', rec: true, tag: 'Middle ground', tagBg: '#D8F0E3', tagInk: '#0B5132', title: 'Flexible first, then every ' + s.cad,
         first: 'after ' + s.hf[cols] + ' products (' + rowOf(s.hf[cols]) + '), brand picks per layout', rep: s.cad === 12 ? '12, 24, 36…' : '24, 48, 72…',
         pros: ['Brand sets an early first slot for each layout, the flexibility it asked for.', 'Only row breaks can be picked, so no rounding logic and the grid never breaks.', 'Repeats keep the developer cadence of 12 or 24.', 'Short, filtered listings still get a banner when the first slot is early.'],
         cons: ['Needs 3 config values (one per layout) in the CMS or code.', 'Products above the first banner differ by layout (e.g. 4, 6, 4), so analytics must log the column count.', 'QA covers 3 first positions plus the repeat.', 'A repeat less than 2 rows after the first banner is skipped, which merchandisers need to know.'] },
