@@ -16,6 +16,38 @@ divides by 2, 3 and 4, so any multiple of 12 is a row break in every layout.
 | Middle ground: flexible first, then every 12 | Brand picks per layout, from row breaks only (default 4 / 6 / 4) | Every 12 or 24 | Early banner and the developer cadence; a small lookup per layout, no rounding |
 | Row based (exploration) | After row N | Every M rows | Product count before the banner changes by layout |
 
+### Pros and cons
+
+**Developer proposal: every 12**
+
+- Pro: same position in every layout, with no per-layout logic or config.
+- Pro: the same 12 products sit above the banner on every device, so merchandising and analytics compare cleanly.
+- Pro: fastest to build and QA, with one position to test.
+- Con: the first banner comes late, at row 6 on mobile, where fewer shoppers scroll.
+- Con: listings with fewer than 12 products plus a full row get no banner.
+- Con: density differs, every 3 rows on desktop and every 6 on mobile.
+- Con: no flexibility for the brand to move it.
+
+**Middle ground: flexible first, then every 12**
+
+- Pro: the brand sets an early first slot for each layout, the flexibility it asked for.
+- Pro: only row breaks can be picked, so there's no rounding logic and the grid never breaks.
+- Pro: repeats keep the developer cadence of 12 or 24.
+- Pro: short, filtered listings still get a banner when the first slot is early.
+- Con: needs 3 config values (one per layout) in the CMS or code.
+- Con: products above the first banner differ by layout (for example 4, 6, 4), so analytics must log the column count.
+- Con: QA covers 3 first positions plus the repeat.
+- Con: a repeat less than 2 rows after the first banner is skipped, which merchandisers need to know.
+
+**Row based (exploration)**
+
+- Pro: easy to explain: "after row 2, then every 3 rows".
+- Pro: spacing looks the same on every device.
+- Pro: rows per layout are easy to tune.
+- Con: products above the banner change by layout (8, 6, 4), so merchandising can't say which products sit above it.
+- Con: repeat positions drift against product count, so reporting is harder.
+- Con: needs the live column count to place it.
+
 In the middle ground, a repeat that would land less than 2 rows after the previous banner is skipped. Every option
 shows the interrupter only when a full row of products follows it, recalculates on filter and breakpoint changes, and
 counts across the whole list when more products load.
