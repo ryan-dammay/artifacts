@@ -22,7 +22,7 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #2F4
 
 <div style="background: #111; color: #fff; padding: 12px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 13px">
 <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px; letter-spacing: 0.5px">NORTHLINE</span>
-<span style="color: #BDBDBD">Prototype: full-bleed PLP interrupters anchored to rows</span>
+<span style="color: #BDBDBD">Prototype: full-bleed PLP interrupter placement options</span>
 </div>
 
 <div style="max-width: 1320px; margin: 0 auto; padding: 32px clamp(16px, 3vw, 40px) 64px">
@@ -31,15 +31,21 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #2F4
 <h1 style="margin: 0 0 24px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 4vw, 48px); line-height: 1.05; font-weight: 700">Training</h1>
 
 <section aria-label="Interrupter logic controls" style="background: #F3F4F6; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px">
-<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center">
-<div style="display: flex; flex-direction: column; gap: 6px">
-<span style="font-size: 13px; color: #4B4B4B; font-weight: 500">Rule</span>
-<div style="display: flex; flex-wrap: wrap; gap: 6px">
-<sc-for list="{{ruleOpts}}" as="c" hint-placeholder-count="2">
-<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="height: 44px; padding: 0 16px; border: 1px solid #111; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; {{c.st}}">{{c.label}}</button>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; color: #4B4B4B; font-weight: 500">Placement option · values shown for {{cols}} columns</span>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px">
+<sc-for list="{{options}}" as="o" hint-placeholder-count="4">
+<button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="text-align: left; font: inherit; color: #111; background: #fff; border-radius: 10px; padding: 14px 16px; cursor: pointer; display: flex; flex-direction: column; gap: 6px; {{o.st}}">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 4px; background: {{o.tagBg}}; color: {{o.tagInk}}">{{o.tag}}</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700; line-height: 1.2">{{o.title}}</span>
+<span style="font-size: 14px; line-height: 1.45"><strong style="font-weight: 600">First:</strong> {{o.first}}</span>
+<span style="font-size: 14px; line-height: 1.45"><strong style="font-weight: 600">Repeats:</strong> {{o.rep}}</span>
+<span style="font-size: 13px; line-height: 1.45; color: #4B4B4B">{{o.trade}}</span>
+</button>
 </sc-for>
 </div>
 </div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center">
 <div style="display: flex; flex-direction: column; gap: 6px">
 <span style="font-size: 13px; color: #4B4B4B; font-weight: 500">Columns</span>
 <div style="display: flex; flex-wrap: wrap; gap: 6px">
@@ -71,6 +77,29 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #2F4
 <option value="8">Every 8 products</option>
 <option value="12">Every 12 products</option>
 <option value="16">Every 16 products</option>
+</select>
+</label>
+</sc-if>
+<sc-if value="{{devMode}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; color: #4B4B4B; font-weight: 500">Fixed positions (same in every layout)</span>
+<span style="display: flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600">After 12, 24, 36, 48… products</span>
+</div>
+</sc-if>
+<sc-if value="{{hybridMode}}" hint-placeholder-val="{{true}}">
+<sc-for list="{{hfRows}}" as="h" hint-placeholder-count="3">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #4B4B4B; font-weight: 500">{{h.label}}
+<select value="{{h.value}}" onChange="{{h.onChange}}" style="height: 44px; padding: 0 12px; border-radius: 8px; font: inherit; font-size: 16px; color: #111; background: #fff; {{h.st}}">
+<sc-for list="{{h.opts}}" as="x" hint-placeholder-count="3">
+<option value="{{x.v}}">{{x.label}}</option>
+</sc-for>
+</select>
+</label>
+</sc-for>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #4B4B4B; font-weight: 500">Then repeat every
+<select value="{{cad}}" onChange="{{onCad}}" style="height: 44px; padding: 0 12px; border: 1px solid #CFCFCF; border-radius: 8px; font: inherit; font-size: 16px; color: #111; background: #fff">
+<option value="12">12 products</option>
+<option value="24">24 products</option>
 </select>
 </label>
 </sc-if>
@@ -166,7 +195,7 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #2F4
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2450}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2750}}'>
 const CATS = ['Tops', 'Shorts', 'Leggings', 'Hoodies'];
 const PATHS = {
   Tops: 'M30 20 L44 12 Q50 19 56 12 L70 20 L82 34 L69 41 L66 36 L66 88 L34 88 L34 36 L31 41 L18 34 Z',
@@ -193,11 +222,12 @@ const B = [
   { title: 'Free returns for 30 days', body: 'Try it in the gym. If it is not right, send it back free.', cta: 'How returns work', bg: '#2F4BFF', ink: '#FFFFFF', btnBg: '#FFFFFF', btnInk: '#1A2B99' },
   { title: 'Complete the set', body: 'Pair any top with matching shorts or tights.', cta: 'Shop sets', bg: '#E9E6DF', ink: '#111111', btnBg: '#111111', btnInk: '#FFFFFF' }
 ];
-const PAGE = 12;
+const PAGE = 24;
+const HF = { 2: 4, 3: 6, 4: 4 };
 class Component extends DCLogic {
   constructor(p) {
     super(p);
-    this.state = { rule: 'item', slot: 5, snap: 'up', rep: 0, mode: 'auto', vw: 1440, first: 2, every: 3, cat: 'All', sort: 'rec', shown: PAGE, labels: true };
+    this.state = { rule: 'hybrid', hf: { 2: 4, 3: 6, 4: 4 }, cad: 12, slot: 5, snap: 'up', rep: 0, mode: 'auto', vw: 1440, first: 2, every: 3, cat: 'All', sort: 'rec', shown: PAGE, labels: true };
     this.onR = () => this.setState({ vw: window.innerWidth });
   }
   componentDidMount() { window.addEventListener('resize', this.onR); this.onR(); }
@@ -227,6 +257,10 @@ class Component extends DCLogic {
         if (k > 0 && !s.rep) break;
         const raw = s.slot - 1 + k * s.rep;
         cands.push(snapTo(raw));
+      } else if (s.rule === 'dev') {
+        cands.push((k + 1) * 12);
+      } else if (s.rule === 'hybrid') {
+        cands.push(k === 0 ? s.hf[cols] : k * s.cad);
       } else {
         cands.push((s.first + k * s.every) * cols);
       }
@@ -239,6 +273,7 @@ class Component extends DCLogic {
       const idx = cands[k];
       const row = idx / cols;
       if (used.indexOf(idx) > -1) continue;
+      if (s.rule === 'hybrid' && used.length && idx - used[used.length - 1] < 2 * cols) continue;
       if (idx >= n) {
         if (n < total) skipped = 'Row ' + row + ' is not loaded yet. Load more to reach it.';
         break;
@@ -258,6 +293,33 @@ class Component extends DCLogic {
       item++;
       cells.push({ banner: false, product: true, name: p.name, colorName: p.colorName, color: p.color, isNew: p.isNew, path: PATHS[p.cat], priceTxt: 'AED ' + p.price, showLabel: s.labels, pos: 'Item ' + item + ' · row ' + (Math.floor(i / cols) + 1) });
     });
+    const rowOf = (x) => 'row ' + (x / cols);
+    const optDefs = [
+      { id: 'dev', tag: 'Developer proposal', tagBg: '#DCE3FF', tagInk: '#1A2B99', title: 'Every 12',
+        first: 'after 12 products (' + rowOf(12) + ')', rep: '12, 24, 36…',
+        trade: 'No per-layout logic. First banner is 6 rows down on mobile; needs 13+ products.' },
+      { id: 'hybrid', tag: 'Middle ground', tagBg: '#D8F0E3', tagInk: '#0B5132', title: 'Flexible first, then every ' + s.cad,
+        first: 'after ' + s.hf[cols] + ' products (' + rowOf(s.hf[cols]) + '), brand picks per layout', rep: s.cad === 12 ? '12, 24, 36…' : '24, 48, 72…',
+        trade: 'Brand chooses the first slot from row-break options only, so it never breaks the grid. Repeats keep the developer cadence.' },
+      { id: 'row', tag: 'Exploration', tagBg: '#E5E5E5', tagInk: '#333333', title: 'Row based',
+        first: 'after row ' + s.first + ' (' + s.first * cols + ' products)', rep: 'every ' + s.every + ' rows',
+        trade: 'Counts rows, so the product count before the banner changes by layout.' }
+    ];
+    const options = optDefs.map((o) => Object.assign({}, o, {
+      on: s.rule === o.id,
+      st: s.rule === o.id ? 'border: 2px solid #111' : 'border: 2px solid transparent; box-shadow: inset 0 0 0 1px #CFCFCF',
+      pick: () => this.setState({ rule: o.id })
+    }));
+    const hfRows = [4, 3, 2].map((c) => ({
+      label: c + ' columns: first banner after',
+      value: String(s.hf[c]),
+      st: c === cols ? 'border: 2px solid #111' : 'border: 1px solid #CFCFCF',
+      opts: Array.from({ length: 12 / c }, (_, n) => ({ v: String((n + 1) * c), label: (n + 1) * c + ' products (row ' + (n + 1) + ')' })),
+      onChange: (e) => { const hf = Object.assign({}, this.state.hf); hf[c] = parseInt(e.target.value, 10) || c; this.setState({ hf }); }
+    }));
+    const devFormula = 'every 12th product. 12 ÷ ' + cols + ' columns = ' + (12 / cols) + ' rows, always a clean row break, so banners sit after 12, 24, 36… products in every layout.';
+    const hybridFormula = 'first banner set by the brand for ' + cols + ' columns: after ' + s.hf[cols] + ' products (' + rowOf(s.hf[cols]) + '). Only row breaks can be chosen, so no rounding is needed. Then every ' + s.cad + 'th product, which is a row break in every layout because ' + s.cad + ' divides by 2, 3 and 4. A repeat less than 2 rows after the previous banner is skipped.';
+    const ruleName = { item: 'brand rule, item ' + s.slot + (s.rep ? ', repeating every ' + s.rep + ' products' : ', once'), dev: 'developer proposal, every 12', hybrid: 'middle ground, first after ' + s.hf[cols] + ' then every ' + s.cad, row: 'row based, first after row ' + s.first + ', then every ' + s.every + ' rows' }[s.rule];
     const pill = (list, key, cur) => list.map((o) => ({ label: o[1], on: cur === o[0], st: cur === o[0] ? 'background:#111;color:#fff;border-color:#111' : 'background:#fff;color:#111', pick: () => this.setState({ [key]: o[0] }) }));
     const on = 'background:#111;color:#fff;border-color:#111';
     const off = 'background:#fff;color:#111';
@@ -277,15 +339,15 @@ class Component extends DCLogic {
       first: s.first, every: s.every, sort: s.sort, labels: s.labels,
       labelTxt: s.labels ? 'Shown' : 'Hidden',
       labelSt: s.labels ? on : off,
-      itemMode: s.rule === 'item', rowMode: s.rule === 'row',
-      ruleOpts: pill([['item', 'Item position'], ['row', 'Row based']], 'rule', s.rule),
+      itemMode: s.rule === 'item', rowMode: s.rule === 'row', devMode: s.rule === 'dev', hybridMode: s.rule === 'hybrid',
+      options, hfRows, cad: String(s.cad), onCad: (e) => this.setState({ cad: parseInt(e.target.value, 10) || 12 }),
       snapOpts: pill([['up', 'Move to next row'], ['down', 'Move to previous row']], 'snap', s.snap),
       slot: s.slot, rep: String(s.rep),
       onRep: (e) => this.setState({ rep: parseInt(e.target.value, 10) || 0 }),
       slotDec: () => this.setState({ slot: Math.max(2, s.slot - 1) }),
       slotInc: () => this.setState({ slot: Math.min(13, s.slot + 1) }),
-      formula: s.rule === 'item' ? itemFormula : 'insert before product index = row × columns = ' + (used.length ? used.map((i) => at[i] + ' × ' + cols + ' = ' + i).join(', ') : 'no slot fits yet'),
-      summary: cols + ' columns · ' + (s.rule === 'item' ? 'interrupter at item ' + s.slot + (s.rep ? ', repeating every ' + s.rep + ' products' : ', once') : 'first after row ' + s.first + ', then every ' + s.every + ' rows') + ' · ' + used.length + ' interrupter' + (used.length === 1 ? '' : 's') + ' placed in ' + n + ' products',
+      formula: s.rule === 'item' ? itemFormula : s.rule === 'dev' ? devFormula : s.rule === 'hybrid' ? hybridFormula : 'insert before product index = row × columns = ' + (used.length ? used.map((i) => at[i] + ' × ' + cols + ' = ' + i).join(', ') : 'no slot fits yet'),
+      summary: cols + ' columns · ' + ruleName + ' · ' + used.length + ' interrupter' + (used.length === 1 ? '' : 's') + ' placed in ' + n + ' products',
       skipped,
       countTxt: 'Showing ' + n + ' of ' + total + ' products',
       hasMore: n < total,

@@ -1,34 +1,30 @@
 # PLP full-bleed interrupter
 
-Working prototype of a product listing page (PLP) with a full-bleed interrupter at item 5, snapped to a row break in 2, 3
-and 4 column grids. Brand-neutral, with sample products.
+Working prototype of a product listing page (PLP) that compares ways to place a full-bleed interrupter in 2, 3 and 4
+column grids. Brand-neutral, with sample products.
 
 Page: https://ryan-dammay.github.io/artifacts/plp-interrupter/
 
-## The rule
+## The options
 
-The interrupter takes the slot of item 5, so 4 products come before it. Because it spans the full grid width, it can
-only sit on a row break:
+A full-bleed interrupter spans the whole grid width, so it can only sit on a row break. 12 is the smallest number that
+divides by 2, 3 and 4, so any multiple of 12 is a row break in every layout.
 
-```
-insertIndex = ceil((slot - 1) / columns) × columns
-```
+| Option | First interrupter | Repeats | Trade-off |
+| --- | --- | --- | --- |
+| Developer proposal: every 12 | After 12 products (row 3 / 4 / 6 in 4 / 3 / 2 columns) | 12, 24, 36… | No per-layout logic; first banner is 6 rows down on mobile and listings of 12 or fewer get none |
+| Middle ground: flexible first, then every 12 | Brand picks per layout, from row breaks only (default 4 / 6 / 4) | Every 12 or 24 | Early banner and the developer cadence; a small lookup per layout, no rounding |
+| Row based (exploration) | After row N | Every M rows | Product count before the banner changes by layout |
 
-| Columns | Products before the interrupter | Shows as |
-| --- | --- | --- |
-| 2 | 4 (end of row 2) | Item 5 |
-| 3 | 6 (end of row 2), moved down from mid-row | Item 7 |
-| 4 | 4 (end of row 1) | Item 5 |
-
-It shows only when a full row of products follows it. Positions are worked out again on filter and breakpoint changes,
-and rows are counted across the whole list when more products load.
+In the middle ground, a repeat that would land less than 2 rows after the previous banner is skipped. Every option
+shows the interrupter only when a full row of products follows it, recalculates on filter and breakpoint changes, and
+counts across the whole list when more products load.
 
 ## What you can try
 
-- Rule: item position (the rule above) or row based (after row N, then every M rows).
+- Switch between the options with the cards at the top.
 - Columns: Auto (2 under 640px, 3 under 1024px, 4 above) or a fixed 2, 3 or 4.
-- If it lands mid-row: move to the next row (default) or the previous one.
-- Repeat: once, or every 8, 12 or 16 products.
+- Middle ground: the first slot for each layout and the repeat interval.
 - Category filters, sort, Load more, and labels that number every item and row.
 
 ## Files
