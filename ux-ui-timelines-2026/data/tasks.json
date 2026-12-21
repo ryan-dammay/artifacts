@@ -1545,8 +1545,8 @@
    "assignee": "Anjali",
    "createdAt": 1797425783814,
    "createdBy": "u_XhpqJMkeIsGAbDcqsWXk3A",
-   "date": "2026-12-18",
-   "end": "2026-12-18",
+   "date": "2026-12-25",
+   "end": "2026-12-25",
    "highlight": false,
    "links": [
     {
@@ -1559,7 +1559,23 @@
    "start": "2026-12-14",
    "status": "in-progress",
    "title": "Social Login Security Gaps - Solution",
-   "updatedAt": 1797425783814
+   "updatedAt": 1797844443248,
+   "dateHistory": [
+    {
+     "at": 1797844443236,
+     "by": "u_XhpqJMkeIsGAbDcqsWXk3A",
+     "from": {
+      "start": "2026-12-14",
+      "end": "2026-12-18"
+     },
+     "to": {
+      "start": "2026-12-14",
+      "end": "2026-12-25"
+     },
+     "reason": "",
+     "late": true
+    }
+   ]
   }
  },
  {
