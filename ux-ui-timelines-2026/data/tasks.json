@@ -1583,6 +1583,25 @@
   }
  },
  {
+  "id": "gh-mxy93w2a-kr3i2",
+  "data": {
+   "title": "Pair it With Discovery & Updates",
+   "start": "2026-12-21",
+   "end": "2026-12-25",
+   "date": "2026-12-25",
+   "status": "in-progress",
+   "ready": false,
+   "highlight": false,
+   "area": "Mamas & Papas",
+   "assignee": "Anjali",
+   "notes": "",
+   "links": [],
+   "createdAt": 1797916575250,
+   "createdBy": "u_XhpqJMkeIsGAbDcqsWXk3A",
+   "updatedAt": 1797916575250
+  }
+ },
+ {
   "id": "gymshark-gwp-enhancement-live",
   "data": {
    "area": "Gymshark",
