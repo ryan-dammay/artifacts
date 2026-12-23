@@ -1450,8 +1450,8 @@
    "completedOn": "2026-12-15",
    "createdAt": 1796792153644,
    "createdBy": "u_XhpqJMkeIsGAbDcqsWXk3A",
-   "date": "2026-12-11",
-   "end": "2026-12-11",
+   "date": "2026-12-25",
+   "end": "2026-12-25",
    "highlight": false,
    "links": [
     {
@@ -1464,7 +1464,23 @@
    "start": "2026-12-07",
    "status": "done",
    "title": "Bazaar Voice In-App Messages",
-   "updatedAt": 1797326864552
+   "updatedAt": 1798023050031,
+   "dateHistory": [
+    {
+     "at": 1798023050012,
+     "by": "u_XhpqJMkeIsGAbDcqsWXk3A",
+     "from": {
+      "start": "2026-12-07",
+      "end": "2026-12-11"
+     },
+     "to": {
+      "start": "2026-12-07",
+      "end": "2026-12-25"
+     },
+     "reason": "",
+     "late": true
+    }
+   ]
   }
  },
  {
