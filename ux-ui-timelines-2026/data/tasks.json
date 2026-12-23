@@ -1457,14 +1457,18 @@
     {
      "label": "URL",
      "url": "https://anjali-s99.github.io/amber-journey/review-in-apps/"
+    },
+    {
+     "label": "Figma",
+     "url": "https://www.figma.com/design/v4BRJYXLrvdxyl0Cplztzr/BLM-App-Headless?node-id=97830-79220&t=mss2aAj8SWqqvVFB-1"
     }
    ],
-   "notes": "Create mockups and prototypes to show how in-app messages for ratings and reviews will look like on the BLM app. This functionality gives us the ability to prompt users to review products at various touchpoints.",
+   "notes": "Create mockups and prototypes to show how in-app messages for ratings and reviews will look like on the BLM app. This functionality gives us the ability to prompt users to review products at various touchpoints. Adapt selected options to Figma.",
    "ready": true,
    "start": "2026-12-07",
    "status": "done",
    "title": "Bazaar Voice In-App Messages",
-   "updatedAt": 1798023050031,
+   "updatedAt": 1798023113972,
    "dateHistory": [
     {
      "at": 1798023050012,
