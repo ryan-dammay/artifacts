@@ -1530,9 +1530,10 @@
    "notes": "Create a working prototype for an optimized return flow for BLM app. Make a presentation with all the solutions and data points.",
    "ready": true,
    "start": "2026-12-14",
-   "status": "in-progress",
+   "status": "done",
    "title": "Return Flow",
-   "updatedAt": 1797310995011
+   "updatedAt": 1798027386189,
+   "completedOn": "2026-12-22"
   }
  },
  {
