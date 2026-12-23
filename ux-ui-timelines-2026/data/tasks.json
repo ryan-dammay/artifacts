@@ -1602,6 +1602,30 @@
   }
  },
  {
+  "id": "gh-mxzq3adq-r3sm4",
+  "data": {
+   "title": "PLP Enhancements - View Similar",
+   "start": "2026-12-22",
+   "end": "2026-12-25",
+   "date": "2026-12-25",
+   "status": "in-progress",
+   "ready": false,
+   "highlight": false,
+   "area": "Coach",
+   "assignee": "Anjali",
+   "notes": "If applicable for the product, a View Similar button displayed under the product card. Clicking on this opens a side sheet listing similar products.",
+   "links": [
+    {
+     "label": "URL",
+     "url": "https://bloomingdalesme.atlassian.net/wiki/spaces/AP1/history/3397582860/PLP+Comparison+with+UK?version2=6&version1=5&atl_f=DIGSTEML"
+    }
+   ],
+   "createdAt": 1798005566798,
+   "createdBy": "u_XhpqJMkeIsGAbDcqsWXk3A",
+   "updatedAt": 1798005566798
+  }
+ },
+ {
   "id": "gymshark-gwp-enhancement-live",
   "data": {
    "area": "Gymshark",
